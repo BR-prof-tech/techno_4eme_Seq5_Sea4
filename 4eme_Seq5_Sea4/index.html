@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>5ème — Séquence 5 — Séance 2 : Au cœur du mouvement : la chaîne d'énergie</title>
+ <style>
+ :root {
+ --primaire: #15803d;
+ --primaire-fonce: #14532d;
+ --primaire-clair: #f0fdf4;
+ --accent: #1d4ed8;
+ --accent-clair: #eff6ff;
+ --violet: #4338ca;
+ --violet-clair: #eef2ff;
+ --secondaire: #0f172a;
+ --fond: #f1f5f9;
+ --carte: #ffffff;
+ --texte: #1e293b;
+ --texte-doux: #64748b;
+ --bordure: #cbd5e1;
+ --succes: #16a34a;
+ --succes-clair: #dcfce7;
+ --erreur: #dc2626;
+ --erreur-clair: #fee2e2;
+ --alerte: #d97706;
+ --alerte-clair: #fef3c7;
+ --rayon: 12px;
+ }
+
+ * { box-sizing: border-box; }
+
+ body {
+ font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+ background: var(--fond);
+ color: var(--texte);
+ line-height: 1.5;
+ margin: 0;
+ padding-top: 54px;
+ }
+
+ .hud-barre {
+ position: fixed;
+ top: 0; left: 0; right: 0;
+ z-index: 1000;
+ background: var(--secondaire);
+ color: #fff;
+ padding: 8px 16px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+ font-size: 0.85rem;
+ }
+
+ .hud-niveaux { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+ .hud-pill { background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+ .hud-pill.total { background: var(--primaire); font-weight: 700; }
+ .hud-actions button {
+ background: rgba(255,255,255,0.15);
+ border: 1px solid rgba(255,255,255,0.25);
+ color: #fff;
+ border-radius: 6px;
+ padding: 4px 10px;
+ cursor: pointer;
+ font-size: 0.85rem;
+ }
+ .hud-actions button:hover { background: rgba(255,255,255,0.28); }
+
+ .conteneur { max-width: 980px; margin: 0 auto; padding: 16px 16px 50px; }
+
+ header.entete-cours {
+ display: block;
+ background: linear-gradient(135deg, var(--primaire-fonce), var(--primaire));
+ color: #fff;
+ padding: 20px 24px;
+ border-radius: var(--rayon);
+ margin-bottom: 18px;
+ box-shadow: 0 4px 14px rgba(21, 128, 61, 0.2);
+ }
+ .entete-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+ .entete-badges span { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 20px; }
+ header.entete-cours h1 { margin: 0 0 6px; font-size: 1.55rem; line-height: 1.25; }
+ header.entete-cours p.sous-titre-cours { margin: 0; opacity: 0.95; font-size: 0.96rem; text-align: left; letter-spacing: normal; }
+
+ section.carte {
+ background: var(--carte);
+ border-radius: var(--rayon);
+ padding: 20px;
+ margin-bottom: 18px;
+ border: 1px solid var(--bordure);
+ box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+ }
+ section.carte.bordure-verte { border-left: 5px solid var(--primaire); }
+
+ section.carte h2 {
+ margin-top: 0;
+ font-size: 1.25rem;
+ color: var(--primaire-fonce);
+ border-bottom: 2px solid var(--fond);
+ padding-bottom: 8px;
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 10px;
+ }
+
+ .badge-niv { color: #fff; padding: 3px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+ .n1 { background: #0284c7; }
+ .n2 { background: #0d9488; }
+ .n3 { background: #d97706; }
+ .n4 { background: #7c3aed; }
+
+ /* Critères d'apprentissage */
+ .criteres-conteneur { display: flex; flex-direction: column; gap: 8px; }
+ .critere-ligne {
+ display: flex;
+ align-items: flex-start;
+ gap: 10px;
+ padding: 10px 12px;
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-radius: 8px;
+ font-size: 0.94rem;
+ }
+ .critere-badge {
+ background: var(--primaire-fonce);
+ color: #fff;
+ font-weight: 800;
+ font-size: 0.78rem;
+ padding: 2px 8px;
+ border-radius: 5px;
+ white-space: nowrap;
+ margin-top: 2px;
+ }
+
+ /* Situation déclenchante + image */
+ .situation-box {
+ background: #fefce8;
+ border: 1.5px solid #fde047;
+ border-left: 5px solid #eab308;
+ border-radius: 10px;
+ padding: 16px;
+ display: grid;
+ grid-template-columns: 1.35fr 1fr;
+ gap: 18px;
+ align-items: center;
+ margin: 12px 0;
+ }
+ @media (max-width: 760px) { .situation-box { grid-template-columns: 1fr; } }
+ .situation-img-carte {
+ background: #fff;
+ border: 1px solid var(--bordure);
+ border-radius: 8px;
+ padding: 8px;
+ text-align: center;
+ }
+ .situation-img-legende {
+ font-size: 0.82rem;
+ color: var(--texte-doux);
+ font-weight: 600;
+ margin-top: 6px;
+ }
+
+ /* Encart directif obligatoire pour les vidéos (Niveau 1) */
+ .mandatory-video-box {
+ background: #fff7ed;
+ border: 2px solid #ea580c;
+ border-left: 6px solid #c2410c;
+ border-radius: 10px;
+ padding: 16px 18px;
+ margin-bottom: 18px;
+ }
+ .mandatory-video-box.unanswered-alert {
+ border-color: var(--erreur);
+ background: #fef2f2;
+ box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+ }
+ .mandatory-video-header {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ font-weight: 800;
+ font-size: 0.98rem;
+ color: #9a3412;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+ .mandatory-video-box ol {
+ margin: 6px 0 12px;
+ padding-left: 20px;
+ font-size: 0.93rem;
+ color: #431407;
+ }
+ .mandatory-video-box li { margin-bottom: 4px; }
+ .video-buttons-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 10px;
+ margin-bottom: 12px;
+ }
+ .video-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ background: #c2410c;
+ color: #ffffff;
+ text-decoration: none;
+ font-weight: 700;
+ font-size: 0.9rem;
+ padding: 9px 14px;
+ border-radius: 7px;
+ box-shadow: 0 2px 5px rgba(194, 65, 12, 0.25);
+ transition: background 0.15s, transform 0.1s;
+ }
+ .video-btn:hover { background: #9a3412; }
+ .video-btn.watched {
+ background: #15803d;
+ box-shadow: 0 2px 5px rgba(21, 128, 61, 0.25);
+ }
+ .video-status-tag {
+ font-size: 0.76rem;
+ background: rgba(255, 255, 255, 0.24);
+ padding: 2px 8px;
+ border-radius: 999px;
+ white-space: nowrap;
+ }
+ .video-confirm-label {
+ display: flex;
+ align-items: flex-start;
+ gap: 10px;
+ background: #ffffff;
+ padding: 10px 14px;
+ border: 1.5px solid #fdba74;
+ border-radius: 8px;
+ cursor: pointer;
+ font-weight: 600;
+ font-size: 0.91rem;
+ color: #7c2d12;
+ }
+ .video-confirm-label input {
+ width: 18px;
+ height: 18px;
+ margin-top: 2px;
+ accent-color: var(--primaire);
+ flex-shrink: 0;
+ }
+
+ /* Schéma modèle de la chaîne d'énergie complète SUR UNE SEULE LIGNE */
+ .schema-chaine-modele-box {
+ background: #f0fdf4;
+ border: 1.5px solid #86efac;
+ border-left: 5px solid var(--succes);
+ border-radius: 10px;
+ padding: 14px 12px;
+ margin: 14px 0;
+ overflow-x: auto;
+ }
+ .schema-chaine-modele-titre {
+ text-align: center;
+ font-weight: 800;
+ font-size: 1.02rem;
+ color: var(--primaire-fonce);
+ margin-bottom: 12px;
+ }
+ .schema-ligne-unique {
+ display: flex;
+ flex-wrap: nowrap;
+ align-items: stretch;
+ justify-content: space-between;
+ gap: 5px;
+ width: 100%;
+ }
+ .schema-bloc-fonction {
+ flex: 1 1 0;
+ min-width: 0;
+ background: #ffffff;
+ border-radius: 8px;
+ padding: 8px 6px;
+ text-align: center;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ gap: 3px;
+ }
+ .schema-bloc-fonction.f-alim { border: 2px solid #0284c7; }
+ .schema-bloc-fonction.f-dist { border: 2px solid #0d9488; }
+ .schema-bloc-fonction.f-conv { border: 2px solid #d97706; background: #fffbeb; }
+ .schema-bloc-fonction.f-trans { border: 2px solid #16a34a; }
+ .schema-bloc-fonction .f-titre {
+ font-weight: 800;
+ font-size: 0.78rem;
+ text-transform: uppercase;
+ line-height: 1.2;
+ }
+ .f-alim .f-titre { color: #0369a1; }
+ .f-dist .f-titre { color: #0f766e; }
+ .f-conv .f-titre { color: #b45309; }
+ .f-trans .f-titre { color: #15803d; }
+ .schema-bloc-fonction .f-comp {
+ font-weight: 700;
+ font-size: 0.76rem;
+ color: var(--secondaire);
+ line-height: 1.25;
+ }
+ .schema-bloc-fonction .f-detail {
+ font-size: 0.7rem;
+ color: var(--texte-doux);
+ line-height: 1.2;
+ }
+ .schema-flux-fleche {
+ flex: 0 0 auto;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 0 2px;
+ min-width: 58px;
+ }
+ .schema-flux-fleche .flux-label {
+ font-size: 0.68rem;
+ font-weight: 700;
+ line-height: 1.15;
+ }
+ .schema-flux-fleche.flux-elec .flux-label { color: #1d4ed8; }
+ .schema-flux-fleche.flux-meca .flux-label { color: #15803d; }
+ .schema-flux-fleche .flux-symbole {
+ font-size: 1.1rem;
+ font-weight: 900;
+ line-height: 1.1;
+ }
+ .schema-flux-fleche.flux-elec .flux-symbole { color: #1d4ed8; }
+ .schema-flux-fleche.flux-meca .flux-symbole { color: #15803d; }
+
+ /* Boutons ressources vidéos & fiches */
+ .ressources-box {
+ background: var(--violet-clair);
+ border: 1.5px solid #c7d2fe;
+ border-left: 5px solid var(--violet);
+ border-radius: 10px;
+ padding: 16px;
+ margin: 14px 0;
+ }
+ .ressources-box h3 { margin: 0 0 6px; color: #312e81; font-size: 1.05rem; }
+ .liste-liens-boutons { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; align-items: flex-start; }
+ .btn-ressource {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ background: var(--violet);
+ color: #fff;
+ text-decoration: none;
+ padding: 9px 16px;
+ border-radius: 8px;
+ font-weight: 700;
+ font-size: 0.92rem;
+ transition: opacity 0.15s;
+ }
+ .btn-ressource:hover { opacity: 0.9; }
+
+ .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+ .grille-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+ @media (max-width: 720px) { .grille-2, .grille-3 { grid-template-columns: 1fr; } }
+
+ .encadre { padding: 12px 15px; border-radius: 8px; margin: 12px 0; border-left: 5px solid var(--accent); background: var(--accent-clair); }
+ .encadre.info { border-color: var(--succes); background: #f0fdf4; }
+ .encadre.alerte { border-color: var(--alerte); background: var(--alerte-clair); }
+
+ .champ-groupe { display: flex; flex-direction: column; gap: 4px; }
+ .champ-groupe label { font-weight: 700; font-size: 0.88rem; }
+ .champ-groupe input, .champ-groupe select { padding: 9px 12px; border: 1.5px solid var(--bordure); border-radius: 8px; font-size: 0.98rem; }
+ .check-dossier {
+ margin-top: 12px; display: flex; align-items: flex-start; gap: 10px;
+ background: #f8fafc; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--bordure); font-weight: 600; cursor: pointer; font-size: 0.92rem;
+ }
+ .check-dossier input { width: 18px; height: 18px; accent-color: var(--primaire); margin-top: 2px; flex-shrink: 0; }
+
+ .bloc-exo { border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 10px; padding: 16px; margin: 14px 0; }
+ .exo-entete { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+ .exo-titre { font-weight: 700; font-size: 1.02rem; color: var(--secondaire); }
+ .exo-pts { background: #e2e8f0; color: var(--secondaire); font-weight: 700; font-size: 0.82rem; padding: 3px 10px; border-radius: 20px; }
+ .exo-pts.valide { background: var(--succes-clair); color: var(--succes); }
+ .exo-pts.echoue { background: var(--erreur-clair); color: var(--erreur); }
+
+ .corrige-exo {
+ display: none;
+ margin-top: 10px;
+ padding: 9px 13px;
+ border-radius: 8px;
+ background: #fff;
+ border-left: 4px solid var(--primaire);
+ font-size: 0.9rem;
+ }
+ .corrige-exo.visible { display: block; }
+
+ .btn {
+ background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 8px;
+ font-weight: 600; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+ transition: transform 0.1s, opacity 0.2s;
+ }
+ .btn:hover { opacity: 0.92; }
+ .btn:active { transform: scale(0.98); }
+ .btn:disabled { opacity: 0.6; cursor: wait; }
+ .btn-succes { background: var(--succes); }
+ .btn-secondaire { background: #475569; }
+ .btn-mini { padding: 5px 11px; font-size: 0.82rem; border-radius: 6px; }
+
+ /* Rédaction IA */
+ .mots-cles-liste { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+ .mot-pill { padding: 4px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; background: #e2e8f0; color: #475569; transition: all 0.2s; }
+ .mot-pill.trouve { background: var(--succes-clair); color: var(--succes); border: 1px solid var(--succes); }
+ textarea.zone-texte { width: 100%; min-height: 82px; padding: 10px 12px; border: 1.5px solid var(--bordure); border-radius: 8px; font-family: inherit; font-size: 0.96rem; resize: vertical; }
+ .texte-meta { display: flex; justify-content: flex-start; align-items: center; margin-top: 6px; font-size: 0.84rem; color: var(--texte-doux); font-weight: 600; }
+ .texte-meta.ok { color: var(--succes); }
+ .retour-ia { margin-top: 10px; padding: 10px 13px; border-radius: 8px; background: #fff; border: 1.5px solid #93c5fd; display: none; font-size: 0.92rem; }
+ .retour-ia.visible { display: block; }
+ .print-texte-eleve { display: none; }
+
+ /* Listes déroulantes (select) + rendu complet à l'impression */
+ select.select-exo {
+ width: 100%;
+ padding: 8px 10px;
+ border: 1.5px solid var(--bordure);
+ border-radius: 8px;
+ font-size: 0.9rem;
+ font-family: inherit;
+ background: #fff;
+ color: var(--texte);
+ }
+ select.select-exo.ok { border-color: var(--succes); background: var(--succes-clair); color: #14532d; font-weight: 600; }
+ select.select-exo.ko { border-color: var(--erreur); background: var(--erreur-clair); color: #7f1d1d; font-weight: 600; }
+ .print-select-eleve { display: none; }
+
+ /* Association libre avec 1 couleur par paire */
+ .assoc-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+ .assoc-col { display: flex; flex-direction: column; gap: 7px; }
+ .assoc-col-titre { font-weight: 800; font-size: 0.82rem; color: var(--texte-doux); text-transform: uppercase; margin-bottom: 2px; }
+ .assoc-item {
+ padding: 10px 12px; background: #fff; border: 2px solid var(--bordure); border-radius: 8px;
+ cursor: pointer; font-weight: 500; text-align: left; transition: all 0.15s;
+ display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.92rem;
+ }
+ .assoc-item.selectionne { border-color: #0f172a; background: #e2e8f0; box-shadow: 0 0 0 2px rgba(15,23,42,0.2); }
+ .badge-paire {
+ color: #fff; font-size: 0.74rem; font-weight: 700;
+ padding: 2px 8px; border-radius: 12px; white-space: nowrap;
+ }
+ .assoc-item.paire-c1 { border-color: #2563eb; background: #eff6ff; }
+ .assoc-item.paire-c1 .badge-paire { background: #2563eb; }
+ .assoc-item.paire-c2 { border-color: #7c3aed; background: #f5f3ff; }
+ .assoc-item.paire-c2 .badge-paire { background: #7c3aed; }
+ .assoc-item.paire-c3 { border-color: #d97706; background: #fffbeb; }
+ .assoc-item.paire-c3 .badge-paire { background: #d97706; }
+ .assoc-item.paire-c4 { border-color: #db2777; background: #fdf2f8; }
+ .assoc-item.paire-c4 .badge-paire { background: #db2777; }
+
+ .assoc-item.ok { border-color: var(--succes) !important; background: var(--succes-clair) !important; color: #14532d; }
+ .assoc-item.ok .badge-paire { background: var(--succes) !important; }
+ .assoc-item.ko { border-color: var(--erreur) !important; background: var(--erreur-clair) !important; color: #7f1d1d; }
+ .assoc-item.ko .badge-paire { background: var(--erreur) !important; }
+
+ /* Tri en bacs libre */
+ .tri-reserve { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; padding: 9px; background: #fff; border-radius: 8px; border: 1px dashed var(--bordure); margin-bottom: 10px; }
+ .tri-chip { padding: 6px 12px; background: var(--accent); color: #fff; border-radius: 20px; font-weight: 600; font-size: 0.88rem; cursor: pointer; border: 2px solid transparent; }
+ .tri-chip.selectionne { border-color: var(--secondaire); transform: scale(1.05); box-shadow: 0 2px 8px rgba(0,0,0,0.25); background: #1e40af; }
+ .tri-chip.place { background: #0284c7; }
+ .tri-chip.ok { background: var(--succes); }
+ .tri-chip.ko { background: var(--erreur); }
+ .tri-bac { background: #fff; border: 2px solid var(--bordure); border-radius: 10px; padding: 10px 12px; min-height: 95px; cursor: pointer; }
+ .tri-bac:hover { border-color: var(--accent); }
+ .tri-bac h4 { margin: 0 0 8px; font-size: 0.94rem; color: var(--secondaire); }
+ .tri-bac-contenu { display: flex; flex-wrap: wrap; gap: 6px; }
+
+ /* Texte à trous libre */
+ .banque-mots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+ .mot-banque { padding: 5px 11px; background: #fff; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+ .mot-banque.utilise { opacity: 0.35; text-decoration: line-through; }
+ .trou { display: inline-block; min-width: 110px; padding: 1px 9px; margin: 2px 3px; border-bottom: 2.5px solid var(--accent); background: var(--accent-clair); color: var(--accent); font-weight: 700; text-align: center; border-radius: 4px; cursor: pointer; }
+ .trou.actif { background: #fde047; color: #000; }
+ .trou.rempli { background: #dbeafe; border-color: var(--accent); color: var(--accent); }
+ .trou.ok { background: var(--succes-clair); border-color: var(--succes); color: var(--succes); }
+ .trou.ko { background: var(--erreur-clair); border-color: var(--erreur); color: var(--erreur); }
+
+ /* Chaîne d'énergie interactive sur 1 ligne */
+ .banque-energies { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+ .energie-pill {
+ padding: 6px 12px; background: #fff; border: 2px solid var(--accent); color: var(--accent);
+ border-radius: 20px; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: all 0.15s;
+ }
+ .energie-pill:hover { background: var(--accent-clair); }
+ .chaine-schema {
+ display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: space-between; gap: 6px;
+ background: #fff; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--bordure);
+ overflow-x: auto;
+ }
+ .chaine-etape-col {
+ flex: 1 1 0;
+ min-width: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+ text-align: center;
+ }
+ .chaine-etape-titre {
+ font-size: 0.72rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ color: var(--secondaire);
+ }
+ .chaine-slot {
+ flex: 1; min-height: 54px; padding: 5px 6px; border: 2px dashed var(--accent);
+ background: var(--accent-clair); border-radius: 8px; cursor: pointer;
+ display: flex; flex-direction: column; align-items: center; justify-content: center;
+ text-align: center; font-weight: 700; font-size: 0.8rem; color: var(--accent); transition: all 0.15s;
+ }
+ .chaine-slot.actif { background: #fef08a; border-color: #ca8a04; border-style: solid; color: #854d0e; }
+ .chaine-slot.rempli { background: #dbeafe; border-style: solid; border-color: #2563eb; color: #1e3a8a; }
+ .chaine-slot.ok { background: var(--succes-clair) !important; border-style: solid !important; border-color: var(--succes) !important; color: #14532d !important; }
+ .chaine-slot.ko { background: var(--erreur-clair) !important; border-style: solid !important; border-color: var(--erreur) !important; color: #7f1d1d !important; }
+ .chaine-conv {
+ flex: 1; min-height: 54px; padding: 6px; background: #e0f2fe; border: 2px solid #0284c7; color: #0c4a6e;
+ border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+ text-align: center; font-weight: 700; font-size: 0.8rem;
+ }
+ .chaine-fleche {
+ display: flex; align-items: center; justify-content: center;
+ font-size: 1.15rem; font-weight: 900; color: var(--secondaire); padding-top: 16px;
+ }
+
+ /* Ordre libre */
+ .ordre-liste { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 7px; }
+ .ordre-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; padding: 9px 12px; border: 1.5px solid var(--bordure); border-radius: 8px; font-size: 0.93rem; }
+ .ordre-item.ok { border-color: var(--succes); background: var(--succes-clair); }
+ .ordre-item.ko { border-color: var(--erreur); background: var(--erreur-clair); }
+ .ordre-btns button { padding: 3px 9px; margin-left: 4px; border: 1px solid var(--bordure); background: #f1f5f9; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+ /* QCM libre */
+ .qcm-options { display: flex; flex-direction: column; gap: 7px; margin-bottom: 8px; }
+ .qcm-option { display: flex; align-items: center; gap: 10px; padding: 9px 13px; background: #fff; border: 1.5px solid var(--bordure); border-radius: 8px; cursor: pointer; font-size: 0.93rem; }
+ .qcm-option.selectionne { border-color: var(--accent); background: var(--accent-clair); font-weight: 600; }
+ .qcm-option.ok { border-color: var(--succes); background: var(--succes-clair); font-weight: 600; }
+ .qcm-option.ko { border-color: var(--erreur); background: var(--erreur-clair); }
+
+ /* Banc d'essai animé & capsules vidéos SVG */
+ .simu-scene { background: #fff; border: 1.5px solid var(--bordure); border-radius: 8px; padding: 8px; text-align: center; margin-bottom: 8px; }
+ .simu-barre-ctrl { display: flex; justify-content: center; gap: 8px; margin-bottom: 6px; }
+
+ @keyframes tournerHoraire { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+ @keyframes tournerAntiHoraire { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+ .roue-anim { animation-play-state: running; }
+ .simu-scene.pause .roue-anim { animation-play-state: paused !important; }
+
+ /* Bilan corrigé avec 4 couleurs de maîtrise */
+ #bilan-resultat-complet { display: none; }
+ #bilan-resultat-complet.visible { display: block; }
+
+ .bilan-entete-row {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 12px;
+ border-bottom: 1.5px solid #e2e8f0;
+ padding-bottom: 10px;
+ margin-bottom: 12px;
+ }
+ .note-badge-grand {
+ background: var(--primaire-clair);
+ border: 2.5px solid var(--primaire);
+ color: var(--primaire-fonce);
+ font-size: 1.7rem;
+ font-weight: 800;
+ padding: 5px 16px;
+ border-radius: 10px;
+ }
+
+ .comp-eval-box {
+ border: 2px solid #dc2626;
+ background: #fef2f2;
+ border-radius: 10px;
+ padding: 13px 15px;
+ margin-bottom: 12px;
+ }
+ .comp-statut-pill {
+ display: inline-block;
+ background: #dc2626;
+ color: #fff;
+ font-weight: 800;
+ font-size: 0.9rem;
+ padding: 5px 14px;
+ border-radius: 20px;
+ margin: 6px 0 10px;
+ }
+ .comp-eval-box.niv-rouge { border-color: #dc2626; background: #fef2f2; }
+ .comp-eval-box.niv-rouge .comp-statut-pill { background: #dc2626; color: #fff; }
+ .comp-eval-box.niv-jaune { border-color: #eab308; background: #fefce8; }
+ .comp-eval-box.niv-jaune .comp-statut-pill { background: #facc15; color: #422006; border: 1px solid #ca8a04; }
+ .comp-eval-box.niv-vert { border-color: #22c55e; background: #f0fdf4; }
+ .comp-eval-box.niv-vert .comp-statut-pill { background: #22c55e; color: #fff; }
+ .comp-eval-box.niv-vert-fonce { border-color: #14532d; background: #dcfce7; }
+ .comp-eval-box.niv-vert-fonce .comp-statut-pill { background: #14532d; color: #fff; }
+
+ .comp-paliers-row {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 8px;
+ margin-bottom: 9px;
+ }
+ @media (max-width: 720px) { .comp-paliers-row { grid-template-columns: 1fr 1fr; } }
+ .palier-pill {
+ background: #fff;
+ border: 1.5px solid var(--bordure);
+ border-radius: 7px;
+ padding: 6px 8px;
+ text-align: center;
+ font-weight: 700;
+ font-size: 0.84rem;
+ }
+ .palier-pill.ok { border-color: var(--succes); color: var(--succes); background: #f0fdf4; }
+ .palier-pill.ko { border-color: #fca5a5; color: #991b1b; }
+
+ .bilan-7-cases {
+ display: grid;
+ grid-template-columns: repeat(7, 1fr);
+ gap: 8px;
+ margin: 12px 0;
+ }
+ @media (max-width: 820px) { .bilan-7-cases { grid-template-columns: repeat(2, 1fr); } }
+ .bilan-mini-carte {
+ background: #f8fafc;
+ border: 1.5px solid var(--bordure);
+ border-radius: 8px;
+ padding: 8px 6px;
+ text-align: center;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ gap: 3px;
+ }
+ .bilan-mini-carte.total-carte {
+ background: var(--primaire-clair);
+ border: 2px solid var(--primaire);
+ }
+ .bilan-mini-titre { font-size: 0.78rem; color: var(--texte-doux); font-weight: 600; }
+ .bilan-mini-score { font-size: 1.05rem; font-weight: 800; color: var(--secondaire); }
+ .bilan-mini-carte.total-carte .bilan-mini-score { color: var(--primaire-fonce); }
+ .tag-statut {
+ display: inline-block;
+ font-size: 0.72rem;
+ font-weight: 700;
+ padding: 1px 6px;
+ border-radius: 4px;
+ margin: 0 auto;
+ }
+ .tag-statut.ok { background: var(--succes-clair); color: var(--succes); }
+ .tag-statut.ko { background: var(--erreur-clair); color: var(--erreur); }
+
+ .encadre-ortho {
+ background: #fef2f2;
+ border: 1.5px solid #fca5a5;
+ border-left: 5px solid var(--erreur);
+ border-radius: 8px;
+ padding: 10px 13px;
+ margin-top: 9px;
+ font-size: 0.92rem;
+ }
+ .encadre-ortho.ok {
+ background: #f0fdf4;
+ border-color: #86efac;
+ border-left-color: var(--succes);
+ }
+
+ .bilan-appreciation-ia {
+ background: var(--accent-clair);
+ border: 1.5px solid #93c5fd;
+ border-left: 5px solid var(--accent);
+ border-radius: 8px;
+ padding: 10px 13px;
+ margin-top: 9px;
+ font-size: 0.92rem;
+ }
+
+ /* Optimisation maximale de l'impression PDF (A4 Portrait) */
+ @page {
+ size: A4 portrait;
+ margin: 7mm 8mm;
+ }
+
+ @media print {
+ * {
+ -webkit-print-color-adjust: exact !important;
+ print-color-adjust: exact !important;
+ }
+ body { padding-top: 0; background: #fff; font-size: 8.5pt; line-height: 1.28; }
+ .hud-barre, .btn, .banque-mots, .banque-energies, .ordre-btns, .hud-actions, .texte-meta, .ressources-box, .mandatory-video-box, .simu-barre-ctrl, #rappel-rendu-pronote, #statut-validation {
+ display: none !important;
+ }
+ .conteneur { max-width: 100%; padding: 0; }
+ header.entete-cours {
+ display: block !important;
+ break-inside: avoid;
+ background: #f0fdf4 !important;
+ color: #14532d !important;
+ border: 1.5px solid #15803d !important;
+ box-shadow: none !important;
+ padding: 8px 12px !important;
+ margin-bottom: 7px !important;
+ }
+ header.entete-cours h1 { font-size: 12pt !important; margin: 0 0 2px !important; }
+ header.entete-cours p.sous-titre-cours {
+ display: block !important;
+ font-size: 8.5pt !important;
+ margin: 0 !important;
+ text-align: left !important;
+ letter-spacing: normal !important;
+ }
+ .entete-badges { margin-bottom: 4px !important; font-size: 7pt !important; }
+ .entete-badges span {
+ background: #dcfce7 !important;
+ color: #14532d !important;
+ border: 1px solid #86efac !important;
+ padding: 1px 7px !important;
+ }
+ section.carte {
+ box-shadow: none !important;
+ border: 1px solid #94a3b8 !important;
+ padding: 8px 10px !important;
+ margin-bottom: 7px !important;
+ }
+ section.carte h2 {
+ font-size: 10.2pt !important;
+ padding-bottom: 4px !important;
+ margin-bottom: 6px !important;
+ break-after: avoid;
+ }
+ .champ-groupe input, .champ-groupe select { padding: 4px 8px !important; font-size: 8.5pt !important; }
+ .check-dossier { margin-top: 6px !important; padding: 5px 8px !important; font-size: 8pt !important; }
+ .criteres-conteneur { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 5px !important; }
+ .critere-ligne { padding: 4px 7px !important; margin-bottom: 0 !important; font-size: 8pt !important; }
+ .situation-box {
+ padding: 8px !important;
+ gap: 10px !important;
+ margin: 6px 0 !important;
+ grid-template-columns: 1.55fr 0.95fr !important;
+ break-inside: avoid;
+ }
+ .situation-img-carte { padding: 4px !important; }
+ .situation-img-legende { font-size: 7pt !important; margin-top: 3px !important; }
+
+ /* Schéma modèle sur une seule ligne à l'impression */
+ .schema-chaine-modele-box { padding: 6px 8px !important; margin: 6px 0 !important; break-inside: avoid; }
+ .schema-chaine-modele-titre { font-size: 8.8pt !important; margin-bottom: 6px !important; }
+ .schema-ligne-unique { display: flex !important; flex-wrap: nowrap !important; gap: 3px !important; }
+ .schema-bloc-fonction { padding: 4px 3px !important; }
+ .schema-bloc-fonction .f-titre { font-size: 7pt !important; }
+ .schema-bloc-fonction .f-comp { font-size: 6.8pt !important; }
+ .schema-bloc-fonction .f-detail { font-size: 6.3pt !important; }
+ .schema-flux-fleche { min-width: 44px !important; padding: 0 1px !important; }
+ .schema-flux-fleche .flux-label { font-size: 6pt !important; }
+ .schema-flux-fleche .flux-symbole { font-size: 8.5pt !important; }
+
+ .bloc-exo { break-inside: avoid; padding: 6px 9px !important; margin: 5px 0 !important; }
+ .exo-entete { margin-bottom: 5px !important; }
+ .exo-titre { font-size: 9pt !important; }
+ .exo-pts { font-size: 7.5pt !important; padding: 2px 7px !important; }
+ .mots-cles-liste { margin: 4px 0 !important; gap: 4px !important; }
+ .mot-pill { font-size: 7.2pt !important; padding: 1px 6px !important; }
+ .corrige-exo, .retour-ia { margin-top: 5px !important; padding: 5px 8px !important; font-size: 8pt !important; }
+ .encadre { padding: 6px 9px !important; margin: 6px 0 !important; font-size: 8.2pt !important; }
+ .assoc-grille { gap: 7px !important; }
+ .assoc-col { gap: 4px !important; }
+ .assoc-item { padding: 4px 8px !important; font-size: 8.1pt !important; }
+ .tri-reserve { min-height: 0 !important; padding: 4px !important; margin-bottom: 5px !important; }
+ .tri-bac { min-height: 48px !important; padding: 6px 8px !important; }
+ .tri-chip { padding: 3px 8px !important; font-size: 8pt !important; }
+ .ordre-liste { gap: 4px !important; margin-bottom: 5px !important; }
+ .ordre-item { padding: 4px 8px !important; font-size: 8.2pt !important; }
+ .qcm-options { gap: 4px !important; margin-bottom: 4px !important; }
+ .qcm-option { padding: 4px 8px !important; font-size: 8.2pt !important; }
+ .chaine-schema { padding: 5px !important; flex-wrap: nowrap !important; }
+ .chaine-slot, .chaine-conv { min-height: 36px !important; font-size: 7.4pt !important; padding: 3px !important; }
+ .simu-scene { padding: 4px !important; margin-bottom: 4px !important; }
+ svg { max-height: 76px !important; width: 100% !important; }
+
+ textarea.zone-texte { display: none !important; }
+ .print-texte-eleve {
+ display: block;
+ padding: 5px 8px;
+ border: 1px solid #94a3b8;
+ border-radius: 5px;
+ background: #fff;
+ min-height: 22px;
+ white-space: pre-wrap;
+ font-size: 8.4pt;
+ }
+
+ select.select-exo { display: none !important; }
+ .print-select-eleve {
+ display: block;
+ padding: 5px 8px;
+ border: 1.5px solid #94a3b8;
+ border-radius: 5px;
+ background: #fff;
+ font-size: 8.1pt;
+ font-weight: 600;
+ white-space: normal;
+ word-wrap: break-word;
+ }
+ .print-select-eleve.ok {
+ border-color: var(--succes) !important;
+ background: var(--succes-clair) !important;
+ color: #14532d !important;
+ }
+ .print-select-eleve.ko {
+ border-color: var(--erreur) !important;
+ background: var(--erreur-clair) !important;
+ color: #7f1d1d !important;
+ }
+
+ #synthese-corrige-officiel table { font-size: 7.8pt !important; }
+ #synthese-corrige-officiel th, #synthese-corrige-officiel td { padding: 3px 6px !important; }
+ #section-bilan { break-inside: avoid; }
+ .bilan-entete-row, .comp-eval-box, .bilan-7-cases, .encadre-ortho, .bilan-appreciation-ia { break-inside: avoid; }
+ .bilan-entete-row { break-after: avoid; }
+ .comp-eval-box { padding: 8px 10px !important; margin-bottom: 8px !important; }
+ .bilan-7-cases { grid-template-columns: repeat(7, 1fr) !important; gap: 4px !important; margin: 7px 0 !important; }
+ .bilan-mini-carte { padding: 4px 3px !important; }
+ .bilan-mini-score { font-size: 8.8pt !important; }
+ .note-badge-grand { font-size: 13pt !important; padding: 3px 10px !important; }
+ .encadre-ortho, .bilan-appreciation-ia { padding: 6px 9px !important; margin-top: 6px !important; font-size: 8.2pt !important; }
+ }
+ </style>
+</head>
+<body>
+
+ <div class="hud-barre">
+ <div class="hud-niveaux" id="hud-contenu">
+ <span class="hud-pill total">Progression : <span id="prog-faits">0</span> / <span id="prog-total">0</span> exercices complétés</span>
+ </div>
+ <div class="hud-actions">
+ <button type="button" onclick="reinitialiserActivite()" title="Effacer mes réponses">🔄 Reset</button>
+ </div>
+ </div>
+
+ <div class="conteneur">
+<script>
+  window.CONFIG_SEANCE = {
+    idActivite: "4eme_Seq5_Sea4_Piece_Ailettes",
+    classes: ["4ème A", "4ème B", "4ème C"],
+    competence: "SFC1 / SFC13 (Mettre en relation la forme d'une pièce avec le procédé de réalisation)",
+    prefixePdf: "4eme_Seq5_Sea4_Piece_Ailettes",
+    fiches: [
+      {
+        image: "fiche_SFC1g.jpg",
+        titre: "SFC1g — Les étapes du cycle de vie d'un OST",
+        lien: "https://nuage01.apps.education.fr/public.php/dav/files/agkCR78niDtgknL/?accept=zip"
+      },
+      {
+        image: "fiche_SFC1h.jpg",
+        titre: "SFC1h — L'incidence environnementale",
+        lien: "https://nuage01.apps.education.fr/public.php/dav/files/rw7p8wb63N5fPbX/?accept=zip"
+      }
+    ]
+  };
+</script>
+
+<header class="entete-cours">
+  <div class="entete-badges">
+    <span>4ÈME — SÉQUENCE 5 — SÉANCE 4</span>
+    <span>Thématique : SFC — Matériaux et procédés</span>
+    <span>Compétences : SFC1 / SFC13</span>
+  </div>
+  <h1>Le mystère de la pièce à ailettes</h1>
+  <p class="sous-titre-cours">Mettre en relation la forme d'une pièce avec son procédé de réalisation et évaluer son incidence environnementale tout au long de son cycle de vie.</p>
+</header>
+
+<section class="carte" id="carte-identite">
+  <h2>Identification de l'élève et organisation du travail</h2>
+  <div class="grille-3">
+    <div class="champ-groupe">
+      <label for="eleve-nom">Nom :</label>
+      <input type="text" id="eleve-nom" placeholder="Ex. DUPONT" oninput="sauvegarderEtat()">
+    </div>
+    <div class="champ-groupe">
+      <label for="eleve-prenom">Prénom :</label>
+      <input type="text" id="eleve-prenom" placeholder="Ex. Léo" oninput="sauvegarderEtat()">
+    </div>
+    <div class="champ-groupe">
+      <label for="eleve-classe">Classe :</label>
+      <select id="eleve-classe" onchange="sauvegarderEtat()">
+        <option value="">-- Choisis ta classe --</option>
+      </select>
+    </div>
+  </div>
+  <label class="check-dossier" for="check-dossier">
+    <input type="checkbox" id="check-dossier" onchange="sauvegarderEtat()">
+    <span>J'ai bien vérifié que mon dossier <strong>Séquence 5 Séance 4</strong> est créé pour enregistrer mon bilan PDF en fin d'heure :<br>
+    • Sur PC : <code>Ce PC &gt; Perso &gt; Technologie &gt; Séquence 5 Séance 4</code><br>
+    • Sur iPad : <code>Fichiers &gt; iCloud Drive &gt; Technologie &gt; Séquence 5 Séance 4</code></span>
+  </label>
+</section>
+
+<section class="carte bordure-verte">
+  <h2>Compétences, connaissances et critères de réussite (Programme Cycle 4 — BO n°9)</h2>
+  <div class="encadre info">
+    <p style="margin:0 0 6px;"><strong>Compétences travaillées :</strong></p>
+    <ul style="margin:0 0 8px; padding-left:20px;">
+      <li><strong>SFC1 :</strong> Décrire et caractériser l'organisation interne d'un objet ou d'un système technique (OST) et ses échanges avec son environnement.</li>
+      <li><strong>SFC13 (Matériaux et procédés) :</strong> Mettre en relation la forme d'une pièce avec le procédé de réalisation.</li>
+    </ul>
+    <p style="margin:0;"><strong>Connaissances du programme :</strong> Les étapes du cycle de vie d'un OST (extraction, traitement, fabrication, assemblage, utilisation, fin de vie, transport) et l'incidence environnementale.</p>
+  </div>
+
+  <div class="criteres-conteneur">
+    <div class="critere-ligne">
+      <span class="critere-badge">N1 — Connaissance</span>
+      <span>Je sais définir ce qu'est un procédé de réalisation pour fabriquer une forme précise, et je peux nommer les étapes du cycle de vie de cette pièce en sachant qu'elles ont une incidence environnementale.</span>
+    </div>
+    <div class="critere-ligne">
+      <span class="critere-badge">N2 — Compréhension</span>
+      <span>Je sais décrire les liens entre la géométrie d'une pièce et la façon dont elle est fabriquée, en expliquant la place de cette fabrication dans le cycle de vie global et ses conséquences écologiques.</span>
+    </div>
+    <div class="critere-ligne">
+      <span class="critere-badge">N3 — Application</span>
+      <span>Je sais associer une forme (complexe ou simple) à son procédé de réalisation adapté, tout en repérant les étapes de son cycle de vie qui génèrent le plus fort impact sur l'environnement.</span>
+    </div>
+    <div class="critere-ligne">
+      <span class="critere-badge">N4 — Analyse</span>
+      <span>Je sais proposer et argumenter une évolution de la forme d'une pièce ou de son procédé de réalisation afin de réduire son impact écologique global (de l'extraction jusqu'à sa fin de vie).</span>
+    </div>
+  </div>
+</section>
+
+<section class="carte">
+  <h2>Situation déclenchante et démarche d'investigation</h2>
+
+  <div class="situation-box" style="page-break-inside: avoid; break-inside: avoid;">
+    <div>
+      <p style="margin-top:0;">Pour éviter que nos appareils électroniques ne surchauffent et tombent en panne, les ingénieurs utilisent des <strong>radiateurs</strong> (dissipateurs thermiques). Léo, passionné d'informatique, a démonté son vieil ordinateur pour le réparer et a découvert cette étrange pièce métallique pleine de « dents » (les <strong>ailettes</strong>).</p>
+      <p>Sur un forum de réparation, il lit que cette forme très spéciale est obligatoire pour bien dissiper la chaleur. Cependant, un autre internaute lui répond : <em>« Attention, fabriquer une forme aussi complexe demande des techniques industrielles lourdes. De l'extraction du métal jusqu'à sa fabrication en usine, cette simple pièce a un coût écologique énorme ! »</em></p>
+      <p style="margin-bottom:0;">Léo se demande alors si on ne pourrait pas simplement fabriquer un bloc de métal tout lisse pour polluer moins...</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="situation-img-carte" style="page-break-inside: avoid; break-inside: avoid;">
+        <img src="situation_declenchante_1.jpg" alt="Dissipateur thermique en aluminium à ailettes sur une carte mère" style="max-width: 100%; height: auto; display: block; margin: 12px auto; border-radius: 8px;">
+        <div class="situation-img-legende">Doc. 1 — Dissipateur thermique (radiateur à ailettes en aluminium)</div>
+      </div>
+      <div class="situation-img-carte" style="page-break-inside: avoid; break-inside: avoid;">
+        <img src="situation_declenchante_2.jpg" alt="Vue panoramique d'une immense mine de bauxite à ciel ouvert" style="max-width: 100%; height: auto; display: block; margin: 12px auto; border-radius: 8px;">
+        <div class="situation-img-legende">Doc. 2 — Extraction minière : mine de bauxite à ciel ouvert</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question 1 : Constats -->
+  <div class="bloc-exo"
+       id="exo-constats"
+       data-exercice="redaction-ia"
+       data-niveau="OUV"
+       data-points="2"
+       data-min-chars="80"
+       data-mots="radiateur, ailettes, chaleur, extraction, fabrication, impact écologique"
+       data-consigne-ia="Évalue les constats d'observation de l'élève (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse est fantaisiste, hors-sujet ou un simple collage de mots-clés sans phrase construite, attribue STRICTEMENT 0 point. Critères : (1) l'élève relève que la forme complexe à ailettes du radiateur est nécessaire pour dissiper la chaleur et éviter la surchauffe (1 pt) ; (2) l'élève relève que l'extraction du métal et la fabrication industrielle de cette forme complexe entraînent un coût écologique important (1 pt). Plafonnement : 0,5 pt maximum si l'élève propose déjà une solution ('il faut...') au lieu de formuler des constats issus du texte et des images. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point.">
+    <div class="exo-entete">
+      <span class="exo-titre">1. Mes constats, mes observations</span>
+      <span class="exo-pts">2 pts</span>
+    </div>
+    <p style="margin:0 0 6px; font-style:italic;">À partir de la situation déclenchante et des deux photographies, rédige deux phrases complètes pour expliquer ce que tu observes (utilité de la forme à ailettes et problème environnemental soulevé).</p>
+    <div class="mots-cles-liste"></div>
+    <textarea class="zone-texte" spellcheck="false" placeholder="J'observe que le radiateur possède de nombreuses ailettes pour... Cependant, la fabrication et l'extraction..."></textarea>
+    <div class="print-texte-eleve"></div>
+    <div class="texte-meta"><span class="compteur-chars">0 / 80 caractères min.</span></div>
+    <div class="retour-ia"></div>
+    <div class="corrige-exo"><strong>Constats attendus :</strong> Le radiateur possède une forme complexe à ailettes indispensable pour évacuer la chaleur et éviter la surchauffe des composants électroniques. Cependant, l'extraction du minerai (bauxite) et la fabrication industrielle de cette pièce génèrent un impact écologique important.</div>
+  </div>
+
+  <div class="encadre alerte" style="page-break-inside: avoid; break-inside: avoid;">
+    <strong>2. Problème à résoudre :</strong><br>
+    Comment la forme du radiateur impose-t-elle un procédé de réalisation spécifique et influence-t-elle l'impact environnemental de la pièce tout au long de son cycle de vie ?
+  </div>
+
+  <!-- Question 2 : Hypothèses -->
+  <div class="bloc-exo"
+       id="exo-hypotheses"
+       data-exercice="redaction-ia"
+       data-niveau="OUV"
+       data-points="2"
+       data-min-chars="50"
+       data-mots="procédé, surface, énergie, recyclage, matière, extrusion"
+       data-consigne-ia="Évalue les hypothèses de l'élève (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse contient une phrase absurde, une blague ou un collage de mots-clés sans sens, attribue STRICTEMENT 0 point. Critères : (1) l'élève formule une hypothèse logique reliant la forme à ailettes à la surface d'échange thermique ou au choix d'un procédé industriel adapté (1 pt) ; (2) l'élève propose une piste cohérente pour limiter l'impact environnemental (recyclage de l'aluminium, réduction de la matière, optimisation du procédé) (1 pt). Plafonnement : 1 pt maximum si une seule des deux dimensions (forme/procédé OU environnement) est abordée. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point.">
+    <div class="exo-entete">
+      <span class="exo-titre">3. Mes idées pour résoudre le problème (Hypothèses)</span>
+      <span class="exo-pts">2 pts</span>
+    </div>
+    <p style="margin:0 0 6px; font-style:italic;">Propose tes hypothèses : pourquoi ne peut-on pas se contenter d'un bloc lisse et comment pourrait-on limiter l'impact écologique de ce radiateur ?</p>
+    <div class="mots-cles-liste"></div>
+    <textarea class="zone-texte" spellcheck="false" placeholder="Je pense qu'un bloc lisse n'a pas assez de surface pour refroidir... Pour polluer moins, on pourrait..."></textarea>
+    <div class="print-texte-eleve"></div>
+    <div class="texte-meta"><span class="compteur-chars">0 / 50 caractères min.</span></div>
+    <div class="retour-ia"></div>
+    <div class="corrige-exo"><strong>Pistes d'hypothèses :</strong> Un bloc lisse n'offre pas une surface de contact suffisante avec l'air pour refroidir efficacement le processeur. Pour réduire son impact écologique tout en conservant les ailettes, on peut choisir un procédé sans perte de matière (comme l'extrusion) et utiliser de l'aluminium recyclé.</div>
+  </div>
+</section><section class="carte">
+  <h2><span class="badge-niv n1">Niveau 1 — Connaissance</span> Identifier les étapes du cycle de vie et les procédés liés à la forme</h2>
+
+  <!-- Encart obligatoire des 2 vidéos de cours PodEduc -->
+  <div class="mandatory-video-box" id="block-videos" style="page-break-inside: avoid; break-inside: avoid;">
+    <div class="mandatory-video-header">🎬 Ressources obligatoires à visionner avant de commencer</div>
+    <ol>
+      <li>Ouvre et regarde attentivement les <strong>2 capsules vidéo officielles</strong> ci-dessous (les boutons passent au vert une fois ouverts).</li>
+      <li>Coche ensuite la case de confirmation pour débloquer la validation finale de ta copie.</li>
+    </ol>
+    <div class="video-buttons-row">
+      <a class="video-btn"
+         id="btn-vid-1"
+         href="https://podeduc.apps.education.fr/video/113114-sfc1g-les-etapes-du-cycle-de-vie-dun-ost-extraction-traitement-fabrication-assemblage-utilisation-fin-de-vie-transport"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="marquerVideoVue('btn-vid-1', 'tag-vid-1')">
+        ▶ Vidéo 1 (SFC1g) : Les étapes du cycle de vie d'un OST
+        <span class="video-status-tag" id="tag-vid-1">À ouvrir</span>
+      </a>
+      <a class="video-btn"
+         id="btn-vid-2"
+         href="https://podeduc.apps.education.fr/video/113107-sfc1h-lincidence-environnementale"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="marquerVideoVue('btn-vid-2', 'tag-vid-2')">
+        ▶ Vidéo 2 (SFC1h) : L'incidence environnementale
+        <span class="video-status-tag" id="tag-vid-2">À ouvrir</span>
+      </a>
+    </div>
+    <label class="video-confirm-label" for="check-videos">
+      <input type="checkbox" id="check-videos" onchange="sauvegarderEtat()">
+      <span>Je confirme avoir visionné les 2 vidéos de cours (SFC1g et SFC1h) pour répondre aux exercices.</span>
+    </label>
+  </div>
+
+  <!-- Exercice N1.1 : Ordre chronologique (1.25 pt) -->
+  <div class="bloc-exo" id="exo-n1-1" data-exercice="ordre" data-niveau="N1" data-points="1.25">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 1.1 — Chronologie du cycle de vie du radiateur</span>
+      <span class="exo-pts">1,25 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Utilise les flèches ▲ et ▼ pour replacer dans l'ordre chronologique les 5 grandes étapes du cycle de vie du radiateur (de l'extraction de la matière première jusqu'au recyclage).</p>
+    <ul class="ordre-liste">
+      <li class="ordre-item" data-ordre="1"><strong>Extraction des matières premières :</strong> prélèvement du minerai de bauxite dans une mine.</li>
+      <li class="ordre-item" data-ordre="2"><strong>Fabrication et assemblage :</strong> mise en forme des ailettes en usine et fixation dans l'ordinateur.</li>
+      <li class="ordre-item" data-ordre="3"><strong>Transport :</strong> acheminement des radiateurs par camion ou porte-conteneurs vers les lieux de vente.</li>
+      <li class="ordre-item" data-ordre="4"><strong>Utilisation :</strong> dissipation de la chaleur du processeur chez le consommateur.</li>
+      <li class="ordre-item" data-ordre="5"><strong>Fin de vie :</strong> tri de la pièce usagée puis refonte de l'aluminium pour créer de nouveaux objets.</li>
+    </ul>
+    <div class="corrige-exo"><strong>Ordre exact (Fiche SFC1g) :</strong> 1. Extraction des matières premières → 2. Fabrication et assemblage → 3. Transport → 4. Utilisation → 5. Fin de vie (recyclage, valorisation ou destruction).</div>
+  </div>
+
+  <!-- Exercice N1.2 : Association libre (1.25 pt) -->
+  <div class="bloc-exo" id="exo-n1-2" data-exercice="association" data-niveau="N1" data-points="1.25">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 1.2 — Associer chaque étape à son rôle ou impact</span>
+      <span class="exo-pts">1,25 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Clique sur un élément de la colonne de gauche puis sur sa correspondance dans la colonne de droite pour former 4 paires colorées.</p>
+    <div class="assoc-grille">
+      <div class="assoc-col">
+        <div class="assoc-col-titre">Étapes du cycle de vie</div>
+        <button type="button" class="assoc-item" data-paire="p1">Extraction du minerai (bauxite)</button>
+        <button type="button" class="assoc-item" data-paire="p2">Fabrication par extrusion</button>
+        <button type="button" class="assoc-item" data-paire="p3">Transport des radiateurs</button>
+        <button type="button" class="assoc-item" data-paire="p4">Fin de vie en centre de tri</button>
+      </div>
+      <div class="assoc-col">
+        <div class="assoc-col-titre">Description ou incidence</div>
+        <button type="button" class="assoc-item" data-paire="p3">Forme volumineuse qui occupe beaucoup d'espace et augmente la pollution</button>
+        <button type="button" class="assoc-item" data-paire="p1">Très forte consommation d'énergie et destruction des sols naturels</button>
+        <button type="button" class="assoc-item" data-paire="p4">Refonte de l'aluminium pour être recyclé en de nouvelles pièces</button>
+        <button type="button" class="assoc-item" data-paire="p2">Pousser le métal à travers une matrice pour créer les ailettes sans gaspillage</button>
+      </div>
+    </div>
+    <div class="corrige-exo"><strong>Corrigé :</strong> Extraction → forte consommation d'énergie et destruction des sols ; Fabrication par extrusion → pousser le métal à travers une matrice ; Transport → forme volumineuse augmentant la pollution ; Fin de vie → refonte pour recyclage.</div>
+  </div>
+
+  <!-- Exercice N1.3 : Texte à trous (1.25 pt) -->
+  <div class="bloc-exo" id="exo-n1-3" data-exercice="texte-trous" data-niveau="N1" data-points="1.25">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 1.3 — Compléter la synthèse sur le radiateur à ailettes</span>
+      <span class="exo-pts">1,25 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Clique sur un mot de la banque puis sur l'emplacement vide correspondant dans le texte.</p>
+    <div class="banque-mots">
+      <button type="button" class="mot-banque">cycle de vie</button>
+      <button type="button" class="mot-banque">extrusion</button>
+      <button type="button" class="mot-banque">surface de contact</button>
+      <button type="button" class="mot-banque">assemblage</button>
+      <button type="button" class="mot-banque">recyclé</button>
+    </div>
+    <p style="line-height:2; background:#fff; padding:12px; border-radius:8px; border:1px solid var(--bordure); margin:0;">
+      L'ensemble des étapes d'un objet technique, de l'extraction des matières premières jusqu'à sa fin de vie, s'appelle le <span class="trou" data-rep="cycle de vie"></span>. Pour obtenir la forme profilée des ailettes tout en limitant les pertes de métal, l'industrie utilise le procédé d'<span class="trou" data-rep="extrusion"></span>. Lors de l'<span class="trou" data-rep="assemblage"></span>, le radiateur est fixé sur les autres composants du système. Pendant l'utilisation, ses ailettes augmentent la <span class="trou" data-rep="surface de contact"></span> avec l'air pour mieux refroidir l'appareil. Enfin, si le tri est respecté, l'aluminium pur est refondu pour être <span class="trou" data-rep="recyclé"></span>.
+    </p>
+    <div class="corrige-exo"><strong>Texte complété :</strong> ... s'appelle le <strong>cycle de vie</strong>. ... le procédé d'<strong>extrusion</strong>. Lors de l'<strong>assemblage</strong>, le radiateur est fixé... augmentent la <strong>surface de contact</strong> avec l'air... pour être <strong>recyclé</strong>.</div>
+  </div>
+
+  <!-- Exercice N1.4 : QCM (1.25 pt) -->
+  <div class="bloc-exo" id="exo-n1-4" data-exercice="qcm" data-niveau="N1" data-points="1.25">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 1.4 — Identifier les flux entrants lors de la fabrication</span>
+      <span class="exo-pts">1,25 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Parmi les propositions suivantes, laquelle fait partie des <strong>flux entrants</strong> indispensables lors de l'étape de fabrication du radiateur en usine ?</p>
+    <div class="qcm-options">
+      <div class="qcm-option" data-correct="true">L'énergie électrique nécessaire pour alimenter les machines de l'usine.</div>
+      <div class="qcm-option" data-correct="false">La chaleur dissipée dans l'air ambiant par le processeur en marche.</div>
+      <div class="qcm-option" data-correct="false">Les gaz d'échappement rejetés par les camions de livraison finaux.</div>
+      <div class="qcm-option" data-correct="false">Le minerai de bauxite brut tout juste extrait de la roche.</div>
+    </div>
+    <div class="corrige-exo"><strong>Réponse exacte :</strong> L'énergie électrique nécessaire pour faire fonctionner les presses et machines de l'usine (en plus de l'aluminium déjà affiné).</div>
+  </div>
+</section><section class="carte">
+  <h2><span class="badge-niv n2">Niveau 2 — Compréhension</span> Expliquer les liens entre géométrie, procédé et conséquences écologiques</h2>
+
+  <!-- Mémo visuel HTML/CSS sur une seule ligne -->
+  <div class="schema-chaine-modele-box" style="page-break-inside: avoid; break-inside: avoid;">
+    <div class="schema-chaine-modele-titre">Chaîne des interactions entre la forme du radiateur et son impact écologique</div>
+    <div class="schema-ligne-unique">
+      <div class="schema-bloc-fonction f-alim">
+        <span class="f-titre">1. Géométrie</span>
+        <span class="f-comp">Ailettes fines et parallèles</span>
+        <span class="f-detail">Grande surface d'échange thermique</span>
+      </div>
+      <div class="schema-flux-fleche flux-elec">
+        <span class="flux-label">Impose</span>
+        <span class="flux-symbole">➔</span>
+      </div>
+      <div class="schema-bloc-fonction f-dist">
+        <span class="f-titre">2. Procédé</span>
+        <span class="f-comp">Extrusion monobloc</span>
+        <span class="f-detail">Zéro copeau, pas de soudure</span>
+      </div>
+      <div class="schema-flux-fleche flux-elec">
+        <span class="flux-label">Influence</span>
+        <span class="flux-symbole">➔</span>
+      </div>
+      <div class="schema-bloc-fonction f-conv">
+        <span class="f-titre">3. Usage</span>
+        <span class="f-comp">Refroidissement actif</span>
+        <span class="f-detail">Prolonge la durée de vie du PC</span>
+      </div>
+      <div class="schema-flux-fleche flux-meca">
+        <span class="flux-label">Facilite</span>
+        <span class="flux-symbole">➔</span>
+      </div>
+      <div class="schema-bloc-fonction f-trans">
+        <span class="f-titre">4. Fin de vie</span>
+        <span class="f-comp">Métal pur non peint</span>
+        <span class="f-detail">Recyclage infini par refonte</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exercice N2.1 : Tri en bacs (1.5 pt) -->
+  <div class="bloc-exo" id="exo-n2-1" data-exercice="tri-bacs" data-niveau="N2" data-points="1.5">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 2.1 — Classer les incidences environnementales du radiateur (Fiche SFC1h)</span>
+      <span class="exo-pts">1,5 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Clique sur une étiquette dans la réserve puis clique sur le bac correspondant pour classer les effets négatifs et les effets positifs (ou réductions d'impact) tout au long du cycle de vie.</p>
+    <div class="tri-reserve">
+      <span class="tri-chip" data-bac="bac1">Ailettes très épaisses augmentant le minerai extrait</span>
+      <span class="tri-chip" data-bac="bac1">Coloration chimique toxique compliquant le recyclage</span>
+      <span class="tri-chip" data-bac="bac1">Consommation d'énergie de l'usine d'extrusion</span>
+      <span class="tri-chip" data-bac="bac2">Dissipation thermique prolongeant la vie des composants</span>
+      <span class="tri-chip" data-bac="bac2">Miniaturisation permettant plus de pièces par camion</span>
+      <span class="tri-chip" data-bac="bac2">Extrusion monobloc supprimant colles et soudures</span>
+    </div>
+    <div class="grille-2">
+      <div class="tri-bac" data-bac-cible="bac1">
+        <h4>⚠️ Incidences environnementales NÉGATIVES (pollutions, consommation, freins au tri)</h4>
+        <div class="tri-bac-contenu"></div>
+      </div>
+      <div class="tri-bac" data-bac-cible="bac2">
+        <h4>🌿 Incidences POSITIVES ou réductions d'impact (longévité, économies)</h4>
+        <div class="tri-bac-contenu"></div>
+      </div>
+    </div>
+    <div class="corrige-exo"><strong>Corrigé :</strong><br>• <strong>Incidences négatives :</strong> ailettes trop épaisses (plus d'extraction), coloration chimique toxique (freine le recyclage), énergie consommée en usine.<br>• <strong>Incidences positives / gains :</strong> dissipation thermique évitant la surchauffe des composants, miniaturisation réduisant le transport, extrusion monobloc évitant colles et soudures.</div>
+  </div>
+
+  <!-- Exercice N2.2 : Menus déroulants multiples (1.5 pt) -->
+  <div class="bloc-exo" id="exo-n2-2" data-exercice="select-multi" data-niveau="N2" data-points="1.5">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 2.2 — Expliquer les choix de conception et de fabrication</span>
+      <span class="exo-pts">1,5 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Pour chacune des 4 questions ci-dessous, sélectionne l'explication scientifique exacte dans le menu déroulant.</p>
+    <table style="width:100%; border-collapse:collapse; background:#fff; page-break-inside: avoid; break-inside: avoid;">
+      <thead>
+        <tr style="background:#e2e8f0; text-align:left;">
+          <th style="padding:8px; border:1px solid var(--bordure); width:46%;">Question d'analyse</th>
+          <th style="padding:8px; border:1px solid var(--bordure); width:54%;">Explication technique et écologique</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>1.</strong> Pourquoi l'extrusion limite-t-elle l'impact environnemental par rapport à l'usinage ?</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir une explication --</option>
+              <option value="true">Elle génère très peu de copeaux et limite les pertes de matière première.</option>
+              <option value="false">Elle utilise uniquement des plastiques biodégradables dans la nature.</option>
+              <option value="false">Elle supprime totalement le transport entre l'usine et le magasin.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>2.</strong> Pourquoi fabriquer le radiateur en une seule pièce monobloc ?</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir une explication --</option>
+              <option value="true">Cela évite d'utiliser des colles chimiques ou des soudures énergivores.</option>
+              <option value="false">Cela empêche la chaleur de se dissiper dans l'air de la pièce.</option>
+              <option value="false">Cela oblige à jeter l'ordinateur plus rapidement après l'achat.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>3.</strong> Que se passerait-il si le radiateur était un simple cube plein tout lisse ?</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir une explication --</option>
+              <option value="true">Sa fabrication serait plus simple mais il ne dissiperait pas bien la chaleur.</option>
+              <option value="false">Sa fabrication serait plus complexe et son refroidissement bien meilleur.</option>
+              <option value="false">Il faudrait assembler de nombreuses pièces par soudure électrique.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>4.</strong> Pourquoi penser au recyclage dès la conception de la forme du radiateur ?</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir une explication --</option>
+              <option value="true">Pour obtenir une pièce facilement démontable et en métal pur refondable.</option>
+              <option value="false">Pour que la pièce se désintègre toute seule après quelques mois.</option>
+              <option value="false">Pour revendre le radiateur plus cher lors de la commercialisation.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="corrige-exo"><strong>Corrigé :</strong> 1. Très peu de copeaux et de pertes de matière ; 2. Évite colles chimiques et soudures énergivores ; 3. Fabrication simple mais mauvaise dissipation thermique ; 4. Géométrie démontable et métal pur refondable.</div>
+  </div>
+
+  <!-- Exercice N2.3 : Association (1 pt) -->
+  <div class="bloc-exo" id="exo-n2-3" data-exercice="association" data-niveau="N2" data-points="1">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 2.3 — Relier chaque caractéristique géométrique à sa conséquence</span>
+      <span class="exo-pts">1 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Associe chaque choix technique de gauche à son impact direct sur le cycle de vie à droite.</p>
+    <div class="assoc-grille">
+      <div class="assoc-col">
+        <div class="assoc-col-titre">Choix technique</div>
+        <button type="button" class="assoc-item" data-paire="p1">Ailettes fines et bien dimensionnées</button>
+        <button type="button" class="assoc-item" data-paire="p2">Peinture ou traitement de surface chimique</button>
+        <button type="button" class="assoc-item" data-paire="p3">Miniaturisation de la taille du radiateur</button>
+        <button type="button" class="assoc-item" data-paire="p4">Géométrie en aluminium pur sans revêtement</button>
+      </div>
+      <div class="assoc-col">
+        <div class="assoc-col-titre">Conséquence écologique</div>
+        <button type="button" class="assoc-item" data-paire="p1">Diminue la quantité de minerai à extraire dès le départ</button>
+        <button type="button" class="assoc-item" data-paire="p2">Complique la refonte et le recyclage en fin de vie</button>
+        <button type="button" class="assoc-item" data-paire="p3">Permet d'emballer plus de pièces par camion de transport</button>
+        <button type="button" class="assoc-item" data-paire="p4">La pièce entière peut être fondue et recyclée malgré sa forme complexe</button>
+      </div>
+    </div>
+    <div class="corrige-exo"><strong>Corrigé :</strong> Ailettes fines → moins de minerai extrait ; Peinture chimique → complique le recyclage ; Miniaturisation → plus de pièces par camion ; Aluminium pur → refonte et recyclage intégral malgré la forme complexe.</div>
+  </div>
+
+  <!-- Exercice N2.4 : QCM (1 pt) -->
+  <div class="bloc-exo" id="exo-n2-4" data-exercice="qcm" data-niveau="N2" data-points="1">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 2.4 — Justifier l'énergie dépensée lors de la fabrication</span>
+      <span class="exo-pts">1 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Comment justifie-t-on écologiquement l'énergie importante dépensée en usine pour fabriquer cette forme complexe à ailettes ?</p>
+    <div class="qcm-options">
+      <div class="qcm-option" data-correct="true">Elle est justifiée par les économies de ressources réalisées ensuite : en évitant la surchauffe, le radiateur prolonge la durée de vie de tout l'appareil.</div>
+      <div class="qcm-option" data-correct="false">Elle est annulée par le transport maritime qui ne rejette aucun gaz à effet de serre.</div>
+      <div class="qcm-option" data-correct="false">Elle est compensée parce que le radiateur produit lui-même de l'électricité renouvelable.</div>
+      <div class="qcm-option" data-correct="false">Elle n'est pas justifiable car on pourrait fabriquer un radiateur performant en bois massif.</div>
+    </div>
+    <div class="corrige-exo"><strong>Réponse exacte :</strong> L'énergie investie à la fabrication est compensée pendant la phase d'utilisation car le refroidissement empêche les pannes prématurées et évite de remplacer tout le système technique.</div>
+  </div>
+</section><section class="carte">
+  <h2><span class="badge-niv n3">Niveau 3 — Application</span> Associer forme et procédé et repérer les étapes à fort impact</h2>
+
+  <!-- Exercice N3.1 : Chaîne logique interactive (1.25 pt) -->
+  <div class="bloc-exo" id="exo-n3-1" data-exercice="chaine-energie" data-niveau="N3" data-points="1.25">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 3.1 — Reconstituer la filière d'un radiateur éco-conçu</span>
+      <span class="exo-pts">1,25 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Clique sur une case bleue <code>[ ? ]</code> puis sélectionne la solution technique adaptée (parmi les 6 pastilles) pour limiter l'impact environnemental à chaque étape.</p>
+    <div class="banque-energies">
+      <button type="button" class="energie-pill" data-energie="recycle">Aluminium 100 % recyclé</button>
+      <button type="button" class="energie-pill" data-energie="extrusion">Extrusion monobloc sans copeaux</button>
+      <button type="button" class="energie-pill" data-energie="locale">Usine locale de proximité</button>
+      <button type="button" class="energie-pill" data-energie="vis">Fixation par vis démontables</button>
+      <button type="button" class="energie-pill" data-energie="usinage">Usinage dans un bloc plein</button>
+      <button type="button" class="energie-pill" data-energie="colle">Collage chimique définitif</button>
+    </div>
+    <div class="chaine-schema">
+      <div class="chaine-etape-col">
+        <span class="chaine-etape-titre">1. Matière première</span>
+        <div class="chaine-slot" data-rep="recycle"></div>
+      </div>
+      <div class="chaine-fleche">➔</div>
+      <div class="chaine-etape-col">
+        <span class="chaine-etape-titre">2. Mise en forme</span>
+        <div class="chaine-slot" data-rep="extrusion"></div>
+      </div>
+      <div class="chaine-fleche">➔</div>
+      <div class="chaine-etape-col">
+        <span class="chaine-etape-titre">3. Logistique</span>
+        <div class="chaine-slot" data-rep="locale"></div>
+      </div>
+      <div class="chaine-fleche">➔</div>
+      <div class="chaine-etape-col">
+        <span class="chaine-etape-titre">4. Assemblage</span>
+        <div class="chaine-slot" data-rep="vis"></div>
+      </div>
+    </div>
+    <div class="corrige-exo"><strong>Filière optimale :</strong> 1. Aluminium 100 % recyclé (supprime l'extraction minière) → 2. Extrusion monobloc sans copeaux (forme les ailettes parallèles sans gaspillage) → 3. Usine locale de proximité (réduit le transport) → 4. Fixation par vis démontables (facilite la réparation et le tri en fin de vie).</div>
+  </div>
+
+  <!-- Exercice N3.2 : Études de cas concrètes par menus déroulants (1.5 pt) -->
+  <div class="bloc-exo" id="exo-n3-2" data-exercice="select-multi" data-niveau="N3" data-points="1.5">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 3.2 — Évaluer les conséquences de 5 décisions techniques</span>
+      <span class="exo-pts">1,5 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Pour chacune des 5 situations concrètes suivantes, identifie la conséquence directe sur le procédé ou sur le cycle de vie.</p>
+    <table style="width:100%; border-collapse:collapse; background:#fff; page-break-inside: avoid; break-inside: avoid;">
+      <thead>
+        <tr style="background:#e2e8f0; text-align:left;">
+          <th style="padding:8px; border:1px solid var(--bordure); width:46%;">Situation concrète</th>
+          <th style="padding:8px; border:1px solid var(--bordure); width:54%;">Conséquence directe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>1.</strong> On réduit la hauteur des ailettes de 50 % pour gagner de la place dans les camions.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la conséquence --</option>
+              <option value="true">Le radiateur dissipe moins bien la chaleur, risquant d'endommager le système.</option>
+              <option value="false">La quantité de minerai extraite dans les mines augmente fortement.</option>
+              <option value="false">L'étape de fin de vie produit des déchets radioactifs toxiques.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>2.</strong> La poussière bloque l'air entre les ailettes d'une génératrice mal entretenue.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la conséquence --</option>
+              <option value="true">L'appareil surchauffe et s'use vite, avançant son passage à la fin de vie.</option>
+              <option value="false">L'appareil consomme moins d'électricité pendant son utilisation.</option>
+              <option value="false">La pollution du transport diminue car l'appareil devient plus léger.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>3.</strong> On remplace les longues ailettes droites par des petits picots cylindriques non extrudables.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la conséquence --</option>
+              <option value="true">Il faut changer de procédé et passer au moulage avec de nouveaux équipements.</option>
+              <option value="false">Le procédé d'extrusion reste identique quelle que soit la forme en 3D.</option>
+              <option value="false">L'assemblage devient la seule étape nécessaire du cycle de vie.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>4.</strong> On peint le radiateur en noir pour des raisons purement esthétiques.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la conséquence --</option>
+              <option value="true">La fin de vie est polluante car il faut séparer la peinture chimique avant la refonte.</option>
+              <option value="false">L'utilisation consomme beaucoup plus d'électricité chaque jour.</option>
+              <option value="false">Il faut creuser plus profondément pour extraire du métal noir.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>5.</strong> On constate que la base du radiateur est deux fois plus épaisse que nécessaire.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la conséquence --</option>
+              <option value="true">On affine la base dès la conception pour économiser la matière dès l'extraction.</option>
+              <option value="false">On ajoute une coque plastique par-dessus pour masquer l'épaisseur.</option>
+              <option value="false">On supprime toutes les ailettes pour compenser la masse de la base.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="corrige-exo"><strong>Corrigé :</strong> 1. Moins bonne dissipation thermique ; 2. Surchauffe et fin de vie prématurée ; 3. Changement de procédé vers le moulage ; 4. Séparation chimique complexe en fin de vie ; 5. Affinement de la base pour économiser la matière.</div>
+  </div>
+
+  <!-- Exercice N3.3 : Tri en bacs Formes <-> Procédés (1.25 pt) -->
+  <div class="bloc-exo" id="exo-n3-3" data-exercice="tri-bacs" data-niveau="N3" data-points="1.25">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 3.3 — Associer chaque géométrie de pièce à son procédé adapté</span>
+      <span class="exo-pts">1,25 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Classe les 6 descriptions de pièces dans le bac correspondant au procédé industriel le plus adapté à leur géométrie.</p>
+    <div class="tri-reserve">
+      <span class="tri-chip" data-bac="bac1">Radiateur à longues ailettes parallèles</span>
+      <span class="tri-chip" data-bac="bac1">Profilé métallique à section constante</span>
+      <span class="tri-chip" data-bac="bac2">Dissipateur à picots cylindriques multiples</span>
+      <span class="tri-chip" data-bac="bac2">Pièce aux formes courbes et reliefs fermés</span>
+      <span class="tri-chip" data-bac="bac3">Ailettes fines formées à froid sans chauffe</span>
+      <span class="tri-chip" data-bac="bac3">Capot métallique mince plié à froid</span>
+    </div>
+    <div class="grille-3">
+      <div class="tri-bac" data-bac-cible="bac1">
+        <h4>Extrusion (poussée dans une matrice)</h4>
+        <div class="tri-bac-contenu"></div>
+      </div>
+      <div class="tri-bac" data-bac-cible="bac2">
+        <h4>Moulage (métal en fusion dans un moule)</h4>
+        <div class="tri-bac-contenu"></div>
+      </div>
+      <div class="tri-bac" data-bac-cible="bac3">
+        <h4>Pliage de tôles (déformation à froid)</h4>
+        <div class="tri-bac-contenu"></div>
+      </div>
+    </div>
+    <div class="corrige-exo"><strong>Corrigé :</strong><br>• <strong>Extrusion :</strong> longues ailettes parallèles et profilés à section constante.<br>• <strong>Moulage :</strong> picots cylindriques et formes courbes à reliefs fermés.<br>• <strong>Pliage de tôles :</strong> ailettes en feuille mince formées à froid et capots pliés.</div>
+  </div>
+
+  <!-- Exercice N3.4 : QCM (1 pt) -->
+  <div class="bloc-exo" id="exo-n3-4" data-exercice="qcm" data-niveau="N3" data-points="1">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 3.4 — Arbitrer entre l'usinage et l'extrusion</span>
+      <span class="exo-pts">1 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Vous devez choisir entre un radiateur usiné dans un bloc plein (beaucoup de copeaux) et un radiateur extrudé (zéro copeau). Pour limiter l'impact environnemental de la fabrication, quel choix faites-vous ?</p>
+    <div class="qcm-options">
+      <div class="qcm-option" data-correct="true">Le radiateur extrudé, car il utilise uniquement la quantité de matière nécessaire à sa forme finale sans gaspillage.</div>
+      <div class="qcm-option" data-correct="false">Le radiateur usiné, car les copeaux d'aluminium s'évaporent naturellement sans polluer.</div>
+      <div class="qcm-option" data-correct="false">Le radiateur usiné, car creuser un bloc plein augmente la conductivité thermique du métal.</div>
+      <div class="qcm-option" data-correct="false">Le radiateur extrudé, car il devient indestructible et supprime totalement l'étape de fin de vie.</div>
+    </div>
+    <div class="corrige-exo"><strong>Réponse exacte :</strong> L'extrusion évite le gaspillage de matière première (pas de copeaux à refondre) et consomme moins d'énergie par pièce produite.</div>
+  </div>
+</section><section class="carte">
+  <h2><span class="badge-niv n4">Niveau 4 — Analyse</span> Proposer et argumenter des solutions d'écoconception</h2>
+
+  <!-- Exercice N4.1 : Audit ACV par menus déroulants (1.5 pt) -->
+  <div class="bloc-exo" id="exo-n4-1" data-exercice="select-multi" data-niveau="N4" data-points="1.5">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 4.1 — Audit d'Analyse de Cycle de Vie (ACV) : corriger les points critiques</span>
+      <span class="exo-pts">1,5 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">En tant qu'ingénieur en écoconception, sélectionne la modification technique la plus pertinente pour résoudre chacun des 5 problèmes révélés par l'ACV.</p>
+    <table style="width:100%; border-collapse:collapse; background:#fff; page-break-inside: avoid; break-inside: avoid;">
+      <thead>
+        <tr style="background:#e2e8f0; text-align:left;">
+          <th style="padding:8px; border:1px solid var(--bordure); width:46%;">Constat critique de l'ACV</th>
+          <th style="padding:8px; border:1px solid var(--bordure); width:54%;">Solution d'écoconception justifiée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>1.</strong> Le bilan carbone montre que l'extraction minière est catastrophique.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la solution --</option>
+              <option value="true">Utiliser exclusivement de l'aluminium 100 % recyclé en gardant la même forme.</option>
+              <option value="false">Remplacer le radiateur par une sphère pleine qui refroidit très mal.</option>
+              <option value="false">Supprimer le radiateur au risque de détruire le processeur en marche.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>2.</strong> Des ailettes trop fines et fragiles cassent souvent lors du montage en usine.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la solution --</option>
+              <option value="true">Épaissir légèrement les ailettes pour supprimer les rebuts et le gaspillage.</option>
+              <option value="false">Conserver ces rebuts car les pièces cassées s'évaporent sans polluer.</option>
+              <option value="false">Augmenter la cadence de production pour compenser les pièces cassées.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>3.</strong> Le soudage des ailettes sur la base (assemblage) est l'étape la plus polluante.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la solution --</option>
+              <option value="true">Réaliser la pièce en un seul bloc extrudé (monobloc) pour supprimer la soudure.</option>
+              <option value="false">Utiliser une colle chimique toxique pour remplacer la soudure électrique.</option>
+              <option value="false">Supprimer l'étape de fin de vie pour compenser la pollution de la soudure.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>4.</strong> Un alliage bon marché de plusieurs métaux indissociables empêche le tri.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la solution --</option>
+              <option value="true">Choisir un aluminium pur monomatériau afin de garantir le recyclage final.</option>
+              <option value="false">Conserver l'alliage car il rend la pièce totalement en apesanteur.</option>
+              <option value="false">Ajouter une couche de vernis pour isoler l'alliage pendant l'usage.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px; border:1px solid var(--bordure);"><strong>5.</strong> Chaque modèle d'appareil utilise un radiateur de dimension différente.</td>
+          <td style="padding:8px; border:1px solid var(--bordure);">
+            <select class="select-exo">
+              <option value="">-- Choisir la solution --</option>
+              <option value="true">Standardiser une forme commune à 10 appareils pour limiter les procédés et faciliter le tri.</option>
+              <option value="false">Obliger chaque client à découper lui-même son radiateur à la scie.</option>
+              <option value="false">Utiliser du plastique jetable pour réduire le coût de fabrication.</option>
+            </select>
+            <div class="print-select-eleve"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="corrige-exo"><strong>Corrigé :</strong> 1. Aluminium 100 % recyclé ; 2. Renforcer légèrement les ailettes pour éviter les rebuts ; 3. Extrusion monobloc sans soudure ; 4. Métal pur recyclable ; 5. Standardisation multi-appareils.</div>
+  </div>
+
+  <!-- Exercice N4.2 : Association avancée (1 pt) -->
+  <div class="bloc-exo" id="exo-n4-2" data-exercice="association" data-niveau="N4" data-points="1">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 4.2 — Relier chaque levier d'écoconception à son bénéfice global</span>
+      <span class="exo-pts">1 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Associe chaque stratégie d'optimisation de gauche à sa justification écologique à droite.</p>
+    <div class="assoc-grille">
+      <div class="assoc-col">
+        <div class="assoc-col-titre">Stratégie d'écoconception</div>
+        <button type="button" class="assoc-item" data-paire="p1">Simulation numérique 3D avant fabrication</button>
+        <button type="button" class="assoc-item" data-paire="p2">Pliage de tôles fines à froid (sans chauffe)</button>
+        <button type="button" class="assoc-item" data-paire="p3">Plaque lisse pour composant chauffant peu</button>
+        <button type="button" class="assoc-item" data-paire="p4">Maintien de l'aluminium pur malgré son extraction</button>
+      </div>
+      <div class="assoc-col">
+        <div class="assoc-col-titre">Justification écologique</div>
+        <button type="button" class="assoc-item" data-paire="p1">Tester virtuellement le refroidissement et retirer la matière inutile sans gaspillage</button>
+        <button type="button" class="assoc-item" data-paire="p2">Consommer beaucoup moins d'énergie que le moulage de métal en fusion</button>
+        <button type="button" class="assoc-item" data-paire="p3">Simplifier le procédé et économiser la matière tout en assurant la fonction</button>
+        <button type="button" class="assoc-item" data-paire="p4">Bénéficier d'un métal léger (transport) et recyclable à l'infini (fin de vie)</button>
+      </div>
+    </div>
+    <div class="corrige-exo"><strong>Corrigé :</strong> Simulation 3D → éliminer la matière inutile avant production ; Pliage à froid → économie d'énergie vs moulage ; Plaque lisse adaptée → procédé simplifié ; Aluminium pur → léger et recyclable à l'infini.</div>
+  </div>
+
+  <!-- Exercice N4.3 : QCM de synthèse d'écoconception (1 pt) -->
+  <div class="bloc-exo" id="exo-n4-3" data-exercice="qcm" data-niveau="N4" data-points="1">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 4.3 — Règle d'or reliant forme, procédé et cycle de vie</span>
+      <span class="exo-pts">1 pt</span>
+    </div>
+    <p style="margin:0 0 8px; font-style:italic;">Pour conclure ton analyse d'écoconception, quelle affirmation lie parfaitement la forme de la pièce, son procédé de réalisation et son cycle de vie ?</p>
+    <div class="qcm-options">
+      <div class="qcm-option" data-correct="true">« La forme dicte le procédé : optimiser cette forme permet de fabriquer avec moins d'énergie et de matière, améliorant tout le cycle de vie. »</div>
+      <div class="qcm-option" data-correct="false">« Le cycle de vie d'une pièce n'a aucun rapport avec sa géométrie, seul le pays d'extraction du minerai compte. »</div>
+      <div class="qcm-option" data-correct="false">« Modifier le procédé de fabrication permet de supprimer totalement l'étape de fin de vie de l'objet. »</div>
+      <div class="qcm-option" data-correct="false">« La meilleure forme est toujours la plus complexe car elle nécessite des machines lourdes très énergivores. »</div>
+    </div>
+    <div class="corrige-exo"><strong>Réponse exacte :</strong> La géométrie d'une pièce détermine directement le procédé industriel nécessaire ; l'optimiser permet d'économiser matière et énergie à chaque étape du cycle de vie.</div>
+  </div>
+
+  <!-- Exercice N4.4 : Rédaction IA d'argumentation (1.5 pt) -->
+  <div class="bloc-exo"
+       id="exo-n4-4"
+       data-exercice="redaction-ia"
+       data-niveau="N4"
+       data-points="1.5"
+       data-min-chars="100"
+       data-mots="ailettes, chaleur, extrusion, monobloc, aluminium recyclé, fin de vie"
+       data-consigne-ia="Évalue l'argumentation technique de l'élève destinée à Léo (sur 1,5 point par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse est fantaisiste, hors-sujet ou un simple collage de mots-clés sans phrase construite, attribue STRICTEMENT 0 point. Critères : (1) l'élève explique que les ailettes sont indispensables pour augmenter la surface de contact et dissiper la chaleur, contrairement à un bloc lisse (0,5 pt) ; (2) l'élève cite un procédé adapté limitant les pertes comme l'extrusion monobloc (0,5 pt) ; (3) l'élève propose au moins une solution concrète réduisant l'impact global comme l'aluminium recyclé, l'absence de peinture chimique ou la fixation démontable par vis pour la fin de vie (0,5 pt). Interdiction de féliciter l'élève si la note est inférieure ou égale à 0,5 point.">
+    <div class="exo-entete">
+      <span class="exo-titre">Exercice 4.4 — Défi d'ingénieur : répondre à la question de Léo</span>
+      <span class="exo-pts">1,5 pt</span>
+    </div>
+    <p style="margin:0 0 6px; font-style:italic;">Rédige une réponse argumentée (3 à 4 phrases) pour expliquer à Léo : <strong>(1)</strong> pourquoi un bloc lisse ne peut pas remplacer le radiateur à ailettes, <strong>(2)</strong> quel procédé industriel permet de fabriquer ces ailettes sans gaspiller de matière, et <strong>(3)</strong> comment réduire son impact écologique de l'extraction jusqu'à la fin de vie.</p>
+    <div class="mots-cles-liste"></div>
+    <textarea class="zone-texte" spellcheck="false" placeholder="Un bloc lisse n'a pas assez de surface pour évacuer la chaleur... Pour fabriquer les ailettes sans gaspillage, on utilise... Enfin, pour réduire l'impact écologique..."></textarea>
+    <div class="print-texte-eleve"></div>
+    <div class="texte-meta"><span class="compteur-chars">0 / 100 caractères min.</span></div>
+    <div class="retour-ia"></div>
+    <div class="corrige-exo"><strong>Exemple d'argumentation complète :</strong> Un bloc de métal lisse n'offre pas assez de surface de contact avec l'air pour refroidir le processeur, ce qui provoquerait une surchauffe. Pour fabriquer les ailettes sans gaspillage de matière ni soudure, on utilise l'<strong>extrusion monobloc</strong>. Enfin, on réduit fortement son impact écologique en utilisant de l'<strong>aluminium 100 % recyclé</strong>, sans peinture toxique et fixé par des vis démontables pour faciliter le recyclage en fin de vie.</div>
+  </div>
+</section><section class="carte bordure-verte">
+  <h2>Synthèse de la séance — Ce que je retiens</h2>
+
+  <!-- Question de synthèse personnelle (2 pts OUV) -->
+  <div class="bloc-exo"
+       id="exo-synthese"
+       data-exercice="redaction-ia"
+       data-niveau="OUV"
+       data-points="2"
+       data-min-chars="80"
+       data-mots="forme, procédé, cycle de vie, extraction, fabrication, recyclage"
+       data-consigne-ia="Évalue la synthèse personnelle de l'élève sur ce qu'il a retenu de la séance (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse est absurde, une blague, du remplissage ou une liste de mots-clés sans phrase construite, attribue STRICTEMENT 0 point. Critères : (1) l'élève explique que la forme d'une pièce répond à un besoin fonctionnel et impose un procédé de réalisation adapté (1 pt) ; (2) l'élève explique que chaque étape du cycle de vie (extraction, fabrication, transport, utilisation, fin de vie) a une incidence environnementale que l'on peut réduire par l'écoconception ou le recyclage (1 pt). Plafonnement : 1 pt maximum si une seule des deux notions (forme/procédé OU cycle de vie/impact) est expliquée. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point.">
+    <div class="exo-entete">
+      <span class="exo-titre">Ma synthèse : Qu'as-tu retenu de cette séance ?</span>
+      <span class="exo-pts">2 pts</span>
+    </div>
+    <p style="margin:0 0 6px; font-style:italic;">Résume en 2 à 3 phrases personnelles le lien entre la forme d'une pièce, son procédé de fabrication et son incidence environnementale tout au long de son cycle de vie.</p>
+    <div class="mots-cles-liste"></div>
+    <textarea class="zone-texte" spellcheck="false" placeholder="J'ai retenu que la forme d'une pièce détermine son procédé de réalisation... De plus, tout au long de son cycle de vie..."></textarea>
+    <div class="print-texte-eleve"></div>
+    <div class="texte-meta"><span class="compteur-chars">0 / 80 caractères min.</span></div>
+    <div class="retour-ia"></div>
+    <div class="corrige-exo"><strong>Synthèse type :</strong> La forme d'une pièce répond à une fonction technique précise et impose un procédé de réalisation adapté (comme l'extrusion pour des ailettes parallèles). Chaque étape du cycle de vie (extraction, fabrication, transport, utilisation, fin de vie) génère une incidence environnementale qu'il faut limiter grâce à l'écoconception (matière recyclée, procédé sans perte, démontabilité).</div>
+  </div>
+
+  <!-- Bilan structuré officiel révélé automatiquement après validation de la copie -->
+  <div id="synthese-corrige-officiel" style="display:none; margin-top:16px;">
+    <h3 style="color:var(--primaire-fonce); margin:0 0 10px;">À retenir — Bilan structuré de la séance</h3>
+
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+      <div class="encadre info" style="margin:0; width:100%; page-break-inside: avoid; break-inside: avoid;">
+        <strong>1. Relation Forme ↔ Procédé de réalisation (Compétence SFC13) :</strong><br>
+        La géométrie d'une pièce est conçue pour remplir une fonction technique (ex. : les ailettes augmentent la surface d'échange avec l'air pour dissiper la chaleur). Cette forme impose un <strong>procédé de réalisation</strong> adapté : <strong>extrusion</strong> pour des profilés continus sans copeaux, <strong>moulage</strong> pour des formes 3D complexes, ou <strong>pliage à froid</strong> pour des tôles minces.
+      </div>
+      <div class="encadre" style="margin:0; width:100%; page-break-inside: avoid; break-inside: avoid;">
+        <strong>2. Les 5 étapes du cycle de vie d'un OST (Fiche SFC1g) :</strong><br>
+        Un objet ou système technique passe par 5 grandes étapes ayant chacune un impact sur l'environnement : <strong>(1) Extraction des matières premières</strong>, <strong>(2) Fabrication et assemblage</strong>, <strong>(3) Transport</strong>, <strong>(4) Utilisation</strong> et <strong>(5) Fin de vie</strong> (recyclage des matériaux, valorisation de l'objet ou destruction).
+      </div>
+      <div class="encadre alerte" style="margin:0; width:100%; page-break-inside: avoid; break-inside: avoid;">
+        <strong>3. Incidence environnementale et écoconception (Fiche SFC1h) :</strong><br>
+        L'incidence environnementale regroupe les <strong>effets directs</strong> (pollution de l'air, de l'eau, du sol, consommation d'énergie, déchets) et les <strong>effets indirects</strong> (extraction des ressources naturelles, transport, construction). Pour la réduire, l'ingénieur agit sur la géométrie (pièce monobloc, moins de matière), le matériau (métal pur 100 % recyclé, sans peinture chimique) et la démontabilité (vis plutôt que colle).
+      </div>
+    </div>
+
+    <table style="width:100%; border-collapse:collapse; background:#fff; font-size:0.9rem; page-break-inside: avoid; break-inside: avoid;">
+      <thead>
+        <tr style="background:var(--primaire-fonce); color:#fff; text-align:left;">
+          <th style="padding:8px; border:1px solid var(--bordure);">Étape du cycle de vie</th>
+          <th style="padding:8px; border:1px solid var(--bordure);">Opération sur le radiateur</th>
+          <th style="padding:8px; border:1px solid var(--bordure);">Incidence environnementale</th>
+          <th style="padding:8px; border:1px solid var(--bordure);">Solution d'écoconception</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:7px; border:1px solid var(--bordure);"><strong>1. Extraction</strong></td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Extraction du minerai de bauxite</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Destruction des sols, forte énergie</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Utiliser de l'aluminium 100 % recyclé</td>
+        </tr>
+        <tr>
+          <td style="padding:7px; border:1px solid var(--bordure);"><strong>2. Fabrication et assemblage</strong></td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Mise en forme des ailettes et fixation</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Énergie d'usine, copeaux, soudures</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Extrusion monobloc sans copeaux ni colle</td>
+        </tr>
+        <tr>
+          <td style="padding:7px; border:1px solid var(--bordure);"><strong>3. Transport</strong></td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Acheminement vers usines et magasins</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Émissions de CO2 liées au volume</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Miniaturisation et production locale</td>
+        </tr>
+        <tr>
+          <td style="padding:7px; border:1px solid var(--bordure);"><strong>4. Utilisation</strong></td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Dissipation thermique du processeur</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Impact positif : évite les pannes</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Forme à ailettes optimisée et dépoussiérée</td>
+        </tr>
+        <tr>
+          <td style="padding:7px; border:1px solid var(--bordure);"><strong>5. Fin de vie</strong></td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Démontage, tri et refonte du métal</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Déchets si alliage ou peinture toxique</td>
+          <td style="padding:7px; border:1px solid var(--bordure);">Aluminium pur non peint fixé par vis</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="encadre info" id="rappel-rendu-pronote" style="margin-top:12px;">
+      <strong>Procédure de rendu sur Pronote :</strong><br>
+      Enregistre ton bilan PDF dans ton dossier <strong>Séquence 5 Séance 4</strong> (<code>Ce PC &gt; Perso &gt; Technologie &gt; Séquence 5 Séance 4</code> sur PC ou <code>Fichiers &gt; iCloud Drive &gt; Technologie &gt; Séquence 5 Séance 4</code> sur iPad), puis dépose-le dans le cahier de textes Pronote.
+    </div>
+  </div>
+</section><style>
+ .fiches-structuration-bilan {
+ margin-top: 18px;
+ padding-top: 14px;
+ border-top: 2px dashed var(--bordure);
+ }
+ .fiche-liens-telechargement {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin-bottom: 12px;
+ }
+ .fiche-lien-pill {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ background: var(--violet-clair);
+ color: var(--violet);
+ border: 1px solid #c7d2fe;
+ border-radius: 6px;
+ padding: 6px 12px;
+ font-size: 0.85rem;
+ font-weight: 700;
+ text-decoration: none;
+ }
+ .fiche-structuration-page {
+ margin-top: 14px;
+ text-align: center;
+ page-break-inside: avoid;
+ break-inside: avoid;
+ }
+ .fiche-structuration-page img {
+ width: 100%;
+ max-width: 100%;
+ height: auto;
+ border: 1px solid var(--bordure);
+ border-radius: 6px;
+ display: block;
+ margin: 0 auto;
+ page-break-inside: avoid;
+ break-inside: avoid;
+ }
+ @media print {
+ #section-bilan {
+ break-inside: auto !important;
+ }
+ .fiches-structuration-bilan {
+ border-top: none !important;
+ margin-top: 0 !important;
+ padding-top: 0 !important;
+ }
+ .fiche-liens-telechargement {
+ display: none !important;
+ }
+ .fiche-structuration-page {
+ break-before: page !important;
+ page-break-before: always !important;
+ break-inside: avoid !important;
+ page-break-inside: avoid !important;
+ margin-top: 0 !important;
+ padding: 0 !important;
+ }
+ .fiche-structuration-page img {
+ width: auto !important;
+ max-width: 100% !important;
+ max-height: 268mm !important;
+ height: auto !important;
+ border: none !important;
+ border-radius: 0 !important;
+ }
+ }
+</style>
+
+<section class="carte bordure-verte" id="section-bilan">
+ <h2>Bilan corrigé de l'activité et export PDF</h2>
+ <p id="bilan-consigne">Clique sur le bouton ci-dessous lorsque tu as terminé toute l'activité : tes exercices, tes questions rédigées et ton orthographe seront corrigés, et ton bilan PDF sera prêt à enregistrer pour Pronote.</p>
+
+ <div id="bilan-resultat-complet">
+ <div class="bilan-entete-row">
+ <div>
+ <div style="font-size:1.15rem; font-weight:800; color:var(--secondaire);">Bilan corrigé de l'activité</div>
+ <div id="bilan-eleve-identite" style="font-size:0.94rem; color:var(--texte-doux); font-weight:600;"></div>
+ </div>
+ <div class="note-badge-grand" id="note-sur-20">- / 20</div>
+ </div>
+
+ <!-- Évaluation progressive de la compétence (Rouge / Jaune / Vert / Vert foncé) -->
+ <div class="comp-eval-box" id="comp-eval-box">
+ <div id="comp-eval-titre" style="font-weight:700; font-size:0.95rem;">Évaluation de la compétence SFC1 / SFC14 (Identifier les principaux matériaux constitutifs d'un objet ou système technique) :</div>
+ <div class="comp-statut-pill" id="comp-statut-pill">En attente</div>
+
+ <div class="comp-paliers-row">
+ <div class="palier-pill" id="palier-N1">N1 : Connaissance (0/5)</div>
+ <div class="palier-pill" id="palier-N2">N2 : Compréhension (0/5)</div>
+ <div class="palier-pill" id="palier-N3">N3 : Application (0/5)</div>
+ <div class="palier-pill" id="palier-N4">N4 : Analyse (0/5)</div>
+ </div>
+
+ <div id="comp-explication" style="font-size:0.9rem; line-height:1.45;"></div>
+ </div>
+
+ <!-- Grille détaillée à 7 cases -->
+ <div class="bilan-7-cases">
+ <div class="bilan-mini-carte">
+ <span class="bilan-mini-titre">Niveau 1</span>
+ <span class="bilan-mini-score" id="bilan-N1">-</span>
+ <span class="tag-statut" id="tag-N1">-</span>
+ </div>
+ <div class="bilan-mini-carte">
+ <span class="bilan-mini-titre">Niveau 2</span>
+ <span class="bilan-mini-score" id="bilan-N2">-</span>
+ <span class="tag-statut" id="tag-N2">-</span>
+ </div>
+ <div class="bilan-mini-carte">
+ <span class="bilan-mini-titre">Niveau 3</span>
+ <span class="bilan-mini-score" id="bilan-N3">-</span>
+ <span class="tag-statut" id="tag-N3">-</span>
+ </div>
+ <div class="bilan-mini-carte">
+ <span class="bilan-mini-titre">Niveau 4</span>
+ <span class="bilan-mini-score" id="bilan-N4">-</span>
+ <span class="tag-statut" id="tag-N4">-</span>
+ </div>
+ <div class="bilan-mini-carte">
+ <span class="bilan-mini-titre">Questions ouvertes</span>
+ <span class="bilan-mini-score" id="bilan-OUV">-</span>
+ <span class="bilan-mini-titre">Démarche & Synthèse</span>
+ </div>
+ <div class="bilan-mini-carte">
+ <span class="bilan-mini-titre">Orthographe / Gram.</span>
+ <span class="bilan-mini-score" id="bilan-ORTHO">-</span>
+ <span class="bilan-mini-titre">Qualité rédaction</span>
+ </div>
+ <div class="bilan-mini-carte total-carte">
+ <span class="bilan-mini-titre">Total brut</span>
+ <span class="bilan-mini-score" id="total-brut">-</span>
+ <span class="bilan-mini-titre">Converti sur /20</span>
+ </div>
+ </div>
+
+ <!-- Retour Orthographe et Grammaire (/ 2 pts) -->
+ <div class="encadre-ortho" id="encadre-ortho"></div>
+
+ <!-- Appréciation du professeur sur la séance (IA) -->
+ <div class="bilan-appreciation-ia" id="bilan-appreciation-ia"></div>
+
+ <!-- Fiches de structuration officielles intégrées tel quel à la fin de la correction -->
+ <div class="fiches-structuration-bilan" id="fiches-structuration-bilan">
+ <h3 style="margin:0 0 8px; color:var(--primaire-fonce); font-size:1.05rem;">Fiches de structuration des connaissances (Leçon à apprendre)</h3>
+ <div id="conteneur-fiches-structuration"></div>
+ </div>
+
+ </div>
+
+<div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px;">
+ <button type="button" id="btn-valider-bilan" class="btn btn-succes" onclick="genererBilanPDF()">📄 Valider ma copie et générer mon bilan PDF</button>
+ <span id="statut-validation" style="font-weight:600; color:var(--primaire);"></span>
+ </div>
+</section>
+
+</div>
+
+<script>
+ const CONFIG_ACTIVITE = Object.assign({
+ idActivite: "Techno_Activite_Defaut",
+ urlRelaisIA: "https://script.google.com/macros/s/AKfycbypq8bgjX1nAwGTIYtI2cfEYrUYKiO0oNR03iA3oAEVYk1HZx_QUGRNmGZcpvXG0J5azw/exec",
+ classes: ["5A", "5B", "5C"]
+ }, window.CONFIG_SEANCE || {});
+
+ const STORAGE_KEY = "TECHNO_ACT_" + CONFIG_ACTIVITE.idActivite;
+ let copieValidee = false;
+ const scoresExos = {};
+
+ function arrondirNote(val) {
+ return Math.round(val * 100) / 100;
+ }
+
+ function extraireTexteIA(verdict, defaut) {
+ if (!verdict || typeof verdict !== "object") return defaut;
+ return verdict.commentaire || verdict.explication || verdict.retour || verdict.feedback || defaut;
+ }
+
+ function marquerVideoVue(btnId, tagId) {
+ const btn = document.getElementById(btnId);
+ const tag = document.getElementById(tagId);
+ if (btn) btn.classList.add("watched");
+ if (tag) tag.textContent = "✓ Ouverte";
+ sauvegarderEtat();
+ }
+
+ function basculerAnimScene(sceneId, btn) {
+ const scene = document.getElementById(sceneId);
+ if (!scene) return;
+ const enPause = scene.classList.toggle("pause");
+ if (btn) btn.textContent = enPause ? "▶ Reprendre l'animation" : "⏸ Mettre en pause";
+ }
+
+ function melangerTableau(arr) {
+ const copie = arr.slice();
+ for (let i = copie.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ [copie[i], copie[j]] = [copie[j], copie[i]];
+ }
+ return copie;
+ }
+
+ function melangerOptionsSelect(sel) {
+ const opts = Array.from(sel.querySelectorAll("option"));
+ if (opts.length <= 2) return;
+ const placeholder = opts[0];
+ const choix = melangerTableau(opts.slice(1));
+ sel.innerHTML = "";
+ sel.appendChild(placeholder);
+ choix.forEach(o => sel.appendChild(o));
+ }
+
+ document.addEventListener("DOMContentLoaded", () => {
+ const selClasse = document.getElementById("eleve-classe");
+ if (selClasse && Array.isArray(CONFIG_ACTIVITE.classes)) {
+   const optionsExistantes = Array.from(selClasse.options).map(o => o.value);
+   CONFIG_ACTIVITE.classes.forEach(c => {
+     if (!optionsExistantes.includes(c)) {
+       const opt = document.createElement("option");
+       opt.value = c; opt.textContent = c;
+       selClasse.appendChild(opt);
+     }
+   });
+ }
+
+ if (window.CONFIG_SEANCE && window.CONFIG_SEANCE.competence) {
+   const elCompTitre = document.getElementById("comp-eval-titre");
+   if (elCompTitre) {
+     elCompTitre.textContent = `Évaluation de la compétence ${window.CONFIG_SEANCE.competence} :`;
+   }
+ }
+
+ const secFiches = document.getElementById("fiches-structuration-bilan");
+ const conteneurFiches = document.getElementById("conteneur-fiches-structuration");
+ const fichesConfig = (window.CONFIG_SEANCE && Array.isArray(window.CONFIG_SEANCE.fiches))
+   ? window.CONFIG_SEANCE.fiches
+   : (Array.isArray(CONFIG_ACTIVITE.fiches) ? CONFIG_ACTIVITE.fiches : null);
+
+ if (fichesConfig && fichesConfig.length > 0) {
+   if (secFiches) secFiches.style.display = "";
+   if (conteneurFiches) {
+     conteneurFiches.innerHTML = "";
+     fichesConfig.forEach(f => {
+       const divPage = document.createElement("div");
+       divPage.className = "fiche-structuration-page";
+
+       const img = document.createElement("img");
+       img.src = f.image || "";
+       img.alt = f.titre ? `Fiche de structuration : ${f.titre}` : "Fiche de structuration des connaissances";
+       img.setAttribute("style", "width: 100%; height: auto; display: block; margin: 12px auto; page-break-inside: avoid;");
+       divPage.appendChild(img);
+
+       if (f.lien) {
+         const divLien = document.createElement("div");
+         divLien.className = "fiche-liens-telechargement";
+         divLien.style.justifyContent = "center";
+         divLien.style.marginTop = "8px";
+
+         const a = document.createElement("a");
+         a.href = f.lien;
+         a.target = "_blank";
+         a.rel = "noopener noreferrer";
+         a.className = "fiche-lien-pill";
+         a.textContent = f.titre ? `📥 Télécharger la fiche officielle : ${f.titre}` : "📥 Télécharger la fiche officielle";
+         divLien.appendChild(a);
+         divPage.appendChild(divLien);
+       }
+
+       conteneurFiches.appendChild(divPage);
+     });
+   }
+ } else {
+   if (secFiches) secFiches.style.display = "none";
+ }
+
+ document.querySelectorAll("select.select-exo").forEach(melangerOptionsSelect);
+
+ document.querySelectorAll("[data-exercice]").forEach((bloc, idx) => {
+ if (!bloc.id) bloc.id = "exo-" + idx;
+ const type = bloc.dataset.exercice;
+ const niveau = bloc.dataset.niveau || "N1";
+ const maxPts = parseFloat(bloc.dataset.points || "1");
+ scoresExos[bloc.id] = {
+ niveau,
+ pts: 0,
+ max: maxPts,
+ fait: false,
+ titre: bloc.querySelector(".exo-titre")?.textContent || type
+ };
+
+ if (type === "redaction-ia") initRedactionIA(bloc);
+ if (type === "association") initAssociation(bloc);
+ if (type === "tri-bacs") initTriBacs(bloc);
+ if (type === "texte-trous") initTexteTrous(bloc);
+ if (type === "chaine-energie") initChaineEnergie(bloc);
+ if (type === "ordre") initOrdre(bloc);
+ if (type === "qcm") initQCM(bloc);
+ if (type === "select-multi") initSelectMulti(bloc);
+ });
+
+ chargerEtat();
+ actualiserProgression();
+ });
+
+ function actualiserProgression() {
+ if (copieValidee) return;
+ const liste = Object.values(scoresExos);
+ const faits = liste.filter(s => s.fait).length;
+ const elFaits = document.getElementById("prog-faits");
+ const elTotal = document.getElementById("prog-total");
+ if (elFaits) elFaits.textContent = faits;
+ if (elTotal) elTotal.textContent = liste.length;
+ }
+
+ function afficherHUDNotes(note20) {
+ const totaux = { N1: [0,0], N2: [0,0], N3: [0,0], N4: [0,0] };
+ Object.values(scoresExos).forEach(s => {
+ if (totaux[s.niveau]) { totaux[s.niveau][0] += s.pts; totaux[s.niveau][1] += s.max; }
+ });
+ let pillsHTML = "";
+ ["N1", "N2", "N3", "N4"].forEach(n => {
+ if (totaux[n][1] > 0) {
+ pillsHTML += `<span class="hud-pill">${n} : ${arrondirNote(totaux[n][0])}/${totaux[n][1]}</span>`;
+ }
+ });
+ pillsHTML += `<span class="hud-pill total">Note finale : ${note20.toFixed(1).replace('.', ',')} / 20</span>`;
+ document.getElementById("hud-contenu").innerHTML = pillsHTML;
+ }
+
+ /* 1. Rédaction IA */
+ function initRedactionIA(bloc) {
+ const mots = melangerTableau((bloc.dataset.mots || "").split(",").map(m => m.trim()).filter(Boolean));
+ const minChars = parseInt(bloc.dataset.minChars || "80", 10);
+ const listeDiv = bloc.querySelector(".mots-cles-liste");
+ const textarea = bloc.querySelector("textarea");
+ const printDiv = bloc.querySelector(".print-texte-eleve");
+ const metaDiv = bloc.querySelector(".texte-meta");
+ const compteur = bloc.querySelector(".compteur-chars");
+
+ mots.forEach(m => {
+ const span = document.createElement("span");
+ span.className = "mot-pill";
+ span.textContent = m;
+ span.dataset.variantes = m.toLowerCase();
+ listeDiv.appendChild(span);
+ });
+
+ textarea.addEventListener("input", () => {
+ const val = textarea.value;
+ const txt = val.toLowerCase();
+ const len = val.trim().length;
+ if (printDiv) printDiv.textContent = val || "(Aucune réponse rédigée)";
+ compteur.textContent = `${len} / ${minChars} caractères min.`;
+ if (metaDiv) metaDiv.classList.toggle("ok", len >= minChars);
+
+ if (len >= minChars) {
+ textarea.style.borderColor = "var(--succes)";
+ textarea.style.boxShadow = "none";
+ } else {
+ textarea.style.borderColor = "";
+ textarea.style.boxShadow = "";
+ }
+
+ scoresExos[bloc.id].fait = len >= minChars;
+ const echapperRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+ const contientMotEntier = (texte, mot) => {
+  if (!mot) return false;
+  const motEchappe = echapperRegex(mot);
+  const re = new RegExp('(?:^|[^a-zA-ZÀ-ÿ0-9_-])' + motEchappe + '(?:$|[^a-zA-ZÀ-ÿ0-9_-])', 'i');
+  return re.test(texte);
+ };
+ listeDiv.querySelectorAll(".mot-pill").forEach(pill => {
+ const variantes = pill.dataset.variantes.split("/").map(v => v.trim());
+ pill.classList.toggle("trouve", variantes.some(v => contientMotEntier(txt, v)));
+ });
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ }
+
+ function appelJSONP(urlBase, params) {
+ return new Promise((resolve, reject) => {
+ const cbName = "cbGemini_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+ const query = Object.keys(params)
+ .map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k]))
+ .join("&");
+ const script = document.createElement("script");
+ const timer = setTimeout(() => {
+ delete window[cbName];
+ script.remove();
+ reject(new Error("Délai dépassé"));
+ }, 25000);
+
+ window[cbName] = (data) => {
+ clearTimeout(timer);
+ delete window[cbName];
+ script.remove();
+ resolve(data);
+ };
+
+ script.onerror = () => {
+ clearTimeout(timer);
+ delete window[cbName];
+ script.remove();
+ reject(new Error("Connexion impossible au script"));
+ };
+
+ script.src = `${urlBase}?callback=${cbName}&${query}`;
+ document.body.appendChild(script);
+ });
+ }
+
+  async function appelIARobuste(params, maxEssais = 3) {
+    const urlRelais = (CONFIG_ACTIVITE.urlRelaisIA || "").trim();
+    let dernierErr = null;
+    for (let essai = 1; essai <= maxEssais; essai++) {
+      try {
+        const verdict = await appelJSONP(urlRelais, params);
+        if (verdict && verdict.erreur) throw new Error(verdict.erreur);
+        return verdict;
+      } catch (err) {
+        dernierErr = err;
+        if (essai < maxEssais) {
+          await new Promise(r => setTimeout(r, 1500 * essai));
+        }
+      }
+    }
+    throw dernierErr || new Error("Échec après " + maxEssais + " tentatives");
+  }
+
+  function contientFraudeOuRemplissage(texte) {
+    const t = texte.toLowerCase();
+    return t.includes("caractères minimum") ||
+           t.includes("turlututu") ||
+           t.includes("blablabla") ||
+           /(.)\1{5,}/.test(t);
+  }
+
+  async function evaluerQuestionSilencieuse(bloc) {
+    const textarea = bloc.querySelector("textarea");
+    const printDiv = bloc.querySelector(".print-texte-eleve");
+    const retourDiv = bloc.querySelector(".retour-ia");
+    const badge = bloc.querySelector(".exo-pts");
+    const corrige = bloc.querySelector(".corrige-exo");
+    const reponseEleve = textarea.value.trim();
+    const maxPts = scoresExos[bloc.id].max;
+
+    textarea.readOnly = true;
+    textarea.style.background = "#f1f5f9";
+    textarea.style.borderColor = "";
+    textarea.style.boxShadow = "none";
+    if (printDiv) printDiv.textContent = reponseEleve || "(Aucune réponse rédigée)";
+    retourDiv.classList.add("visible");
+    if (corrige) corrige.classList.add("visible");
+
+    const majBadge = (pts) => {
+      scoresExos[bloc.id].pts = pts;
+      badge.textContent = `${pts} / ${maxPts} pt(s)`;
+      badge.classList.toggle("valide", pts >= maxPts * 0.6);
+      badge.classList.toggle("echoue", pts < maxPts * 0.6);
+    };
+
+    if (contientFraudeOuRemplissage(reponseEleve)) {
+      majBadge(0);
+      retourDiv.innerHTML = `<strong>Évaluation du sens (0/${maxPts} pt) :</strong> Ta réponse contient du remplissage ou une phrase fantaisiste. Rédige une phrase scientifique sérieuse la prochaine fois.`;
+      return;
+    }
+
+    const consigneIA = bloc.dataset.consigneIa || "Vérifie que la réponse est scientifiquement juste.";
+
+    try {
+      const verdict = await appelIARobuste({
+        reponseEleve: reponseEleve,
+        consigneIA: consigneIA,
+        maxPts: maxPts
+      }, 3);
+
+      const noteFinale = Math.max(0, Math.min(maxPts, parseFloat(verdict.note) || 0));
+      const msg = extraireTexteIA(verdict, "Réponse enregistrée.");
+      majBadge(noteFinale);
+      retourDiv.innerHTML = `<strong>Évaluation du sens (${noteFinale}/${maxPts} pt) :</strong> ${msg}`;
+    } catch (err) {
+      badge.textContent = `À relire / ${maxPts} pt(s)`;
+      retourDiv.innerHTML = `<strong>Évaluation différée :</strong> Ta réponse a bien été enregistrée pour relecture par le professeur.`;
+    }
+  }
+
+  async function evaluerOrthographeGlobale(blocsIA) {
+    const tousLesTextes = blocsIA
+      .map((b, i) => `Réponse ${i + 1} : "${b.querySelector("textarea").value.trim()}"`)
+      .join("\n");
+
+    const consigneOrtho =
+      "ORTHOGRAPHE ET GRAMMAIRE GLOBALES : Analyse l'ensemble des réponses rédigées par cet élève de 5ème. Attribue une note sur 2 points (par pas de 0,5 pt : 2, 1.5, 1, 0.5 ou 0). Retire 0,5 pt par groupe de 2 fautes d'orthographe, d'accords, de majuscules ou de ponctuation. Si l'élève a recopié des phrases absurdes ou du texte d'alerte, mets 0. Indique en 2 phrases maximum les principales fautes relevées dans la clé commentaire.";
+
+    try {
+      const verdict = await appelIARobuste({
+        reponseEleve: tousLesTextes,
+        consigneIA: consigneOrtho,
+        maxPts: 2
+      }, 3);
+
+      const note = Math.max(0, Math.min(2, parseFloat(verdict.note) || 0));
+      const defautMsg = note >= 1.5
+        ? "Expression écrite globalement correcte et compréhensible."
+        : "Attention à l'orthographe, aux accords et à la ponctuation sur l'ensemble de tes réponses.";
+      return {
+        echec: false,
+        note: note,
+        commentaire: extraireTexteIA(verdict, defautMsg)
+      };
+    } catch (err) {
+      return {
+        echec: true,
+        note: 0,
+        commentaire: "Analyse automatique indisponible : l'orthographe sera vérifiée par le professeur (non comptabilisée dans la note automatique)."
+      };
+    }
+  }
+
+  async function genererAppreciationGeneraleIA(prenom, note20, totaux, noteOrtho, statutCompetence, okN4) {
+    const boxApp = document.getElementById("bilan-appreciation-ia");
+    if (!boxApp) return;
+    boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> <em>Rédaction en cours...</em>`;
+
+    const niveauxValides = ["N1", "N2", "N3", "N4"].filter(n => totaux[n][0] >= 3);
+    const nbQuestionsZero = Object.values(scoresExos).filter(s => s.pts === 0).length;
+    const ouvFaible = totaux.OUV[0] < 4;
+    const estN4Valide = typeof okN4 === "boolean"
+      ? okN4
+      : (totaux.N1[0] >= 3 && totaux.N2[0] >= 3 && totaux.N3[0] >= 3 && totaux.N4[0] >= 3);
+
+    let regleTon = "";
+    if (note20 < 8) {
+      regleTon = "La note sur cette séance est très faible (< 8/20). Interdiction absolue de féliciter l'élève ou de parler de 'sérieux'. Adopte un ton ferme et objectif : constate que le travail est nettement insuffisant et demande de reprendre sérieusement les vidéos de cours et les fiches de structuration.";
+    } else if (note20 < 12) {
+      regleTon = "La note sur cette séance est fragile (entre 8 et 11,9/20). Souligne les quelques acquis réels sans exagérer, mais indique clairement les notions de cette séance à retravailler.";
+    } else if (note20 < 16) {
+      regleTon = ouvFaible
+        ? `La note est correcte (entre 12 et 15,9/20) grâce aux exercices interactifs, MAIS les réponses rédigées aux questions ouvertes sont insuffisantes ou manquent de sérieux (${totaux.OUV[0]}/${totaux.OUV[1]}). INTERDICTION de dire 'travail très sérieux' : félicite brièvement les exercices réussis puis demande explicitement de rédiger des réponses scientifiques plus rigoureuses et sérieuses.`
+        : "La note sur cette séance est satisfaisante (entre 12 et 15,9/20). Valorise le travail sérieux et donne un conseil ciblé sur les points restants.";
+    } else {
+      regleTon = "Excellente note sur cette séance (>= 16/20). Félicite chaleureusement l'élève pour sa très bonne maîtrise de cette leçon et son sérieux.";
+    }
+
+    const reglePalier = estN4Valide
+      ? "IMPORTANT : L'élève a déjà validé TOUS les niveaux (N1, N2, N3 et N4, qui est le palier maximal). INTERDICTION ABSOLUE d'écrire 'pour franchir le palier suivant'."
+      : "Indique le niveau manquant à consolider.";
+
+    const texteOrthoResume = noteOrtho === "non évalué" ? "non évaluée" : `${noteOrtho}/2`;
+
+    const resume =
+      `Élève : ${prenom}. Note de cette séance : ${note20.toFixed(1)}/20. ` +
+      `Bilan compétence de la séance : ${statutCompetence}. ` +
+      `Détail : N1=${totaux.N1[0]}/5, N2=${totaux.N2[0]}/5, N3=${totaux.N3[0]}/5, N4=${totaux.N4[0]}/5, ` +
+      `Questions ouvertes=${totaux.OUV[0]}/${totaux.OUV[1]}, Orthographe/Grammaire=${texteOrthoResume}. ` +
+      `Niveaux validés (>=3/5) : ${niveauxValides.length > 0 ? niveauxValides.join(", ") : "aucun"}. ` +
+      `Nombre d'exercices/questions à 0 pt : ${nbQuestionsZero}.`;
+
+    const consigneBilan =
+      `Rédige un commentaire de bilan en 2 à 3 phrases maximum adressé à ${prenom} (tutoiement) portant UNIQUEMENT sur cette séance d'activité (interdiction absolue d'employer les mots 'trimestre', 'bulletin' ou 'année'), STRICTEMENT cohérent avec sa note de ${note20.toFixed(1)}/20. ` +
+      `CONSIGNE DE TON OBLIGATOIRE : ${regleTon} ${reglePalier} N'hésite pas à conseiller à l'élève de venir poser des questions au professeur s'il a besoin d'aide ou d'explications complémentaires. Mets 2/2 dans le JSON.`;
+
+    try {
+      const verdict = await appelIARobuste({
+        reponseEleve: resume,
+        consigneIA: consigneBilan,
+        maxPts: 2
+      }, 3);
+ const msg = extraireTexteIA(verdict, `Séance enregistrée avec ${note20.toFixed(1).replace('.', ',')}/20. N'hésite pas à poser des questions au professeur si besoin.`);
+ boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> ${msg}`;
+ } catch (err) {
+ const conseil = note20 < 8
+ ? "Les résultats sur cette leçon sont nettement insuffisants : reprends sérieusement les vidéos de cours et les fiches de structuration avant de refaire les exercices, et n'hésite pas à poser des questions au professeur si besoin."
+ : ouvFaible
+ ? "Les exercices interactifs sont bien réussis, mais tes réponses aux questions ouvertes manquent de rigueur scientifique : relis les corrigés attendus et n'hésite pas à poser des questions au professeur si besoin."
+ : "Bon travail sur cette leçon : relis les corrections pour consolider les derniers points et n'hésite pas à poser des questions au professeur si besoin.";
+ boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> Note globale de ${note20.toFixed(1).replace('.', ',')}/20. ${conseil}`;
+ }
+ }
+
+ /* 2. Association libre avec couleur distincte par Paire */
+ function initAssociation(bloc) {
+ let selGauche = null;
+ const colG = bloc.querySelector(".assoc-col:first-child");
+ const colD = bloc.querySelector(".assoc-col:last-child");
+ const itemsG = melangerTableau(Array.from(colG.querySelectorAll(".assoc-item")));
+ const itemsD = melangerTableau(Array.from(colD.querySelectorAll(".assoc-item")));
+ itemsG.forEach(item => colG.appendChild(item));
+ itemsD.forEach(item => colD.appendChild(item));
+ const classesCouleurs = ["paire-c1", "paire-c2", "paire-c3", "paire-c4"];
+
+ function nettoyerClassesCouleur(el) {
+ classesCouleurs.forEach(c => el.classList.remove(c));
+ const b = el.querySelector(".badge-paire");
+ if (b) b.remove();
+ }
+
+ function rafraichirBadges() {
+ itemsG.forEach(nettoyerClassesCouleur);
+ itemsD.forEach(nettoyerClassesCouleur);
+ let num = 1;
+ itemsG.forEach(g => {
+ const idxD = g.dataset.associeA;
+ if (idxD !== undefined && idxD !== "") {
+ const d = itemsD[parseInt(idxD, 10)];
+ if (d) {
+ const classeCoul = classesCouleurs[(num - 1) % classesCouleurs.length];
+ g.classList.add(classeCoul);
+ d.classList.add(classeCoul);
+ g.insertAdjacentHTML("beforeend", `<span class="badge-paire">Paire ${num}</span>`);
+ d.insertAdjacentHTML("beforeend", `<span class="badge-paire">Paire ${num}</span>`);
+ num++;
+ }
+ }
+ });
+ scoresExos[bloc.id].fait = (num - 1) === itemsG.length;
+ actualiserProgression();
+ }
+
+ itemsG.forEach((item, idxG) => {
+ item.dataset.idx = idxG;
+ item.addEventListener("click", () => {
+ if (copieValidee) return;
+ if (item.dataset.associeA !== undefined && item.dataset.associeA !== "") {
+ const ancienD = itemsD[parseInt(item.dataset.associeA, 10)];
+ if (ancienD) ancienD.dataset.prisPar = "";
+ item.dataset.associeA = "";
+ rafraichirBadges();
+ sauvegarderEtat();
+ }
+ itemsG.forEach(i => i.classList.remove("selectionne"));
+ item.classList.add("selectionne");
+ selGauche = item;
+ });
+ });
+
+ itemsD.forEach((itemD, idxD) => {
+ itemD.dataset.idx = idxD;
+ itemD.addEventListener("click", () => {
+ if (copieValidee) return;
+ if (itemD.dataset.prisPar !== undefined && itemD.dataset.prisPar !== "") {
+ const ancienG = itemsG[parseInt(itemD.dataset.prisPar, 10)];
+ if (ancienG) ancienG.dataset.associeA = "";
+ itemD.dataset.prisPar = "";
+ rafraichirBadges();
+ sauvegarderEtat();
+ if (!selGauche) return;
+ }
+ if (!selGauche) return;
+ selGauche.dataset.associeA = idxD;
+ itemD.dataset.prisPar = selGauche.dataset.idx;
+ selGauche.classList.remove("selectionne");
+ selGauche = null;
+ rafraichirBadges();
+ sauvegarderEtat();
+ });
+ });
+ }
+
+ /* 3. Tri en bacs libre */
+ function initTriBacs(bloc) {
+ let chipSelectionnee = null;
+ const reserve = bloc.querySelector(".tri-reserve");
+ const chips = melangerTableau(Array.from(bloc.querySelectorAll(".tri-chip")));
+ chips.forEach(chip => reserve.appendChild(chip));
+
+ chips.forEach((chip, idx) => {
+ chip.dataset.chipIdx = idx;
+ chip.addEventListener("click", (e) => {
+ e.stopPropagation();
+ if (copieValidee) return;
+ if (chip.parentElement !== reserve) {
+ reserve.appendChild(chip);
+ chip.classList.remove("place", "selectionne");
+ chipSelectionnee = null;
+ scoresExos[bloc.id].fait = reserve.children.length === 0;
+ actualiserProgression();
+ sauvegarderEtat();
+ return;
+ }
+ chips.forEach(c => c.classList.remove("selectionne"));
+ chip.classList.add("selectionne");
+ chipSelectionnee = chip;
+ });
+ });
+
+ bloc.querySelectorAll(".tri-bac").forEach(bac => {
+ bac.addEventListener("click", () => {
+ if (copieValidee || !chipSelectionnee) return;
+ chipSelectionnee.classList.remove("selectionne");
+ chipSelectionnee.classList.add("place");
+ bac.querySelector(".tri-bac-contenu").appendChild(chipSelectionnee);
+ chipSelectionnee = null;
+ scoresExos[bloc.id].fait = reserve.children.length === 0;
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ });
+ }
+
+ /* 4. Texte à trous libre */
+ function initTexteTrous(bloc) {
+ let trouActif = null;
+ const trous = Array.from(bloc.querySelectorAll(".trou"));
+ const banque = bloc.querySelector(".banque-mots");
+ const boutons = melangerTableau(Array.from(bloc.querySelectorAll(".mot-banque")));
+ boutons.forEach(btn => banque.appendChild(btn));
+
+ trous.forEach(t => {
+ t.textContent = "___";
+ t.addEventListener("click", () => {
+ if (copieValidee) return;
+ if (t.dataset.motPlace) {
+ const btnOrigine = boutons.find(b => b.textContent.trim() === t.dataset.motPlace);
+ if (btnOrigine) btnOrigine.classList.remove("utilise");
+ t.textContent = "___";
+ t.dataset.motPlace = "";
+ t.classList.remove("rempli");
+ }
+ trous.forEach(x => x.classList.remove("actif"));
+ t.classList.add("actif");
+ trouActif = t;
+ scoresExos[bloc.id].fait = trous.every(x => !!x.dataset.motPlace);
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ });
+
+ boutons.forEach(btn => {
+ btn.addEventListener("click", () => {
+ if (copieValidee || btn.classList.contains("utilise")) return;
+ if (!trouActif) trouActif = trous.find(t => !t.dataset.motPlace);
+ if (!trouActif) return;
+ if (trouActif.dataset.motPlace) {
+ const ancienBtn = boutons.find(b => b.textContent.trim() === trouActif.dataset.motPlace);
+ if (ancienBtn) ancienBtn.classList.remove("utilise");
+ }
+ const mot = btn.textContent.trim();
+ trouActif.textContent = mot;
+ trouActif.dataset.motPlace = mot;
+ trouActif.classList.remove("actif");
+ trouActif.classList.add("rempli");
+ btn.classList.add("utilise");
+ trouActif = null;
+ scoresExos[bloc.id].fait = trous.every(x => !!x.dataset.motPlace);
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ });
+ }
+
+ /* 5. Chaîne d'énergie interactive */
+ function initChaineEnergie(bloc) {
+ let slotActif = null;
+ const slots = Array.from(bloc.querySelectorAll(".chaine-slot"));
+ const banque = bloc.querySelector(".banque-energies");
+ const pills = melangerTableau(Array.from(bloc.querySelectorAll(".energie-pill")));
+ pills.forEach(pill => banque.appendChild(pill));
+
+ slots.forEach(s => {
+ s.innerHTML = `<span style="font-size:0.72rem; opacity:0.75;">Composant</span><span>[ ? ]</span>`;
+ s.addEventListener("click", () => {
+ if (copieValidee) return;
+ if (s.dataset.energiePlacee) {
+ s.innerHTML = `<span style="font-size:0.72rem; opacity:0.75;">Composant</span><span>[ ? ]</span>`;
+ s.dataset.energiePlacee = "";
+ s.classList.remove("rempli");
+ }
+ slots.forEach(x => x.classList.remove("actif"));
+ s.classList.add("actif");
+ slotActif = s;
+ scoresExos[bloc.id].fait = slots.every(x => !!x.dataset.energiePlacee);
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ });
+
+ pills.forEach(pill => {
+ pill.addEventListener("click", () => {
+ if (copieValidee) return;
+ if (!slotActif) slotActif = slots.find(s => !s.dataset.energiePlacee);
+ if (!slotActif) return;
+ const nomEnergie = pill.dataset.energie;
+ slotActif.textContent = pill.textContent;
+ slotActif.dataset.energiePlacee = nomEnergie;
+ slotActif.classList.remove("actif");
+ slotActif.classList.add("rempli");
+ slotActif = null;
+ scoresExos[bloc.id].fait = slots.every(x => !!x.dataset.energiePlacee);
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ });
+ }
+
+ /* 6. Ordre libre */
+ function initOrdre(bloc) {
+ const liste = bloc.querySelector(".ordre-liste");
+ let items = melangerTableau(Array.from(liste.querySelectorAll(".ordre-item")));
+ if (items.length > 1 && items.every((li, idx) => parseInt(li.dataset.ordre, 10) === idx + 1)) {
+ [items[0], items[1]] = [items[1], items[0]];
+ }
+ items.forEach(li => liste.appendChild(li));
+ liste.querySelectorAll(".ordre-item").forEach(li => {
+ const divBtns = document.createElement("div");
+ divBtns.className = "ordre-btns";
+ divBtns.innerHTML = `<button type="button" onclick="deplacerItem(this, -1)">▲</button><button type="button" onclick="deplacerItem(this, 1)">▼</button>`;
+ li.appendChild(divBtns);
+ });
+ scoresExos[bloc.id].fait = true;
+ }
+
+ function deplacerItem(btn, dir) {
+ if (copieValidee) return;
+ const li = btn.closest(".ordre-item");
+ const ul = li.parentElement;
+ if (dir === -1 && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+ if (dir === 1 && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+ sauvegarderEtat();
+ }
+
+ /* 7. QCM libre */
+ function initQCM(bloc) {
+ const cont = bloc.querySelector(".qcm-options");
+ const options = melangerTableau(Array.from(bloc.querySelectorAll(".qcm-option")));
+ options.forEach(opt => cont.appendChild(opt));
+ options.forEach(opt => {
+ opt.addEventListener("click", () => {
+ if (copieValidee) return;
+ bloc.querySelectorAll(".qcm-option").forEach(o => o.classList.remove("selectionne"));
+ opt.classList.add("selectionne");
+ scoresExos[bloc.id].fait = true;
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ });
+ }
+
+ /* 8. Listes déroulantes multiples (select-multi) */
+ function initSelectMulti(bloc) {
+ const selects = Array.from(bloc.querySelectorAll("select.select-exo"));
+ selects.forEach(sel => {
+ sel.addEventListener("change", () => {
+ if (copieValidee) return;
+ const printEl = sel.nextElementSibling;
+ if (printEl && printEl.classList.contains("print-select-eleve")) {
+ const opt = sel.options[sel.selectedIndex];
+ printEl.textContent = opt && opt.value ? opt.textContent : "(Aucune réponse choisie)";
+ }
+ scoresExos[bloc.id].fait = selects.every(s => s.value !== "");
+ actualiserProgression();
+ sauvegarderEtat();
+ });
+ });
+ }
+
+ /* Correction globale au clic sur Validation finale */
+ function corrigerExercicesInteractifs() {
+ document.querySelectorAll("[data-exercice]").forEach(bloc => {
+ const type = bloc.dataset.exercice;
+ if (type === "redaction-ia") return;
+ const maxPts = scoresExos[bloc.id].max;
+ let ptsObtenus = 0;
+
+ if (type === "association") {
+ const itemsG = Array.from(bloc.querySelectorAll(".assoc-col:first-child .assoc-item"));
+ const itemsD = Array.from(bloc.querySelectorAll(".assoc-col:last-child .assoc-item"));
+ let bon = 0;
+ itemsG.forEach(g => {
+ g.classList.remove("selectionne");
+ const idxD = g.dataset.associeA;
+ if (idxD !== undefined && idxD !== "") {
+ const d = itemsD[parseInt(idxD, 10)];
+ const bG = g.querySelector(".badge-paire");
+ const bD = d ? d.querySelector(".badge-paire") : null;
+ if (d && d.dataset.paire === g.dataset.paire) {
+ g.classList.add("ok"); d.classList.add("ok");
+ if (bG) bG.textContent = "✓ " + bG.textContent;
+ if (bD) bD.textContent = "✓ " + bD.textContent;
+ bon++;
+ } else {
+ g.classList.add("ko"); if (d) d.classList.add("ko");
+ if (bG) bG.textContent = "✗ " + bG.textContent;
+ if (bD) bD.textContent = "✗ " + bD.textContent;
+ }
+ } else {
+ g.classList.add("ko");
+ }
+ });
+ ptsObtenus = arrondirNote((bon / itemsG.length) * maxPts);
+ }
+
+ if (type === "tri-bacs") {
+ const totalChips = bloc.querySelectorAll(".tri-chip").length;
+ let bon = 0;
+ bloc.querySelectorAll(".tri-reserve .tri-chip").forEach(c => {
+ c.classList.add("ko");
+ c.textContent = "✗ " + c.textContent;
+ });
+ bloc.querySelectorAll(".tri-bac").forEach(bac => {
+ const cible = bac.dataset.bacCible;
+ bac.querySelectorAll(".tri-chip").forEach(chip => {
+ chip.classList.remove("place", "selectionne");
+ if (chip.dataset.bac === cible) {
+ chip.classList.add("ok");
+ chip.textContent = "✓ " + chip.textContent;
+ bon++;
+ } else {
+ chip.classList.add("ko");
+ chip.textContent = "✗ " + chip.textContent;
+ }
+ });
+ });
+ ptsObtenus = arrondirNote((bon / totalChips) * maxPts);
+ }
+
+ if (type === "texte-trous") {
+ const trous = Array.from(bloc.querySelectorAll(".trou"));
+ let bon = 0;
+ trous.forEach(t => {
+ t.classList.remove("rempli", "actif");
+ const repEleve = (t.dataset.motPlace || "").trim().toLowerCase();
+ if (repEleve && repEleve === t.dataset.rep.trim().toLowerCase()) {
+ t.classList.add("ok");
+ t.textContent = "✓ " + t.textContent;
+ bon++;
+ } else {
+ t.classList.add("ko");
+ t.textContent = "✗ " + t.textContent;
+ }
+ });
+ ptsObtenus = arrondirNote((bon / trous.length) * maxPts);
+ }
+
+ if (type === "chaine-energie") {
+ const slots = Array.from(bloc.querySelectorAll(".chaine-slot"));
+ let bon = 0;
+ slots.forEach(s => {
+ s.classList.remove("rempli", "actif");
+ const repEleve = (s.dataset.energiePlacee || "").trim().toLowerCase();
+ if (repEleve && repEleve === s.dataset.rep.trim().toLowerCase()) {
+ s.classList.add("ok");
+ s.textContent = "✓ " + s.textContent;
+ bon++;
+ } else {
+ s.classList.add("ko");
+ s.textContent = "✗ " + (s.dataset.energiePlacee ? s.textContent : "Vide");
+ }
+ });
+ ptsObtenus = arrondirNote((bon / slots.length) * maxPts);
+ }
+
+ if (type === "ordre") {
+ const items = Array.from(bloc.querySelectorAll(".ordre-item"));
+ let bon = 0;
+ items.forEach((li, idx) => {
+ if (parseInt(li.dataset.ordre, 10) === idx + 1) {
+ li.classList.add("ok");
+ li.insertAdjacentHTML("afterbegin", `<strong>✓ Position ${idx + 1} : </strong>`);
+ bon++;
+ } else {
+ li.classList.add("ko");
+ li.insertAdjacentHTML("afterbegin", `<strong>✗ Placé en n°${idx + 1} : </strong>`);
+ }
+ });
+ ptsObtenus = arrondirNote((bon / items.length) * maxPts);
+ }
+
+ if (type === "qcm") {
+ const sel = bloc.querySelector(".qcm-option.selectionne");
+ if (sel) {
+ sel.classList.remove("selectionne");
+ if (sel.dataset.correct === "true") {
+ sel.classList.add("ok");
+ sel.textContent = "✓ " + sel.textContent;
+ ptsObtenus = maxPts;
+ } else {
+ sel.classList.add("ko");
+ sel.textContent = "✗ " + sel.textContent;
+ }
+ }
+ }
+
+ if (type === "select-multi") {
+ const selects = Array.from(bloc.querySelectorAll("select.select-exo"));
+ let bon = 0;
+ selects.forEach(sel => {
+ sel.disabled = true;
+ const opt = sel.options[sel.selectedIndex];
+ const printEl = sel.nextElementSibling;
+ const texteChoisi = opt && opt.value ? opt.textContent : "(Aucune réponse choisie)";
+ if (opt && opt.value === "true") {
+ sel.classList.add("ok");
+ if (printEl && printEl.classList.contains("print-select-eleve")) {
+ printEl.className = "print-select-eleve ok";
+ printEl.textContent = "✓ " + texteChoisi;
+ }
+ bon++;
+ } else {
+ sel.classList.add("ko");
+ if (printEl && printEl.classList.contains("print-select-eleve")) {
+ printEl.className = "print-select-eleve ko";
+ printEl.textContent = "✗ " + texteChoisi;
+ }
+ }
+ });
+ ptsObtenus = arrondirNote((bon / selects.length) * maxPts);
+ }
+
+ scoresExos[bloc.id].pts = ptsObtenus;
+ const badge = bloc.querySelector(".exo-pts");
+ if (badge) {
+ badge.textContent = `${ptsObtenus} / ${maxPts} pt(s)`;
+ badge.classList.toggle("valide", ptsObtenus >= maxPts * 0.6);
+ badge.classList.toggle("echoue", ptsObtenus < maxPts * 0.6);
+ }
+ const corrige = bloc.querySelector(".corrige-exo");
+ if (corrige) corrige.classList.add("visible");
+ });
+ }
+
+ function sauvegarderEtat() {
+ const etat = {
+ nom: document.getElementById("eleve-nom").value,
+ prenom: document.getElementById("eleve-prenom").value,
+ classe: document.getElementById("eleve-classe").value,
+ dossier: document.getElementById("check-dossier").checked,
+ videos: document.getElementById("check-videos") ? document.getElementById("check-videos").checked : false,
+ textes: {}
+ };
+ document.querySelectorAll("textarea").forEach((t, i) => etat.textes[i] = t.value);
+ localStorage.setItem(STORAGE_KEY, JSON.stringify(etat));
+ }
+
+ function chargerEtat() {
+ try {
+ const brut = localStorage.getItem(STORAGE_KEY);
+ if (!brut) return;
+ const etat = JSON.parse(brut);
+ if (etat.nom) document.getElementById("eleve-nom").value = etat.nom;
+ if (etat.prenom) document.getElementById("eleve-prenom").value = etat.prenom;
+ if (etat.classe) document.getElementById("eleve-classe").value = etat.classe;
+ if (etat.dossier) document.getElementById("check-dossier").checked = etat.dossier;
+ if (etat.videos && document.getElementById("check-videos")) {
+ document.getElementById("check-videos").checked = etat.videos;
+ }
+ document.querySelectorAll("textarea").forEach((t, i) => {
+ if (etat.textes && etat.textes[i]) {
+ t.value = etat.textes[i];
+ t.dispatchEvent(new Event("input"));
+ }
+ });
+ } catch (e) {}
+ }
+
+ function reinitialiserActivite() {
+ if (confirm("Voulez-vous vraiment effacer toutes vos réponses sur cette activité ?")) {
+ localStorage.removeItem(STORAGE_KEY);
+ location.reload();
+ }
+ }
+
+ function nettoyerPourNomFichier(str) {
+   if (!str) return "";
+   return str
+     .trim()
+     .normalize("NFD")
+     .replace(/[\u0300-\u036f]/g, "")
+     .replace(/\s+/g, "_")
+     .replace(/[^a-zA-Z0-9_-]/g, "")
+     .replace(/_+/g, "_")
+     .replace(/^_+|_+$/g, "");
+ }
+
+ async function genererBilanPDF() {
+ const nom = document.getElementById("eleve-nom").value.trim().toUpperCase();
+ const prenom = document.getElementById("eleve-prenom").value.trim();
+ const classe = document.getElementById("eleve-classe").value;
+ if (!nom || !prenom || !classe) {
+ alert("Renseigne d'abord ton Nom, ton Prénom et ta Classe en haut de la page !");
+ document.getElementById("carte-identite").scrollIntoView({ behavior: "smooth" });
+ return;
+ }
+
+ const chkVideos = document.getElementById("check-videos");
+ const boxVideos = document.getElementById("block-videos");
+ if (chkVideos && !chkVideos.checked) {
+ if (boxVideos) {
+ boxVideos.classList.add("unanswered-alert");
+ boxVideos.scrollIntoView({ behavior: "smooth", block: "center" });
+ }
+ alert("Validation impossible : coche d'abord la case au début du Niveau 1 confirmant que tu as visionné les 2 vidéos de cours (Vidéo 1 et Vidéo 2).");
+ return;
+ }
+ if (boxVideos) boxVideos.classList.remove("unanswered-alert");
+
+ const btn = document.getElementById("btn-valider-bilan");
+ const statut = document.getElementById("statut-validation");
+
+ if (!copieValidee) {
+ const blocsIA = Array.from(document.querySelectorAll("[data-exercice='redaction-ia']"));
+ const blocIncomplet = blocsIA.find(b => {
+ const ta = b.querySelector("textarea");
+ const minC = parseInt(b.dataset.minChars || "80", 10);
+ return (ta ? ta.value.trim().length : 0) < minC;
+ });
+
+ if (blocIncomplet) {
+ const ta = blocIncomplet.querySelector("textarea");
+ const minC = parseInt(blocIncomplet.dataset.minChars || "80", 10);
+ const actuel = ta ? ta.value.trim().length : 0;
+ const titre = blocIncomplet.querySelector(".exo-titre")?.textContent || "Question rédigée";
+ if (ta) {
+ ta.style.borderColor = "var(--erreur)";
+ ta.style.boxShadow = "0 0 0 3px rgba(220, 38, 38, 0.15)";
+ }
+ blocIncomplet.scrollIntoView({ behavior: "smooth", block: "center" });
+ alert(`Validation impossible : ta réponse à « ${titre} » est trop courte (${actuel} / ${minC} caractères minimum).\n\nRédige une phrase complète d'au moins ${minC} caractères avant de valider ta copie.`);
+ if (ta) ta.focus();
+ return;
+ }
+
+ if (!confirm("Es-tu prêt(e) à valider définitivement ta copie et générer ton bilan corrigé en PDF ?")) {
+ return;
+ }
+ btn.disabled = true;
+ statut.textContent = "⏳ Correction complète et analyse de l'orthographe en cours...";
+
+      corrigerExercicesInteractifs();
+      for (const bloc of blocsIA) {
+        await evaluerQuestionSilencieuse(bloc);
+        await new Promise(r => setTimeout(r, 1200));
+      }
+
+      const resOrtho = await evaluerOrthographeGlobale(blocsIA);
+      const noteOrtho = resOrtho.note;
+
+      const corrigeSynthese = document.getElementById("synthese-corrige-officiel");
+      if (corrigeSynthese) corrigeSynthese.style.display = "block";
+
+      const totaux = { N1: [0,0], N2: [0,0], N3: [0,0], N4: [0,0], OUV: [0,0] };
+      Object.values(scoresExos).forEach(s => {
+        if (totaux[s.niveau]) { totaux[s.niveau][0] += s.pts; totaux[s.niveau][1] += s.max; }
+      });
+
+      let gPts = (resOrtho.echec ? 0 : noteOrtho) + totaux.OUV[0];
+      let gMax = (resOrtho.echec ? 0 : 2) + totaux.OUV[1];
+ const nomsPaliers = { N1: "Connaissance", N2: "Compréhension", N3: "Application", N4: "Analyse" };
+ const valides = {};
+
+ ["N1", "N2", "N3", "N4"].forEach(n => {
+ const pts = arrondirNote(totaux[n][0]);
+ const max = totaux[n][1];
+ gPts += pts; gMax += max;
+ const ok = pts >= 3;
+ valides[n] = ok;
+
+ document.getElementById("bilan-" + n).textContent = `${pts} / ${max}`;
+ const tag = document.getElementById("tag-" + n);
+ tag.textContent = ok ? "Validé" : "Non validé";
+ tag.className = "tag-statut " + (ok ? "ok" : "ko");
+
+ const palier = document.getElementById("palier-" + n);
+ palier.textContent = `${n} : ${nomsPaliers[n]} (${pts}/${max}) ${ok ? "✓" : "✗"}`;
+ palier.className = "palier-pill " + (ok ? "ok" : "ko");
+ });
+
+ const okN1 = valides.N1;
+ const okN2 = okN1 && valides.N2;
+ const okN3 = okN2 && valides.N3;
+ const okN4 = okN3 && valides.N4;
+
+      document.getElementById("bilan-OUV").textContent = `${arrondirNote(totaux.OUV[0])} / ${totaux.OUV[1]}`;
+      document.getElementById("bilan-ORTHO").textContent = resOrtho.echec ? "À relire" : `${noteOrtho} / 2`;
+
+ const note20 = gMax > 0 ? Math.round((gPts / gMax) * 200) / 10 : 0;
+ document.getElementById("note-sur-20").textContent = `${note20.toFixed(1).replace('.', ',')} / 20`;
+ document.getElementById("total-brut").textContent = `${arrondirNote(gPts)} / ${gMax} pts`;
+ document.getElementById("bilan-eleve-identite").textContent = `${nom} ${prenom} — Classe : ${classe}`;
+
+ const compBox = document.getElementById("comp-eval-box");
+ const compPill = document.getElementById("comp-statut-pill");
+ const compExp = document.getElementById("comp-explication");
+ let statutCompetence = "";
+
+ if (!okN1) {
+ compBox.className = "comp-eval-box niv-rouge";
+ statutCompetence = "INSUFFISANT (Rouge) — N1 non atteint";
+ compPill.textContent = statutCompetence;
+ compExp.innerHTML = `Le niveau <strong>N1</strong> n'est pas encore validé (${arrondirNote(totaux.N1[0])}/5 — seuil attendu : 3/5). Revois les vidéos de cours, les fiches de structuration et le tableau bilan. <em>(Règle : validation progressive de N1 à N4 à partir de 3/5 par niveau)</em>.`;
+ } else if (!okN2) {
+ compBox.className = "comp-eval-box niv-rouge";
+ statutCompetence = "INSUFFISANT (Rouge) — Niveau N1 validé";
+ compPill.textContent = statutCompetence;
+ compExp.innerHTML = `Tu as validé uniquement le niveau <strong>N1 (Connaissance : ${arrondirNote(totaux.N1[0])}/5)</strong>. Pour passer au niveau jaune (Fragile), il faut également valider le niveau <strong>N2 (Compréhension : ${arrondirNote(totaux.N2[0])}/5, seuil 3/5)</strong>.`;
+ } else if (!okN3) {
+ compBox.className = "comp-eval-box niv-jaune";
+ statutCompetence = "FRAGILE (Jaune) — Niveaux N1 et N2 validés";
+ compPill.textContent = statutCompetence;
+ compExp.innerHTML = `Les niveaux <strong>N1 et N2</strong> sont validés ! Consolide le niveau <strong>N3 (Application : ${arrondirNote(totaux.N3[0])}/5, seuil 3/5)</strong> pour atteindre le niveau Vert (Satisfaisant).`;
+ } else if (!okN4) {
+ compBox.className = "comp-eval-box niv-vert";
+ statutCompetence = "SATISFAISANT (Vert) — Niveaux N1, N2 et N3 validés";
+ compPill.textContent = statutCompetence;
+ compExp.innerHTML = `Bon travail ! Les niveaux <strong>N1, N2 et N3</strong> sont validés. Il ne reste plus qu'à valider le niveau <strong>N4 (Analyse : ${arrondirNote(totaux.N4[0])}/5, seuil 3/5)</strong> pour atteindre le niveau Vert foncé (Très satisfaisant).`;
+ } else {
+ compBox.className = "comp-eval-box niv-vert-fonce";
+ statutCompetence = "TRÈS SATISFAISANT (Vert foncé) — Niveaux N1, N2, N3 et N4 validés";
+ compPill.textContent = statutCompetence;
+ compExp.innerHTML = `Félicitations ! Tous les niveaux progressifs de <strong>N1 à N4</strong> sont validés (au moins 3/5 à chaque niveau).`;
+ }
+
+      const orthoBox = document.getElementById("encadre-ortho");
+      orthoBox.className = "encadre-ortho" + (!resOrtho.echec && noteOrtho >= 1.5 ? " ok" : "");
+      orthoBox.innerHTML = resOrtho.echec
+        ? `<strong>Orthographe et grammaire (À relire) :</strong> ${resOrtho.commentaire}`
+        : `<strong>Orthographe et grammaire (${noteOrtho} / 2 pts) :</strong> ${resOrtho.commentaire}`;
+
+      document.getElementById("bilan-resultat-complet").classList.add("visible");
+      const consigneBilanEl = document.getElementById("bilan-consigne");
+      if (consigneBilanEl) consigneBilanEl.style.display = "none";
+
+      await new Promise(r => setTimeout(r, 1200));
+      await genererAppreciationGeneraleIA(prenom, note20, totaux, resOrtho.echec ? "non évalué" : noteOrtho, statutCompetence);
+
+ copieValidee = true;
+ afficherHUDNotes(note20);
+ btn.disabled = false;
+ statut.textContent = "✔️ Copie validée, corrigés affichés et bilan PDF prêt !";
+ }
+
+ const nomNettoye = nettoyerPourNomFichier(nom).toUpperCase();
+ let prenomNettoye = nettoyerPourNomFichier(prenom);
+ if (prenomNettoye.length > 0) {
+   prenomNettoye = prenomNettoye.charAt(0).toUpperCase() + prenomNettoye.slice(1);
+ }
+ const prefixe = (window.CONFIG_SEANCE && window.CONFIG_SEANCE.prefixePdf)
+   ? window.CONFIG_SEANCE.prefixePdf.replace(/\.pdf$/i, "")
+   : (CONFIG_ACTIVITE.prefixePdf ? CONFIG_ACTIVITE.prefixePdf.replace(/\.pdf$/i, "") : CONFIG_ACTIVITE.idActivite);
+
+ document.title = `${nomNettoye}_${prenomNettoye}_${prefixe}`;
+ setTimeout(() => window.print(), 300);
+ }
+</script>
+</body>
+</html>
