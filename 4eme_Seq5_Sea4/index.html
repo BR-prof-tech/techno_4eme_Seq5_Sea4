@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>5ème — Séquence 5 — Séance 2 : Au cœur du mouvement : la chaîne d'énergie</title>
+ <title>4ème — Séquence 5 — Séance 4 : Le mystère de la pièce à ailettes</title>
  <style>
  :root {
  --primaire: #15803d;
@@ -360,6 +360,22 @@
  }
  .btn-ressource:hover { opacity: 0.9; }
 
+ /* Coup de pouce méthodologique dépliable */
+ details.coup-de-pouce {
+ margin-top: 8px;
+ padding: 8px 12px;
+ background: var(--accent-clair);
+ border: 1px solid #bfdbfe;
+ border-radius: 8px;
+ font-size: 0.88rem;
+ color: var(--texte);
+ }
+ details.coup-de-pouce summary {
+ cursor: pointer;
+ font-weight: 700;
+ color: var(--accent);
+ }
+
  .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
  .grille-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
  @media (max-width: 720px) { .grille-2, .grille-3 { grid-template-columns: 1fr; } }
@@ -683,10 +699,13 @@
  font-size: 0.92rem;
  }
 
+ /* Écran d'arrêt pleine page si impression sans clic sur le bouton de validation */
+ .print-alerte-non-valide { display: none; }
+
  /* Optimisation maximale de l'impression PDF (A4 Portrait) */
  @page {
  size: A4 portrait;
- margin: 7mm 8mm;
+ margin: 6mm 7mm;
  }
 
  @media print {
@@ -694,8 +713,55 @@
  -webkit-print-color-adjust: exact !important;
  print-color-adjust: exact !important;
  }
- body { padding-top: 0; background: #fff; font-size: 8.5pt; line-height: 1.28; }
- .hud-barre, .btn, .banque-mots, .banque-energies, .ordre-btns, .hud-actions, .texte-meta, .ressources-box, .mandatory-video-box, .simu-barre-ctrl, #rappel-rendu-pronote, #statut-validation {
+ body { padding-top: 0; background: #fff; font-size: 8pt; line-height: 1.22; }
+
+ /* Si la copie n'est pas validée, on masque TOUT le cours pour n'afficher que l'alerte géante */
+ body:not(.copie-validee) header.entete-cours,
+ body:not(.copie-validee) section.carte {
+ display: none !important;
+ }
+ body:not(.copie-validee) .print-alerte-non-valide {
+ display: flex !important;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ min-height: 255mm;
+ background: #fef2f2 !important;
+ border: 6px solid #dc2626 !important;
+ color: #991b1b !important;
+ padding: 20mm 14mm;
+ border-radius: 16px;
+ text-align: center;
+ }
+ .alerte-blocage-titre {
+ font-size: 25pt;
+ font-weight: 900;
+ line-height: 1.2;
+ margin-bottom: 14px;
+ text-transform: uppercase;
+ }
+ .alerte-blocage-sous-titre {
+ font-size: 14pt;
+ font-weight: 700;
+ margin-bottom: 22px;
+ color: #7f1d1d !important;
+ }
+ .alerte-blocage-etapes {
+ background: #ffffff !important;
+ border: 2px solid #dc2626 !important;
+ border-radius: 12px;
+ padding: 16px 22px;
+ text-align: left;
+ font-size: 12pt;
+ line-height: 1.65;
+ color: #1e293b !important;
+ max-width: 165mm;
+ }
+
+ .hud-barre, .btn, .banque-mots, .banque-energies, .ordre-btns, .hud-actions,
+ .texte-meta, .ressources-box, .mandatory-video-box, .simu-barre-ctrl,
+ .criteres-conteneur, .situation-img-carte, .coup-de-pouce,
+ #rappel-rendu-pronote, #statut-validation {
  display: none !important;
  }
  .conteneur { max-width: 100%; padding: 0; }
@@ -706,105 +772,100 @@
  color: #14532d !important;
  border: 1.5px solid #15803d !important;
  box-shadow: none !important;
- padding: 8px 12px !important;
- margin-bottom: 7px !important;
+ padding: 6px 10px !important;
+ margin-bottom: 6px !important;
  }
- header.entete-cours h1 { font-size: 12pt !important; margin: 0 0 2px !important; }
+ header.entete-cours h1 { font-size: 11pt !important; margin: 0 0 2px !important; }
  header.entete-cours p.sous-titre-cours {
  display: block !important;
- font-size: 8.5pt !important;
+ font-size: 8pt !important;
  margin: 0 !important;
  text-align: left !important;
  letter-spacing: normal !important;
  }
- .entete-badges { margin-bottom: 4px !important; font-size: 7pt !important; }
+ .entete-badges { margin-bottom: 3px !important; font-size: 6.8pt !important; }
  .entete-badges span {
  background: #dcfce7 !important;
  color: #14532d !important;
  border: 1px solid #86efac !important;
- padding: 1px 7px !important;
+ padding: 1px 6px !important;
  }
  section.carte {
  box-shadow: none !important;
  border: 1px solid #94a3b8 !important;
- padding: 8px 10px !important;
- margin-bottom: 7px !important;
+ padding: 6px 9px !important;
+ margin-bottom: 6px !important;
  }
  section.carte h2 {
- font-size: 10.2pt !important;
- padding-bottom: 4px !important;
- margin-bottom: 6px !important;
+ font-size: 9.5pt !important;
+ padding-bottom: 3px !important;
+ margin-bottom: 5px !important;
  break-after: avoid;
  }
- .champ-groupe input, .champ-groupe select { padding: 4px 8px !important; font-size: 8.5pt !important; }
- .check-dossier { margin-top: 6px !important; padding: 5px 8px !important; font-size: 8pt !important; }
- .criteres-conteneur { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 5px !important; }
- .critere-ligne { padding: 4px 7px !important; margin-bottom: 0 !important; font-size: 8pt !important; }
+ .champ-groupe input, .champ-groupe select { padding: 4px 8px !important; font-size: 8pt !important; }
+ .check-dossier { margin-top: 5px !important; padding: 4px 8px !important; font-size: 7.8pt !important; }
  .situation-box {
- padding: 8px !important;
- gap: 10px !important;
- margin: 6px 0 !important;
- grid-template-columns: 1.55fr 0.95fr !important;
- break-inside: avoid;
+ display: block !important;
+ padding: 6px 9px !important;
+ margin: 4px 0 !important;
  }
- .situation-img-carte { padding: 4px !important; }
- .situation-img-legende { font-size: 7pt !important; margin-top: 3px !important; }
+ .grille-2 { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
 
  /* Schéma modèle sur une seule ligne à l'impression */
- .schema-chaine-modele-box { padding: 6px 8px !important; margin: 6px 0 !important; break-inside: avoid; }
- .schema-chaine-modele-titre { font-size: 8.8pt !important; margin-bottom: 6px !important; }
+ .schema-chaine-modele-box { padding: 5px 7px !important; margin: 5px 0 !important; break-inside: avoid; }
+ .schema-chaine-modele-titre { font-size: 8.5pt !important; margin-bottom: 5px !important; }
  .schema-ligne-unique { display: flex !important; flex-wrap: nowrap !important; gap: 3px !important; }
- .schema-bloc-fonction { padding: 4px 3px !important; }
- .schema-bloc-fonction .f-titre { font-size: 7pt !important; }
- .schema-bloc-fonction .f-comp { font-size: 6.8pt !important; }
- .schema-bloc-fonction .f-detail { font-size: 6.3pt !important; }
- .schema-flux-fleche { min-width: 44px !important; padding: 0 1px !important; }
- .schema-flux-fleche .flux-label { font-size: 6pt !important; }
- .schema-flux-fleche .flux-symbole { font-size: 8.5pt !important; }
+ .schema-bloc-fonction { padding: 3px 2px !important; }
+ .schema-bloc-fonction .f-titre { font-size: 6.8pt !important; }
+ .schema-bloc-fonction .f-comp { font-size: 6.6pt !important; }
+ .schema-bloc-fonction .f-detail { font-size: 6.1pt !important; }
+ .schema-flux-fleche { min-width: 42px !important; padding: 0 1px !important; }
+ .schema-flux-fleche .flux-label { font-size: 5.8pt !important; }
+ .schema-flux-fleche .flux-symbole { font-size: 8pt !important; }
 
- .bloc-exo { break-inside: avoid; padding: 6px 9px !important; margin: 5px 0 !important; }
- .exo-entete { margin-bottom: 5px !important; }
- .exo-titre { font-size: 9pt !important; }
- .exo-pts { font-size: 7.5pt !important; padding: 2px 7px !important; }
- .mots-cles-liste { margin: 4px 0 !important; gap: 4px !important; }
- .mot-pill { font-size: 7.2pt !important; padding: 1px 6px !important; }
- .corrige-exo, .retour-ia { margin-top: 5px !important; padding: 5px 8px !important; font-size: 8pt !important; }
- .encadre { padding: 6px 9px !important; margin: 6px 0 !important; font-size: 8.2pt !important; }
- .assoc-grille { gap: 7px !important; }
- .assoc-col { gap: 4px !important; }
- .assoc-item { padding: 4px 8px !important; font-size: 8.1pt !important; }
- .tri-reserve { min-height: 0 !important; padding: 4px !important; margin-bottom: 5px !important; }
- .tri-bac { min-height: 48px !important; padding: 6px 8px !important; }
- .tri-chip { padding: 3px 8px !important; font-size: 8pt !important; }
- .ordre-liste { gap: 4px !important; margin-bottom: 5px !important; }
- .ordre-item { padding: 4px 8px !important; font-size: 8.2pt !important; }
- .qcm-options { gap: 4px !important; margin-bottom: 4px !important; }
- .qcm-option { padding: 4px 8px !important; font-size: 8.2pt !important; }
- .chaine-schema { padding: 5px !important; flex-wrap: nowrap !important; }
- .chaine-slot, .chaine-conv { min-height: 36px !important; font-size: 7.4pt !important; padding: 3px !important; }
+ .bloc-exo { break-inside: auto; padding: 5px 8px !important; margin: 4px 0 !important; }
+ .exo-entete { break-after: avoid; margin-bottom: 4px !important; }
+ .exo-titre { font-size: 8.6pt !important; }
+ .exo-pts { font-size: 7.2pt !important; padding: 1px 6px !important; }
+ .mots-cles-liste { margin: 3px 0 !important; gap: 3px !important; }
+ .mot-pill { font-size: 7pt !important; padding: 1px 5px !important; }
+ .corrige-exo, .retour-ia { break-inside: avoid; margin-top: 4px !important; padding: 4px 7px !important; font-size: 7.8pt !important; }
+ .encadre { padding: 5px 8px !important; margin: 4px 0 !important; font-size: 7.8pt !important; }
+ .assoc-grille { gap: 6px !important; }
+ .assoc-col { gap: 3px !important; }
+ .assoc-item { padding: 3px 7px !important; font-size: 7.8pt !important; }
+ .tri-reserve { display: none !important; }
+ .tri-bac { min-height: 36px !important; padding: 4px 7px !important; }
+ .tri-chip { padding: 2px 7px !important; font-size: 7.6pt !important; }
+ .ordre-liste { gap: 3px !important; margin-bottom: 4px !important; }
+ .ordre-item { padding: 3px 7px !important; font-size: 7.8pt !important; }
+ .qcm-options { gap: 3px !important; margin-bottom: 3px !important; }
+ .qcm-option { padding: 3px 7px !important; font-size: 7.8pt !important; }
+ .chaine-schema { padding: 4px !important; flex-wrap: nowrap !important; }
+ .chaine-slot, .chaine-conv { min-height: 32px !important; font-size: 7.2pt !important; padding: 3px !important; }
  .simu-scene { padding: 4px !important; margin-bottom: 4px !important; }
- svg { max-height: 76px !important; width: 100% !important; }
+ svg { max-height: 70px !important; width: 100% !important; }
 
  textarea.zone-texte { display: none !important; }
  .print-texte-eleve {
  display: block;
- padding: 5px 8px;
+ padding: 4px 7px;
  border: 1px solid #94a3b8;
- border-radius: 5px;
+ border-radius: 4px;
  background: #fff;
- min-height: 22px;
+ min-height: 18px;
  white-space: pre-wrap;
- font-size: 8.4pt;
+ font-size: 8pt;
  }
 
  select.select-exo { display: none !important; }
  .print-select-eleve {
  display: block;
- padding: 5px 8px;
- border: 1.5px solid #94a3b8;
- border-radius: 5px;
+ padding: 4px 7px;
+ border: 1px solid #94a3b8;
+ border-radius: 4px;
  background: #fff;
- font-size: 8.1pt;
+ font-size: 7.8pt;
  font-weight: 600;
  white-space: normal;
  word-wrap: break-word;
@@ -820,17 +881,17 @@
  color: #7f1d1d !important;
  }
 
- #synthese-corrige-officiel table { font-size: 7.8pt !important; }
- #synthese-corrige-officiel th, #synthese-corrige-officiel td { padding: 3px 6px !important; }
+ #synthese-corrige-officiel table { font-size: 7.6pt !important; }
+ #synthese-corrige-officiel th, #synthese-corrige-officiel td { padding: 3px 5px !important; }
  #section-bilan { break-inside: avoid; }
  .bilan-entete-row, .comp-eval-box, .bilan-7-cases, .encadre-ortho, .bilan-appreciation-ia { break-inside: avoid; }
  .bilan-entete-row { break-after: avoid; }
- .comp-eval-box { padding: 8px 10px !important; margin-bottom: 8px !important; }
- .bilan-7-cases { grid-template-columns: repeat(7, 1fr) !important; gap: 4px !important; margin: 7px 0 !important; }
- .bilan-mini-carte { padding: 4px 3px !important; }
- .bilan-mini-score { font-size: 8.8pt !important; }
- .note-badge-grand { font-size: 13pt !important; padding: 3px 10px !important; }
- .encadre-ortho, .bilan-appreciation-ia { padding: 6px 9px !important; margin-top: 6px !important; font-size: 8.2pt !important; }
+ .comp-eval-box { padding: 7px 9px !important; margin-bottom: 6px !important; }
+ .bilan-7-cases { grid-template-columns: repeat(7, 1fr) !important; gap: 4px !important; margin: 6px 0 !important; }
+ .bilan-mini-carte { padding: 4px 2px !important; }
+ .bilan-mini-score { font-size: 8.5pt !important; }
+ .note-badge-grand { font-size: 12pt !important; padding: 3px 9px !important; }
+ .encadre-ortho, .bilan-appreciation-ia { padding: 5px 8px !important; margin-top: 5px !important; font-size: 8pt !important; }
  }
  </style>
 </head>
@@ -846,6 +907,19 @@
  </div>
 
  <div class="conteneur">
+ <div class="print-alerte-non-valide">
+ <div class="alerte-blocage-titre">⛔ IMPRESSION BLOQUÉE<br>COPIE NON VALIDÉE</div>
+ <div class="alerte-blocage-sous-titre">Tu as lancé l'impression sans cliquer sur le bouton vert en bas de la page.</div>
+ <div class="alerte-blocage-etapes">
+ <strong>Pour envoyer ta copie au professeur et obtenir ton bilan corrigé :</strong>
+ <ol style="margin: 8px 0 0; padding-left: 22px;">
+ <li>Clique sur <strong>Annuler</strong> dans cette fenêtre d'impression.</li>
+ <li>Descends tout en bas de la page de l'activité.</li>
+ <li>Clique sur le bouton vert <strong>« 📤 Valider et envoyer ma copie au professeur »</strong>.</li>
+ <li>Attends quelques secondes que ta note et tes corrigés s'affichent (tu pourras ensuite enregistrer une copie PDF sur ton appareil si besoin).</li>
+ </ol>
+ </div>
+ </div>
 <script>
   window.CONFIG_SEANCE = {
     idActivite: "4eme_Seq5_Sea4_Piece_Ailettes",
@@ -865,6 +939,7 @@
       }
     ]
   };
+  document.title = "4ème — Séquence 5 — Séance 4 : Le mystère de la pièce à ailettes";
 </script>
 
 <header class="entete-cours">
@@ -879,7 +954,7 @@
 
 <section class="carte" id="carte-identite">
   <h2>Identification de l'élève et organisation du travail</h2>
-  <div class="grille-3">
+  <div class="grille-2">
     <div class="champ-groupe">
       <label for="eleve-nom">Nom :</label>
       <input type="text" id="eleve-nom" placeholder="Ex. DUPONT" oninput="sauvegarderEtat()">
@@ -887,6 +962,14 @@
     <div class="champ-groupe">
       <label for="eleve-prenom">Prénom :</label>
       <input type="text" id="eleve-prenom" placeholder="Ex. Léo" oninput="sauvegarderEtat()">
+    </div>
+    <div class="champ-groupe">
+      <label for="eleve-college">Collège :</label>
+      <select id="eleve-college" onchange="sauvegarderEtat()">
+        <option value="">-- Choisis ton collège --</option>
+        <option value="Lucie Aubrac">Lucie Aubrac</option>
+        <option value="Jean Boucheron">Jean Boucheron</option>
+      </select>
     </div>
     <div class="champ-groupe">
       <label for="eleve-classe">Classe :</label>
@@ -898,14 +981,15 @@
   <label class="check-dossier" for="check-dossier">
     <input type="checkbox" id="check-dossier" onchange="sauvegarderEtat()">
     <span>J'ai bien vérifié que mon dossier <strong>Séquence 5 Séance 4</strong> est créé pour enregistrer mon bilan PDF en fin d'heure :<br>
-    • Sur PC : <code>Ce PC &gt; Perso &gt; Technologie &gt; Séquence 5 Séance 4</code><br>
-    • Sur iPad : <code>Fichiers &gt; iCloud Drive &gt; Technologie &gt; Séquence 5 Séance 4</code></span>
+      • <strong>Sur PC :</strong> <code>Ce PC &gt; Perso &gt; Technologie &gt; Séquence 5 Séance 4</code><br>
+      • <strong>Sur iPad :</strong> <code>Fichiers &gt; iCloud Drive &gt; Technologie &gt; Séquence 5 Séance 4</code>
+    </span>
   </label>
 </section>
 
 <section class="carte bordure-verte">
   <h2>Compétences, connaissances et critères de réussite (Programme Cycle 4 — BO n°9)</h2>
-  <div class="encadre info">
+  <div class="encadre info" style="page-break-inside: avoid; break-inside: avoid;">
     <p style="margin:0 0 6px;"><strong>Compétences travaillées :</strong></p>
     <ul style="margin:0 0 8px; padding-left:20px;">
       <li><strong>SFC1 :</strong> Décrire et caractériser l'organisation interne d'un objet ou d'un système technique (OST) et ses échanges avec son environnement.</li>
@@ -914,7 +998,7 @@
     <p style="margin:0;"><strong>Connaissances du programme :</strong> Les étapes du cycle de vie d'un OST (extraction, traitement, fabrication, assemblage, utilisation, fin de vie, transport) et l'incidence environnementale.</p>
   </div>
 
-  <div class="criteres-conteneur">
+  <div class="criteres-conteneur" style="display: flex !important; flex-direction: column !important; gap: 6px; margin-top: 12px; page-break-inside: avoid; break-inside: avoid;">
     <div class="critere-ligne">
       <span class="critere-badge">N1 — Connaissance</span>
       <span>Je sais définir ce qu'est un procédé de réalisation pour fabriquer une forme précise, et je peux nommer les étapes du cycle de vie de cette pièce en sachant qu'elles ont une incidence environnementale.</span>
@@ -963,7 +1047,7 @@
        data-points="2"
        data-min-chars="80"
        data-mots="radiateur, ailettes, chaleur, extraction, fabrication, impact écologique"
-       data-consigne-ia="Évalue les constats d'observation de l'élève (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse est fantaisiste, hors-sujet ou un simple collage de mots-clés sans phrase construite, attribue STRICTEMENT 0 point. Critères : (1) l'élève relève que la forme complexe à ailettes du radiateur est nécessaire pour dissiper la chaleur et éviter la surchauffe (1 pt) ; (2) l'élève relève que l'extraction du métal et la fabrication industrielle de cette forme complexe entraînent un coût écologique important (1 pt). Plafonnement : 0,5 pt maximum si l'élève propose déjà une solution ('il faut...') au lieu de formuler des constats issus du texte et des images. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point.">
+       data-consigne-ia="Évalue les constats d'observation de l'élève (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse est fantaisiste, hors-sujet ou un simple collage de mots-clés sans phrase construite, attribue STRICTEMENT 0 point. Critères : (1) l'élève relève que la forme complexe à ailettes du radiateur est nécessaire pour dissiper la chaleur et éviter la surchauffe (1 pt) ; (2) l'élève relève que l'extraction du métal et la fabrication industrielle de cette forme complexe entraînent un coût écologique important (1 pt). Plafonnement : 0,5 pt maximum si l'élève propose déjà une solution ('il faut...') au lieu de formuler des constats issus du texte et des images. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point. Interdiction absolue d'utiliser le symbole dollar ($) dans la réponse.">
     <div class="exo-entete">
       <span class="exo-titre">1. Mes constats, mes observations</span>
       <span class="exo-pts">2 pts</span>
@@ -971,7 +1055,7 @@
     <p style="margin:0 0 6px; font-style:italic;">À partir de la situation déclenchante et des deux photographies, rédige deux phrases complètes pour expliquer ce que tu observes (utilité de la forme à ailettes et problème environnemental soulevé).</p>
     <div class="mots-cles-liste"></div>
     <textarea class="zone-texte" spellcheck="false" placeholder="J'observe que le radiateur possède de nombreuses ailettes pour... Cependant, la fabrication et l'extraction..."></textarea>
-    <div class="print-texte-eleve"></div>
+    <div class="print-texte-eleve">(Aucune réponse rédigée)</div>
     <div class="texte-meta"><span class="compteur-chars">0 / 80 caractères min.</span></div>
     <div class="retour-ia"></div>
     <div class="corrige-exo"><strong>Constats attendus :</strong> Le radiateur possède une forme complexe à ailettes indispensable pour évacuer la chaleur et éviter la surchauffe des composants électroniques. Cependant, l'extraction du minerai (bauxite) et la fabrication industrielle de cette pièce génèrent un impact écologique important.</div>
@@ -990,7 +1074,7 @@
        data-points="2"
        data-min-chars="50"
        data-mots="procédé, surface, énergie, recyclage, matière, extrusion"
-       data-consigne-ia="Évalue les hypothèses de l'élève (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse contient une phrase absurde, une blague ou un collage de mots-clés sans sens, attribue STRICTEMENT 0 point. Critères : (1) l'élève formule une hypothèse logique reliant la forme à ailettes à la surface d'échange thermique ou au choix d'un procédé industriel adapté (1 pt) ; (2) l'élève propose une piste cohérente pour limiter l'impact environnemental (recyclage de l'aluminium, réduction de la matière, optimisation du procédé) (1 pt). Plafonnement : 1 pt maximum si une seule des deux dimensions (forme/procédé OU environnement) est abordée. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point.">
+       data-consigne-ia="Évalue les hypothèses de l'élève (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse contient une phrase absurde, une blague ou un collage de mots-clés sans sens, attribue STRICTEMENT 0 point. Critères : (1) l'élève formule une hypothèse logique reliant la forme à ailettes à la surface d'échange thermique ou au choix d'un procédé industriel adapté (1 pt) ; (2) l'élève propose une piste cohérente pour limiter l'impact environnemental (recyclage de l'aluminium, réduction de la matière, optimisation du procédé) (1 pt). Plafonnement : 1 pt maximum si une seule des deux dimensions (forme/procédé OU environnement) est abordée. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point. Interdiction absolue d'utiliser le symbole dollar ($) dans la réponse.">
     <div class="exo-entete">
       <span class="exo-titre">3. Mes idées pour résoudre le problème (Hypothèses)</span>
       <span class="exo-pts">2 pts</span>
@@ -998,12 +1082,13 @@
     <p style="margin:0 0 6px; font-style:italic;">Propose tes hypothèses : pourquoi ne peut-on pas se contenter d'un bloc lisse et comment pourrait-on limiter l'impact écologique de ce radiateur ?</p>
     <div class="mots-cles-liste"></div>
     <textarea class="zone-texte" spellcheck="false" placeholder="Je pense qu'un bloc lisse n'a pas assez de surface pour refroidir... Pour polluer moins, on pourrait..."></textarea>
-    <div class="print-texte-eleve"></div>
+    <div class="print-texte-eleve">(Aucune réponse rédigée)</div>
     <div class="texte-meta"><span class="compteur-chars">0 / 50 caractères min.</span></div>
     <div class="retour-ia"></div>
     <div class="corrige-exo"><strong>Pistes d'hypothèses :</strong> Un bloc lisse n'offre pas une surface de contact suffisante avec l'air pour refroidir efficacement le processeur. Pour réduire son impact écologique tout en conservant les ailettes, on peut choisir un procédé sans perte de matière (comme l'extrusion) et utiliser de l'aluminium recyclé.</div>
   </div>
-</section><section class="carte">
+</section>
+<section class="carte">
   <h2><span class="badge-niv n1">Niveau 1 — Connaissance</span> Identifier les étapes du cycle de vie et les procédés liés à la forme</h2>
 
   <!-- Encart obligatoire des 2 vidéos de cours PodEduc -->
@@ -1117,7 +1202,8 @@
     </div>
     <div class="corrige-exo"><strong>Réponse exacte :</strong> L'énergie électrique nécessaire pour faire fonctionner les presses et machines de l'usine (en plus de l'aluminium déjà affiné).</div>
   </div>
-</section><section class="carte">
+</section>
+<section class="carte">
   <h2><span class="badge-niv n2">Niveau 2 — Compréhension</span> Expliquer les liens entre géométrie, procédé et conséquences écologiques</h2>
 
   <!-- Mémo visuel HTML/CSS sur une seule ligne -->
@@ -1296,7 +1382,8 @@
     </div>
     <div class="corrige-exo"><strong>Réponse exacte :</strong> L'énergie investie à la fabrication est compensée pendant la phase d'utilisation car le refroidissement empêche les pannes prématurées et évite de remplacer tout le système technique.</div>
   </div>
-</section><section class="carte">
+</section>
+<section class="carte">
   <h2><span class="badge-niv n3">Niveau 3 — Application</span> Associer forme et procédé et repérer les étapes à fort impact</h2>
 
   <!-- Exercice N3.1 : Chaîne logique interactive (1.25 pt) -->
@@ -1465,7 +1552,8 @@
     </div>
     <div class="corrige-exo"><strong>Réponse exacte :</strong> L'extrusion évite le gaspillage de matière première (pas de copeaux à refondre) et consomme moins d'énergie par pièce produite.</div>
   </div>
-</section><section class="carte">
+</section>
+<section class="carte">
   <h2><span class="badge-niv n4">Niveau 4 — Analyse</span> Proposer et argumenter des solutions d'écoconception</h2>
 
   <!-- Exercice N4.1 : Audit ACV par menus déroulants (1.5 pt) -->
@@ -1611,7 +1699,8 @@
     <div class="retour-ia"></div>
     <div class="corrige-exo"><strong>Exemple d'argumentation complète :</strong> Un bloc de métal lisse n'offre pas assez de surface de contact avec l'air pour refroidir le processeur, ce qui provoquerait une surchauffe. Pour fabriquer les ailettes sans gaspillage de matière ni soudure, on utilise l'<strong>extrusion monobloc</strong>. Enfin, on réduit fortement son impact écologique en utilisant de l'<strong>aluminium 100 % recyclé</strong>, sans peinture toxique et fixé par des vis démontables pour faciliter le recyclage en fin de vie.</div>
   </div>
-</section><section class="carte bordure-verte">
+</section>
+<section class="carte bordure-verte">
   <h2>Synthèse de la séance — Ce que je retiens</h2>
 
   <!-- Question de synthèse personnelle (2 pts OUV) -->
@@ -1622,7 +1711,7 @@
        data-points="2"
        data-min-chars="80"
        data-mots="forme, procédé, cycle de vie, extraction, fabrication, recyclage"
-       data-consigne-ia="Évalue la synthèse personnelle de l'élève sur ce qu'il a retenu de la séance (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse est absurde, une blague, du remplissage ou une liste de mots-clés sans phrase construite, attribue STRICTEMENT 0 point. Critères : (1) l'élève explique que la forme d'une pièce répond à un besoin fonctionnel et impose un procédé de réalisation adapté (1 pt) ; (2) l'élève explique que chaque étape du cycle de vie (extraction, fabrication, transport, utilisation, fin de vie) a une incidence environnementale que l'on peut réduire par l'écoconception ou le recyclage (1 pt). Plafonnement : 1 pt maximum si une seule des deux notions (forme/procédé OU cycle de vie/impact) est expliquée. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point.">
+       data-consigne-ia="Évalue la synthèse personnelle de l'élève sur ce qu'il a retenu de la séance (sur 2 points par pas de 0,5 pt). RÈGLE 0 IMPÉRATIVE : si la réponse est absurde, une blague, du remplissage ou une liste de mots-clés sans phrase construite, attribue STRICTEMENT 0 point. Critères : (1) l'élève explique que la forme d'une pièce répond à un besoin fonctionnel et impose un procédé de réalisation adapté (1 pt) ; (2) l'élève explique que chaque étape du cycle de vie (extraction, fabrication, transport, utilisation, fin de vie) a une incidence environnementale que l'on peut réduire par l'écoconception ou le recyclage (1 pt). Plafonnement : 1 pt maximum si une seule des deux notions (forme/procédé OU cycle de vie/impact) est expliquée. Interdiction de féliciter l'élève si la note est inférieure ou égale à 1 point. Interdiction absolue d'utiliser le symbole dollar ($) dans la réponse.">
     <div class="exo-entete">
       <span class="exo-titre">Ma synthèse : Qu'as-tu retenu de cette séance ?</span>
       <span class="exo-pts">2 pts</span>
@@ -1630,7 +1719,7 @@
     <p style="margin:0 0 6px; font-style:italic;">Résume en 2 à 3 phrases personnelles le lien entre la forme d'une pièce, son procédé de fabrication et son incidence environnementale tout au long de son cycle de vie.</p>
     <div class="mots-cles-liste"></div>
     <textarea class="zone-texte" spellcheck="false" placeholder="J'ai retenu que la forme d'une pièce détermine son procédé de réalisation... De plus, tout au long de son cycle de vie..."></textarea>
-    <div class="print-texte-eleve"></div>
+    <div class="print-texte-eleve">(Aucune réponse rédigée)</div>
     <div class="texte-meta"><span class="compteur-chars">0 / 80 caractères min.</span></div>
     <div class="retour-ia"></div>
     <div class="corrige-exo"><strong>Synthèse type :</strong> La forme d'une pièce répond à une fonction technique précise et impose un procédé de réalisation adapté (comme l'extrusion pour des ailettes parallèles). Chaque étape du cycle de vie (extraction, fabrication, transport, utilisation, fin de vie) génère une incidence environnementale qu'il faut limiter grâce à l'écoconception (matière recyclée, procédé sans perte, démontabilité).</div>
@@ -1697,13 +1786,17 @@
         </tr>
       </tbody>
     </table>
-
-    <div class="encadre info" id="rappel-rendu-pronote" style="margin-top:12px;">
-      <strong>Procédure de rendu sur Pronote :</strong><br>
-      Enregistre ton bilan PDF dans ton dossier <strong>Séquence 5 Séance 4</strong> (<code>Ce PC &gt; Perso &gt; Technologie &gt; Séquence 5 Séance 4</code> sur PC ou <code>Fichiers &gt; iCloud Drive &gt; Technologie &gt; Séquence 5 Séance 4</code> sur iPad), puis dépose-le dans le cahier de textes Pronote.
-    </div>
   </div>
-</section><style>
+
+  <div class="encadre info" id="rappel-rendu-pronote" style="margin-top: 14px; page-break-inside: avoid; break-inside: avoid;">
+    <strong>Validation et envoi de ta copie :</strong><br>
+    Clique sur le bouton vert <strong>« 📤 Valider et envoyer ma copie au professeur »</strong> ci-dessous pour corriger ton travail et le transmettre automatiquement (aucun dépôt sur Pronote n'est nécessaire).<br>
+    Si tu souhaites garder une trace personnelle de ta leçon corrigée, tu pourras ensuite cliquer sur <strong>« 🖨️ Enregistrer une copie PDF sur mon appareil »</strong> pour la ranger dans ton dossier :<br>
+    • <strong>Sur PC :</strong> <code>Ce PC &gt; Perso &gt; Technologie &gt; Séquence 5 Séance 4</code><br>
+    • <strong>Sur iPad :</strong> <code>Fichiers &gt; iCloud Drive &gt; Technologie &gt; Séquence 5 Séance 4</code>
+  </div>
+</section>
+<style>
  .fiches-structuration-bilan {
  margin-top: 18px;
  padding-top: 14px;
@@ -1745,6 +1838,153 @@
  page-break-inside: avoid;
  break-inside: avoid;
  }
+ .bandeau-envoi-drive {
+ margin-top: 14px;
+ padding: 12px 15px;
+ border-radius: 8px;
+ font-weight: 600;
+ font-size: 0.94rem;
+ display: none;
+ }
+ .bandeau-envoi-drive.en-cours {
+ display: block;
+ background: var(--accent-clair);
+ border: 1.5px solid #93c5fd;
+ color: #1e3a8a;
+ }
+ .bandeau-envoi-drive.succes {
+ display: block;
+ background: var(--succes-clair);
+ border: 1.5px solid var(--succes);
+ color: #14532d;
+ }
+ .bandeau-envoi-drive.erreur {
+ display: block;
+ background: var(--erreur-clair);
+ border: 1.5px solid var(--erreur);
+ color: #7f1d1d;
+ }
+
+ /* Écran bloquant plein écran pendant la correction IA et l'envoi Drive */
+ .overlay-attente-ia {
+ position: fixed;
+ inset: 0;
+ z-index: 9999;
+ background: rgba(15, 23, 42, 0.84);
+ backdrop-filter: blur(4px);
+ display: none;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ }
+ .overlay-attente-ia.actif {
+ display: flex;
+ }
+ .carte-attente-ia {
+ background: #ffffff;
+ border-radius: 16px;
+ max-width: 520px;
+ width: 100%;
+ padding: 24px 26px;
+ box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+ border-top: 6px solid var(--primaire);
+ text-align: center;
+ }
+ .alerte-ne-pas-fermer {
+ background: #fef2f2;
+ border: 2px solid #dc2626;
+ color: #991b1b;
+ font-weight: 800;
+ font-size: 0.92rem;
+ padding: 8px 12px;
+ border-radius: 8px;
+ margin-bottom: 16px;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+ .spinner-ia {
+ width: 48px;
+ height: 48px;
+ border: 5px solid #e2e8f0;
+ border-top-color: var(--primaire);
+ border-radius: 50%;
+ margin: 0 auto 12px;
+ animation: rotationSpinnerIA 0.9s linear infinite;
+ }
+ @keyframes rotationSpinnerIA {
+ to { transform: rotate(360deg); }
+ }
+ .titre-attente-ia {
+ font-size: 1.2rem;
+ font-weight: 800;
+ color: var(--secondaire);
+ margin: 0 0 6px;
+ }
+ .sous-titre-attente-ia {
+ font-size: 0.92rem;
+ color: var(--texte-doux);
+ margin: 0 0 14px;
+ min-height: 22px;
+ font-weight: 600;
+ }
+ .barre-prog-fond {
+ width: 100%;
+ height: 16px;
+ background: #e2e8f0;
+ border-radius: 999px;
+ overflow: hidden;
+ margin-bottom: 6px;
+ border: 1px solid #cbd5e1;
+ }
+ .barre-prog-remplissage {
+ height: 100%;
+ width: 0%;
+ background: linear-gradient(90deg, var(--accent), var(--primaire));
+ border-radius: 999px;
+ transition: width 0.4s ease;
+ }
+ .pourcentage-attente-ia {
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: var(--primaire-fonce);
+ margin-bottom: 14px;
+ }
+ .liste-etapes-attente {
+ list-style: none;
+ padding: 10px 14px;
+ margin: 0;
+ background: #f8fafc;
+ border: 1px solid #e2e8f0;
+ border-radius: 10px;
+ text-align: left;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ font-size: 0.9rem;
+ }
+ .etape-attente-item {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ color: #64748b;
+ font-weight: 500;
+ transition: color 0.2s;
+ }
+ .etape-attente-item.en-cours {
+ color: #1d4ed8;
+ font-weight: 700;
+ }
+ .etape-attente-item.termine {
+ color: #15803d;
+ font-weight: 700;
+ }
+ .etape-icone {
+ width: 20px;
+ text-align: center;
+ flex-shrink: 0;
+ font-size: 1rem;
+ }
+
  @media print {
  #section-bilan {
  break-inside: auto !important;
@@ -1754,7 +1994,11 @@
  margin-top: 0 !important;
  padding-top: 0 !important;
  }
- .fiche-liens-telechargement {
+ .fiche-liens-telechargement,
+ .bandeau-envoi-drive,
+ .overlay-attente-ia,
+ #btn-imprimer-secours,
+ #btn-renvoyer-drive {
  display: none !important;
  }
  .fiche-structuration-page {
@@ -1776,9 +2020,47 @@
  }
 </style>
 
+<!-- Modale visuelle bloquante pendant la correction et l'envoi -->
+<div id="overlay-attente-ia" class="overlay-attente-ia" role="alertdialog" aria-modal="true" aria-labelledby="titre-attente-ia">
+ <div class="carte-attente-ia">
+ <div class="alerte-ne-pas-fermer">⛔ Ne ferme pas cet onglet !</div>
+ <div class="spinner-ia" id="spinner-attente-ia"></div>
+ <h3 class="titre-attente-ia" id="titre-attente-ia">Correction et envoi en cours...</h3>
+ <p class="sous-titre-attente-ia" id="detail-attente-ia">Préparation de ta copie...</p>
+
+ <div class="barre-prog-fond">
+ <div class="barre-prog-remplissage" id="barre-prog-ia"></div>
+ </div>
+ <div class="pourcentage-attente-ia" id="pourcentage-attente-ia">0 %</div>
+
+ <ul class="liste-etapes-attente">
+ <li class="etape-attente-item" id="etape-attente-1">
+ <span class="etape-icone" id="icone-attente-1">⏳</span>
+ <span>1. Correction des exercices interactifs</span>
+ </li>
+ <li class="etape-attente-item" id="etape-attente-2">
+ <span class="etape-icone" id="icone-attente-2">⏳</span>
+ <span id="texte-etape-2">2. Analyse des réponses rédigées par l'IA</span>
+ </li>
+ <li class="etape-attente-item" id="etape-attente-3">
+ <span class="etape-icone" id="icone-attente-3">⏳</span>
+ <span>3. Vérification de l'orthographe et de la grammaire</span>
+ </li>
+ <li class="etape-attente-item" id="etape-attente-4">
+ <span class="etape-icone" id="icone-attente-4">⏳</span>
+ <span>4. Calcul de la note et rédaction du bilan</span>
+ </li>
+ <li class="etape-attente-item" id="etape-attente-5">
+ <span class="etape-icone" id="icone-attente-5">⏳</span>
+ <span>5. Envoi automatique de la copie au professeur</span>
+ </li>
+ </ul>
+ </div>
+</div>
+
 <section class="carte bordure-verte" id="section-bilan">
- <h2>Bilan corrigé de l'activité et export PDF</h2>
- <p id="bilan-consigne">Clique sur le bouton ci-dessous lorsque tu as terminé toute l'activité : tes exercices, tes questions rédigées et ton orthographe seront corrigés, et ton bilan PDF sera prêt à enregistrer pour Pronote.</p>
+ <h2>Bilan corrigé de l'activité et envoi au professeur</h2>
+ <p id="bilan-consigne">Clique sur le bouton vert lorsque tu as terminé toute l'activité : tes exercices, tes questions rédigées et ton orthographe seront corrigés, et ta copie sera envoyée automatiquement au professeur.</p>
 
  <div id="bilan-resultat-complet">
  <div class="bilan-entete-row">
@@ -1791,7 +2073,7 @@
 
  <!-- Évaluation progressive de la compétence (Rouge / Jaune / Vert / Vert foncé) -->
  <div class="comp-eval-box" id="comp-eval-box">
- <div id="comp-eval-titre" style="font-weight:700; font-size:0.95rem;">Évaluation de la compétence SFC1 / SFC14 (Identifier les principaux matériaux constitutifs d'un objet ou système technique) :</div>
+ <div id="comp-eval-titre" style="font-weight:700; font-size:0.95rem;">Évaluation de la compétence :</div>
  <div class="comp-statut-pill" id="comp-statut-pill">En attente</div>
 
  <div class="comp-paliers-row">
@@ -1857,14 +2139,17 @@
 
  </div>
 
-<div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px;">
- <button type="button" id="btn-valider-bilan" class="btn btn-succes" onclick="genererBilanPDF()">📄 Valider ma copie et générer mon bilan PDF</button>
+ <div id="statut-envoi-drive" class="bandeau-envoi-drive"></div>
+
+ <div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px;">
+ <button type="button" id="btn-valider-bilan" class="btn btn-succes" onclick="validerEtEnvoyerCopie()">📤 Valider et envoyer ma copie au professeur</button>
+ <button type="button" id="btn-renvoyer-drive" class="btn" style="display:none;" onclick="relancerEnvoiDrive()">🔄 Réessayer l'envoi au professeur</button>
+ <button type="button" id="btn-imprimer-secours" class="btn btn-secondaire" style="display:none;" onclick="window.print()">🖨️ Enregistrer une copie PDF sur mon appareil</button>
  <span id="statut-validation" style="font-weight:600; color:var(--primaire);"></span>
  </div>
 </section>
 
 </div>
-
 <script>
  const CONFIG_ACTIVITE = Object.assign({
  idActivite: "Techno_Activite_Defaut",
@@ -1874,6 +2159,8 @@
 
  const STORAGE_KEY = "TECHNO_ACT_" + CONFIG_ACTIVITE.idActivite;
  let copieValidee = false;
+ let traitementEnCours = false;
+ let dernierPayloadDrive = null;
  const scoresExos = {};
 
  function arrondirNote(val) {
@@ -1922,64 +2209,64 @@
  document.addEventListener("DOMContentLoaded", () => {
  const selClasse = document.getElementById("eleve-classe");
  if (selClasse && Array.isArray(CONFIG_ACTIVITE.classes)) {
-   const optionsExistantes = Array.from(selClasse.options).map(o => o.value);
-   CONFIG_ACTIVITE.classes.forEach(c => {
-     if (!optionsExistantes.includes(c)) {
-       const opt = document.createElement("option");
-       opt.value = c; opt.textContent = c;
-       selClasse.appendChild(opt);
-     }
-   });
+ const optionsExistantes = Array.from(selClasse.options).map(o => o.value);
+ CONFIG_ACTIVITE.classes.forEach(c => {
+ if (!optionsExistantes.includes(c)) {
+ const opt = document.createElement("option");
+ opt.value = c; opt.textContent = c;
+ selClasse.appendChild(opt);
+ }
+ });
  }
 
  if (window.CONFIG_SEANCE && window.CONFIG_SEANCE.competence) {
-   const elCompTitre = document.getElementById("comp-eval-titre");
-   if (elCompTitre) {
-     elCompTitre.textContent = `Évaluation de la compétence ${window.CONFIG_SEANCE.competence} :`;
-   }
+ const elCompTitre = document.getElementById("comp-eval-titre");
+ if (elCompTitre) {
+ elCompTitre.textContent = `Évaluation de la compétence ${window.CONFIG_SEANCE.competence} :`;
+ }
  }
 
  const secFiches = document.getElementById("fiches-structuration-bilan");
  const conteneurFiches = document.getElementById("conteneur-fiches-structuration");
  const fichesConfig = (window.CONFIG_SEANCE && Array.isArray(window.CONFIG_SEANCE.fiches))
-   ? window.CONFIG_SEANCE.fiches
-   : (Array.isArray(CONFIG_ACTIVITE.fiches) ? CONFIG_ACTIVITE.fiches : null);
+ ? window.CONFIG_SEANCE.fiches
+ : (Array.isArray(CONFIG_ACTIVITE.fiches) ? CONFIG_ACTIVITE.fiches : null);
 
  if (fichesConfig && fichesConfig.length > 0) {
-   if (secFiches) secFiches.style.display = "";
-   if (conteneurFiches) {
-     conteneurFiches.innerHTML = "";
-     fichesConfig.forEach(f => {
-       const divPage = document.createElement("div");
-       divPage.className = "fiche-structuration-page";
+ if (secFiches) secFiches.style.display = "";
+ if (conteneurFiches) {
+ conteneurFiches.innerHTML = "";
+ fichesConfig.forEach(f => {
+ const divPage = document.createElement("div");
+ divPage.className = "fiche-structuration-page";
 
-       const img = document.createElement("img");
-       img.src = f.image || "";
-       img.alt = f.titre ? `Fiche de structuration : ${f.titre}` : "Fiche de structuration des connaissances";
-       img.setAttribute("style", "width: 100%; height: auto; display: block; margin: 12px auto; page-break-inside: avoid;");
-       divPage.appendChild(img);
+ const img = document.createElement("img");
+ img.src = f.image || "";
+ img.alt = f.titre ? `Fiche de structuration : ${f.titre}` : "Fiche de structuration des connaissances";
+ img.setAttribute("style", "width: 100%; height: auto; display: block; margin: 12px auto; page-break-inside: avoid;");
+ divPage.appendChild(img);
 
-       if (f.lien) {
-         const divLien = document.createElement("div");
-         divLien.className = "fiche-liens-telechargement";
-         divLien.style.justifyContent = "center";
-         divLien.style.marginTop = "8px";
+ if (f.lien) {
+ const divLien = document.createElement("div");
+ divLien.className = "fiche-liens-telechargement";
+ divLien.style.justifyContent = "center";
+ divLien.style.marginTop = "8px";
 
-         const a = document.createElement("a");
-         a.href = f.lien;
-         a.target = "_blank";
-         a.rel = "noopener noreferrer";
-         a.className = "fiche-lien-pill";
-         a.textContent = f.titre ? `📥 Télécharger la fiche officielle : ${f.titre}` : "📥 Télécharger la fiche officielle";
-         divLien.appendChild(a);
-         divPage.appendChild(divLien);
-       }
+ const a = document.createElement("a");
+ a.href = f.lien;
+ a.target = "_blank";
+ a.rel = "noopener noreferrer";
+ a.className = "fiche-lien-pill";
+ a.textContent = f.titre ? `📥 Télécharger la fiche officielle : ${f.titre}` : "📥 Télécharger la fiche officielle";
+ divLien.appendChild(a);
+ divPage.appendChild(divLien);
+ }
 
-       conteneurFiches.appendChild(divPage);
-     });
-   }
+ conteneurFiches.appendChild(divPage);
+ });
+ }
  } else {
-   if (secFiches) secFiches.style.display = "none";
+ if (secFiches) secFiches.style.display = "none";
  }
 
  document.querySelectorAll("select.select-exo").forEach(melangerOptionsSelect);
@@ -2033,7 +2320,8 @@
  }
  });
  pillsHTML += `<span class="hud-pill total">Note finale : ${note20.toFixed(1).replace('.', ',')} / 20</span>`;
- document.getElementById("hud-contenu").innerHTML = pillsHTML;
+ const hud = document.getElementById("hud-contenu");
+ if (hud) hud.innerHTML = pillsHTML;
  }
 
  /* 1. Rédaction IA */
@@ -2046,6 +2334,9 @@
  const metaDiv = bloc.querySelector(".texte-meta");
  const compteur = bloc.querySelector(".compteur-chars");
 
+ if (!textarea) return;
+
+ if (listeDiv) {
  mots.forEach(m => {
  const span = document.createElement("span");
  span.className = "mot-pill";
@@ -2053,13 +2344,14 @@
  span.dataset.variantes = m.toLowerCase();
  listeDiv.appendChild(span);
  });
+ }
 
  textarea.addEventListener("input", () => {
  const val = textarea.value;
  const txt = val.toLowerCase();
  const len = val.trim().length;
  if (printDiv) printDiv.textContent = val || "(Aucune réponse rédigée)";
- compteur.textContent = `${len} / ${minChars} caractères min.`;
+ if (compteur) compteur.textContent = `${len} / ${minChars} caractères min.`;
  if (metaDiv) metaDiv.classList.toggle("ok", len >= minChars);
 
  if (len >= minChars) {
@@ -2071,224 +2363,25 @@
  }
 
  scoresExos[bloc.id].fait = len >= minChars;
+ if (listeDiv) {
  const echapperRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  const contientMotEntier = (texte, mot) => {
-  if (!mot) return false;
-  const motEchappe = echapperRegex(mot);
-  const re = new RegExp('(?:^|[^a-zA-ZÀ-ÿ0-9_-])' + motEchappe + '(?:$|[^a-zA-ZÀ-ÿ0-9_-])', 'i');
-  return re.test(texte);
+ if (!mot) return false;
+ const motEchappe = echapperRegex(mot);
+ const re = new RegExp('(?:^|[^a-zA-ZÀ-ÿ0-9_-])' + motEchappe + '(?:$|[^a-zA-ZÀ-ÿ0-9_-])', 'i');
+ return re.test(texte);
  };
  listeDiv.querySelectorAll(".mot-pill").forEach(pill => {
  const variantes = pill.dataset.variantes.split("/").map(v => v.trim());
  pill.classList.toggle("trouve", variantes.some(v => contientMotEntier(txt, v)));
  });
+ }
  actualiserProgression();
  sauvegarderEtat();
  });
  }
 
- function appelJSONP(urlBase, params) {
- return new Promise((resolve, reject) => {
- const cbName = "cbGemini_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
- const query = Object.keys(params)
- .map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k]))
- .join("&");
- const script = document.createElement("script");
- const timer = setTimeout(() => {
- delete window[cbName];
- script.remove();
- reject(new Error("Délai dépassé"));
- }, 25000);
-
- window[cbName] = (data) => {
- clearTimeout(timer);
- delete window[cbName];
- script.remove();
- resolve(data);
- };
-
- script.onerror = () => {
- clearTimeout(timer);
- delete window[cbName];
- script.remove();
- reject(new Error("Connexion impossible au script"));
- };
-
- script.src = `${urlBase}?callback=${cbName}&${query}`;
- document.body.appendChild(script);
- });
- }
-
-  async function appelIARobuste(params, maxEssais = 3) {
-    const urlRelais = (CONFIG_ACTIVITE.urlRelaisIA || "").trim();
-    let dernierErr = null;
-    for (let essai = 1; essai <= maxEssais; essai++) {
-      try {
-        const verdict = await appelJSONP(urlRelais, params);
-        if (verdict && verdict.erreur) throw new Error(verdict.erreur);
-        return verdict;
-      } catch (err) {
-        dernierErr = err;
-        if (essai < maxEssais) {
-          await new Promise(r => setTimeout(r, 1500 * essai));
-        }
-      }
-    }
-    throw dernierErr || new Error("Échec après " + maxEssais + " tentatives");
-  }
-
-  function contientFraudeOuRemplissage(texte) {
-    const t = texte.toLowerCase();
-    return t.includes("caractères minimum") ||
-           t.includes("turlututu") ||
-           t.includes("blablabla") ||
-           /(.)\1{5,}/.test(t);
-  }
-
-  async function evaluerQuestionSilencieuse(bloc) {
-    const textarea = bloc.querySelector("textarea");
-    const printDiv = bloc.querySelector(".print-texte-eleve");
-    const retourDiv = bloc.querySelector(".retour-ia");
-    const badge = bloc.querySelector(".exo-pts");
-    const corrige = bloc.querySelector(".corrige-exo");
-    const reponseEleve = textarea.value.trim();
-    const maxPts = scoresExos[bloc.id].max;
-
-    textarea.readOnly = true;
-    textarea.style.background = "#f1f5f9";
-    textarea.style.borderColor = "";
-    textarea.style.boxShadow = "none";
-    if (printDiv) printDiv.textContent = reponseEleve || "(Aucune réponse rédigée)";
-    retourDiv.classList.add("visible");
-    if (corrige) corrige.classList.add("visible");
-
-    const majBadge = (pts) => {
-      scoresExos[bloc.id].pts = pts;
-      badge.textContent = `${pts} / ${maxPts} pt(s)`;
-      badge.classList.toggle("valide", pts >= maxPts * 0.6);
-      badge.classList.toggle("echoue", pts < maxPts * 0.6);
-    };
-
-    if (contientFraudeOuRemplissage(reponseEleve)) {
-      majBadge(0);
-      retourDiv.innerHTML = `<strong>Évaluation du sens (0/${maxPts} pt) :</strong> Ta réponse contient du remplissage ou une phrase fantaisiste. Rédige une phrase scientifique sérieuse la prochaine fois.`;
-      return;
-    }
-
-    const consigneIA = bloc.dataset.consigneIa || "Vérifie que la réponse est scientifiquement juste.";
-
-    try {
-      const verdict = await appelIARobuste({
-        reponseEleve: reponseEleve,
-        consigneIA: consigneIA,
-        maxPts: maxPts
-      }, 3);
-
-      const noteFinale = Math.max(0, Math.min(maxPts, parseFloat(verdict.note) || 0));
-      const msg = extraireTexteIA(verdict, "Réponse enregistrée.");
-      majBadge(noteFinale);
-      retourDiv.innerHTML = `<strong>Évaluation du sens (${noteFinale}/${maxPts} pt) :</strong> ${msg}`;
-    } catch (err) {
-      badge.textContent = `À relire / ${maxPts} pt(s)`;
-      retourDiv.innerHTML = `<strong>Évaluation différée :</strong> Ta réponse a bien été enregistrée pour relecture par le professeur.`;
-    }
-  }
-
-  async function evaluerOrthographeGlobale(blocsIA) {
-    const tousLesTextes = blocsIA
-      .map((b, i) => `Réponse ${i + 1} : "${b.querySelector("textarea").value.trim()}"`)
-      .join("\n");
-
-    const consigneOrtho =
-      "ORTHOGRAPHE ET GRAMMAIRE GLOBALES : Analyse l'ensemble des réponses rédigées par cet élève de 5ème. Attribue une note sur 2 points (par pas de 0,5 pt : 2, 1.5, 1, 0.5 ou 0). Retire 0,5 pt par groupe de 2 fautes d'orthographe, d'accords, de majuscules ou de ponctuation. Si l'élève a recopié des phrases absurdes ou du texte d'alerte, mets 0. Indique en 2 phrases maximum les principales fautes relevées dans la clé commentaire.";
-
-    try {
-      const verdict = await appelIARobuste({
-        reponseEleve: tousLesTextes,
-        consigneIA: consigneOrtho,
-        maxPts: 2
-      }, 3);
-
-      const note = Math.max(0, Math.min(2, parseFloat(verdict.note) || 0));
-      const defautMsg = note >= 1.5
-        ? "Expression écrite globalement correcte et compréhensible."
-        : "Attention à l'orthographe, aux accords et à la ponctuation sur l'ensemble de tes réponses.";
-      return {
-        echec: false,
-        note: note,
-        commentaire: extraireTexteIA(verdict, defautMsg)
-      };
-    } catch (err) {
-      return {
-        echec: true,
-        note: 0,
-        commentaire: "Analyse automatique indisponible : l'orthographe sera vérifiée par le professeur (non comptabilisée dans la note automatique)."
-      };
-    }
-  }
-
-  async function genererAppreciationGeneraleIA(prenom, note20, totaux, noteOrtho, statutCompetence, okN4) {
-    const boxApp = document.getElementById("bilan-appreciation-ia");
-    if (!boxApp) return;
-    boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> <em>Rédaction en cours...</em>`;
-
-    const niveauxValides = ["N1", "N2", "N3", "N4"].filter(n => totaux[n][0] >= 3);
-    const nbQuestionsZero = Object.values(scoresExos).filter(s => s.pts === 0).length;
-    const ouvFaible = totaux.OUV[0] < 4;
-    const estN4Valide = typeof okN4 === "boolean"
-      ? okN4
-      : (totaux.N1[0] >= 3 && totaux.N2[0] >= 3 && totaux.N3[0] >= 3 && totaux.N4[0] >= 3);
-
-    let regleTon = "";
-    if (note20 < 8) {
-      regleTon = "La note sur cette séance est très faible (< 8/20). Interdiction absolue de féliciter l'élève ou de parler de 'sérieux'. Adopte un ton ferme et objectif : constate que le travail est nettement insuffisant et demande de reprendre sérieusement les vidéos de cours et les fiches de structuration.";
-    } else if (note20 < 12) {
-      regleTon = "La note sur cette séance est fragile (entre 8 et 11,9/20). Souligne les quelques acquis réels sans exagérer, mais indique clairement les notions de cette séance à retravailler.";
-    } else if (note20 < 16) {
-      regleTon = ouvFaible
-        ? `La note est correcte (entre 12 et 15,9/20) grâce aux exercices interactifs, MAIS les réponses rédigées aux questions ouvertes sont insuffisantes ou manquent de sérieux (${totaux.OUV[0]}/${totaux.OUV[1]}). INTERDICTION de dire 'travail très sérieux' : félicite brièvement les exercices réussis puis demande explicitement de rédiger des réponses scientifiques plus rigoureuses et sérieuses.`
-        : "La note sur cette séance est satisfaisante (entre 12 et 15,9/20). Valorise le travail sérieux et donne un conseil ciblé sur les points restants.";
-    } else {
-      regleTon = "Excellente note sur cette séance (>= 16/20). Félicite chaleureusement l'élève pour sa très bonne maîtrise de cette leçon et son sérieux.";
-    }
-
-    const reglePalier = estN4Valide
-      ? "IMPORTANT : L'élève a déjà validé TOUS les niveaux (N1, N2, N3 et N4, qui est le palier maximal). INTERDICTION ABSOLUE d'écrire 'pour franchir le palier suivant'."
-      : "Indique le niveau manquant à consolider.";
-
-    const texteOrthoResume = noteOrtho === "non évalué" ? "non évaluée" : `${noteOrtho}/2`;
-
-    const resume =
-      `Élève : ${prenom}. Note de cette séance : ${note20.toFixed(1)}/20. ` +
-      `Bilan compétence de la séance : ${statutCompetence}. ` +
-      `Détail : N1=${totaux.N1[0]}/5, N2=${totaux.N2[0]}/5, N3=${totaux.N3[0]}/5, N4=${totaux.N4[0]}/5, ` +
-      `Questions ouvertes=${totaux.OUV[0]}/${totaux.OUV[1]}, Orthographe/Grammaire=${texteOrthoResume}. ` +
-      `Niveaux validés (>=3/5) : ${niveauxValides.length > 0 ? niveauxValides.join(", ") : "aucun"}. ` +
-      `Nombre d'exercices/questions à 0 pt : ${nbQuestionsZero}.`;
-
-    const consigneBilan =
-      `Rédige un commentaire de bilan en 2 à 3 phrases maximum adressé à ${prenom} (tutoiement) portant UNIQUEMENT sur cette séance d'activité (interdiction absolue d'employer les mots 'trimestre', 'bulletin' ou 'année'), STRICTEMENT cohérent avec sa note de ${note20.toFixed(1)}/20. ` +
-      `CONSIGNE DE TON OBLIGATOIRE : ${regleTon} ${reglePalier} N'hésite pas à conseiller à l'élève de venir poser des questions au professeur s'il a besoin d'aide ou d'explications complémentaires. Mets 2/2 dans le JSON.`;
-
-    try {
-      const verdict = await appelIARobuste({
-        reponseEleve: resume,
-        consigneIA: consigneBilan,
-        maxPts: 2
-      }, 3);
- const msg = extraireTexteIA(verdict, `Séance enregistrée avec ${note20.toFixed(1).replace('.', ',')}/20. N'hésite pas à poser des questions au professeur si besoin.`);
- boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> ${msg}`;
- } catch (err) {
- const conseil = note20 < 8
- ? "Les résultats sur cette leçon sont nettement insuffisants : reprends sérieusement les vidéos de cours et les fiches de structuration avant de refaire les exercices, et n'hésite pas à poser des questions au professeur si besoin."
- : ouvFaible
- ? "Les exercices interactifs sont bien réussis, mais tes réponses aux questions ouvertes manquent de rigueur scientifique : relis les corrigés attendus et n'hésite pas à poser des questions au professeur si besoin."
- : "Bon travail sur cette leçon : relis les corrections pour consolider les derniers points et n'hésite pas à poser des questions au professeur si besoin.";
- boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> Note globale de ${note20.toFixed(1).replace('.', ',')}/20. ${conseil}`;
- }
- }
-
- /* 2. Association libre avec couleur distincte par Paire */
+ /* 2. Association libre */
  function initAssociation(bloc) {
  let selGauche = null;
  const colG = bloc.querySelector(".assoc-col:first-child");
@@ -2546,7 +2639,7 @@
  });
  }
 
- /* 8. Listes déroulantes multiples (select-multi) */
+ /* 8. Listes déroulantes multiples */
  function initSelectMulti(bloc) {
  const selects = Array.from(bloc.querySelectorAll("select.select-exo"));
  selects.forEach(sel => {
@@ -2564,7 +2657,7 @@
  });
  }
 
- /* Correction globale au clic sur Validation finale */
+ /* Correction automatique des exercices interactifs */
  function corrigerExercicesInteractifs() {
  document.querySelectorAll("[data-exercice]").forEach(bloc => {
  const type = bloc.dataset.exercice;
@@ -2731,11 +2824,12 @@
 
  function sauvegarderEtat() {
  const etat = {
- nom: document.getElementById("eleve-nom").value,
- prenom: document.getElementById("eleve-prenom").value,
- classe: document.getElementById("eleve-classe").value,
- dossier: document.getElementById("check-dossier").checked,
- videos: document.getElementById("check-videos") ? document.getElementById("check-videos").checked : false,
+ nom: document.getElementById("eleve-nom")?.value || "",
+ prenom: document.getElementById("eleve-prenom")?.value || "",
+ college: document.getElementById("eleve-college")?.value || "",
+ classe: document.getElementById("eleve-classe")?.value || "",
+ dossier: document.getElementById("check-dossier")?.checked || false,
+ videos: document.getElementById("check-videos")?.checked || false,
  textes: {}
  };
  document.querySelectorAll("textarea").forEach((t, i) => etat.textes[i] = t.value);
@@ -2747,10 +2841,11 @@
  const brut = localStorage.getItem(STORAGE_KEY);
  if (!brut) return;
  const etat = JSON.parse(brut);
- if (etat.nom) document.getElementById("eleve-nom").value = etat.nom;
- if (etat.prenom) document.getElementById("eleve-prenom").value = etat.prenom;
- if (etat.classe) document.getElementById("eleve-classe").value = etat.classe;
- if (etat.dossier) document.getElementById("check-dossier").checked = etat.dossier;
+ if (etat.nom && document.getElementById("eleve-nom")) document.getElementById("eleve-nom").value = etat.nom;
+ if (etat.prenom && document.getElementById("eleve-prenom")) document.getElementById("eleve-prenom").value = etat.prenom;
+ if (etat.college && document.getElementById("eleve-college")) document.getElementById("eleve-college").value = etat.college;
+ if (etat.classe && document.getElementById("eleve-classe")) document.getElementById("eleve-classe").value = etat.classe;
+ if (etat.dossier && document.getElementById("check-dossier")) document.getElementById("check-dossier").checked = etat.dossier;
  if (etat.videos && document.getElementById("check-videos")) {
  document.getElementById("check-videos").checked = etat.videos;
  }
@@ -2769,187 +2864,679 @@
  location.reload();
  }
  }
+</script>
+<script>
+ /* Protection navigateur contre la fermeture accidentelle de l'onglet pendant l'envoi */
+ window.addEventListener("beforeunload", (e) => {
+  if (traitementEnCours) {
+   e.preventDefault();
+   e.returnValue = "";
+  }
+ });
+
+ function ouvrirEcranAttente() {
+  traitementEnCours = true;
+  const overlay = document.getElementById("overlay-attente-ia");
+  if (overlay) overlay.classList.add("actif");
+  for (let i = 1; i <= 5; i++) {
+   const li = document.getElementById("etape-attente-" + i);
+   const ic = document.getElementById("icone-attente-" + i);
+   if (li) li.className = "etape-attente-item";
+   if (ic) ic.textContent = "⏳";
+  }
+  majProgressionAttente(5, "Démarrage de la correction automatique...", 1, "en-cours");
+ }
+
+ function majProgressionAttente(pourcent, detailTexte, numEtape, etatEtape) {
+  const barre = document.getElementById("barre-prog-ia");
+  const pctEl = document.getElementById("pourcentage-attente-ia");
+  const detEl = document.getElementById("detail-attente-ia");
+  if (barre) barre.style.width = Math.min(100, Math.max(0, Math.round(pourcent))) + "%";
+  if (pctEl) pctEl.textContent = Math.min(100, Math.max(0, Math.round(pourcent))) + " %";
+  if (detEl && detailTexte) detEl.textContent = detailTexte;
+
+  if (numEtape) {
+   const li = document.getElementById("etape-attente-" + numEtape);
+   const ic = document.getElementById("icone-attente-" + numEtape);
+   if (li && ic) {
+    if (etatEtape === "en-cours") {
+     li.className = "etape-attente-item en-cours";
+     ic.textContent = "🔄";
+    } else if (etatEtape === "termine") {
+     li.className = "etape-attente-item termine";
+     ic.textContent = "✅";
+    }
+   }
+  }
+ }
+
+ function fermerEcranAttente() {
+  traitementEnCours = false;
+  const overlay = document.getElementById("overlay-attente-ia");
+  if (overlay) overlay.classList.remove("actif");
+ }
+
+ function appelJSONP(urlBase, params) {
+  return new Promise((resolve, reject) => {
+   const cbName = "cbGemini_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+   const query = Object.keys(params)
+    .map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k]))
+    .join("&");
+   const script = document.createElement("script");
+   const timer = setTimeout(() => {
+    delete window[cbName];
+    script.remove();
+    reject(new Error("Délai dépassé"));
+   }, 25000);
+
+   window[cbName] = (data) => {
+    clearTimeout(timer);
+    delete window[cbName];
+    script.remove();
+    resolve(data);
+   };
+
+   script.onerror = () => {
+    clearTimeout(timer);
+    delete window[cbName];
+    script.remove();
+    reject(new Error("Connexion impossible au script"));
+   };
+
+   script.src = `${urlBase}?callback=${cbName}&${query}`;
+   document.body.appendChild(script);
+  });
+ }
+
+ async function appelIARobuste(params, maxEssais = 3) {
+  const urlRelais = (CONFIG_ACTIVITE.urlRelaisIA || "").trim();
+  let dernierErr = null;
+  for (let essai = 1; essai <= maxEssais; essai++) {
+   try {
+    const verdict = await appelJSONP(urlRelais, params);
+    if (verdict && verdict.erreur) throw new Error(verdict.erreur);
+    return verdict;
+   } catch (err) {
+    dernierErr = err;
+    if (essai < maxEssais) {
+     await new Promise(r => setTimeout(r, 1500 * essai));
+    }
+   }
+  }
+  throw dernierErr || new Error("Échec après " + maxEssais + " tentatives");
+ }
+
+ function contientFraudeOuRemplissage(texte) {
+  const t = texte.toLowerCase();
+  return t.includes("caractères minimum") ||
+   t.includes("turlututu") ||
+   t.includes("blablabla") ||
+   /(.)\1{5,}/.test(t);
+ }
+
+ async function evaluerQuestionSilencieuse(bloc) {
+  const textarea = bloc.querySelector("textarea");
+  const printDiv = bloc.querySelector(".print-texte-eleve");
+  const retourDiv = bloc.querySelector(".retour-ia");
+  const badge = bloc.querySelector(".exo-pts");
+  const corrige = bloc.querySelector(".corrige-exo");
+  const reponseEleve = textarea.value.trim();
+  const maxPts = scoresExos[bloc.id].max;
+
+  textarea.readOnly = true;
+  textarea.style.background = "#f1f5f9";
+  textarea.style.borderColor = "";
+  textarea.style.boxShadow = "none";
+  if (printDiv) printDiv.textContent = reponseEleve || "(Aucune réponse rédigée)";
+  if (retourDiv) retourDiv.classList.add("visible");
+  if (corrige) corrige.classList.add("visible");
+
+  const majBadge = (pts) => {
+   scoresExos[bloc.id].pts = pts;
+   if (badge) {
+    badge.textContent = `${pts} / ${maxPts} pt(s)`;
+    badge.classList.toggle("valide", pts >= maxPts * 0.6);
+    badge.classList.toggle("echoue", pts < maxPts * 0.6);
+   }
+  };
+
+  if (contientFraudeOuRemplissage(reponseEleve)) {
+   majBadge(0);
+   if (retourDiv) retourDiv.innerHTML = `<strong>Évaluation du sens (0/${maxPts} pt) :</strong> Ta réponse contient du remplissage ou une phrase fantaisiste. Rédige une phrase scientifique sérieuse la prochaine fois.`;
+   return;
+  }
+
+  const consigneIA = bloc.dataset.consigneIa || "Vérifie que la réponse est scientifiquement juste.";
+
+  try {
+   const verdict = await appelIARobuste({
+    reponseEleve: reponseEleve,
+    consigneIA: consigneIA,
+    maxPts: maxPts
+   }, 3);
+
+   const noteFinale = Math.max(0, Math.min(maxPts, parseFloat(verdict.note) || 0));
+   const msg = extraireTexteIA(verdict, "Réponse enregistrée.");
+   majBadge(noteFinale);
+   if (retourDiv) retourDiv.innerHTML = `<strong>Évaluation du sens (${noteFinale}/${maxPts} pt) :</strong> ${msg}`;
+  } catch (err) {
+   if (badge) badge.textContent = `À relire / ${maxPts} pt(s)`;
+   if (retourDiv) retourDiv.innerHTML = `<strong>Évaluation différée :</strong> Ta réponse a bien été enregistrée pour relecture par le professeur.`;
+  }
+ }
+
+ async function evaluerOrthographeGlobale(blocsIA) {
+  if (!blocsIA || blocsIA.length === 0) {
+   return {
+    echec: false,
+    note: 2,
+    commentaire: "Aucune question ouverte à évaluer sur cette séance."
+   };
+  }
+  const tousLesTextes = blocsIA
+   .map((b, i) => `Réponse ${i + 1} : "${b.querySelector("textarea").value.trim()}"`)
+   .join("\n");
+
+  const consigneOrtho =
+   "ORTHOGRAPHE ET GRAMMAIRE GLOBALES : Analyse l'ensemble des réponses rédigées par cet élève de collège. Attribue une note sur 2 points (par pas de 0,5 pt : 2, 1.5, 1, 0.5 ou 0). Retire 0,5 pt par groupe de 2 fautes d'orthographe, d'accords, de majuscules ou de ponctuation. Si l'élève a recopié des phrases absurdes ou du texte d'alerte, mets 0. Indique en 2 phrases maximum les principales fautes relevées dans la clé commentaire.";
+
+  try {
+   const verdict = await appelIARobuste({
+    reponseEleve: tousLesTextes,
+    consigneIA: consigneOrtho,
+    maxPts: 2
+   }, 3);
+
+   const note = Math.max(0, Math.min(2, parseFloat(verdict.note) || 0));
+   const defautMsg = note >= 1.5
+    ? "Expression écrite globalement correcte et compréhensible."
+    : "Attention à l'orthographe, aux accords et à la ponctuation sur l'ensemble de tes réponses.";
+   return {
+    echec: false,
+    note: note,
+    commentaire: extraireTexteIA(verdict, defautMsg)
+   };
+  } catch (err) {
+   return {
+    echec: true,
+    note: 0,
+    commentaire: "Analyse automatique indisponible : l'orthographe sera vérifiée par le professeur (non comptabilisée dans la note automatique)."
+   };
+  }
+ }
+
+ async function genererAppreciationGeneraleIA(prenom, note20, totaux, noteOrtho, statutCompetence, okN4) {
+  const boxApp = document.getElementById("bilan-appreciation-ia");
+  if (!boxApp) return "";
+  boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> <em>Rédaction en cours...</em>`;
+
+  const niveauxValides = ["N1", "N2", "N3", "N4"].filter(n => totaux[n][0] >= 3);
+  const nbQuestionsZero = Object.values(scoresExos).filter(s => s.pts === 0).length;
+  const ouvFaible = totaux.OUV[0] < 4;
+  const estN4Valide = typeof okN4 === "boolean"
+   ? okN4
+   : (totaux.N1[0] >= 3 && totaux.N2[0] >= 3 && totaux.N3[0] >= 3 && totaux.N4[0] >= 3);
+
+  let regleTon = "";
+  if (note20 < 8) {
+   regleTon = "La note sur cette séance est très faible (< 8/20). Interdiction absolue de féliciter l'élève ou de parler de 'sérieux'. Adopte un ton ferme et objectif : constate que le travail est nettement insuffisant et demande de reprendre sérieusement les vidéos de cours et les fiches de structuration.";
+  } else if (note20 < 12) {
+   regleTon = "La note sur cette séance est fragile (entre 8 et 11,9/20). Souligne les quelques acquis réels sans exagérer, mais indique clairement les notions de cette séance à retravailler.";
+  } else if (note20 < 16) {
+   regleTon = ouvFaible
+    ? `La note est correcte (entre 12 et 15,9/20) grâce aux exercices interactifs, MAIS les réponses rédigées aux questions ouvertes sont insuffisantes ou manquent de sérieux (${totaux.OUV[0]}/${totaux.OUV[1]}). INTERDICTION de dire 'travail très sérieux' : félicite brièvement les exercices réussis puis demande explicitement de rédiger des réponses scientifiques plus rigoureuses et sérieuses.`
+    : "La note sur cette séance est satisfaisante (entre 12 et 15,9/20). Valorise le travail sérieux et donne un conseil ciblé sur les points restants.";
+  } else {
+   regleTon = "Excellente note sur cette séance (>= 16/20). Félicite chaleureusement l'élève pour sa très bonne maîtrise de cette leçon et son sérieux.";
+  }
+
+  const reglePalier = estN4Valide
+   ? "IMPORTANT : L'élève a déjà validé l'ensemble de la maîtrise attendue (palier maximal). INTERDICTION ABSOLUE d'écrire 'pour franchir le palier suivant'."
+   : "Indique le niveau manquant à consolider.";
+
+  const texteOrthoResume = noteOrtho === "non évalué" ? "non évaluée" : `${noteOrtho}/2`;
+
+  const resume =
+   `Élève : ${prenom}. Note de cette séance : ${note20.toFixed(1)}/20. ` +
+   `Bilan compétence de la séance : ${statutCompetence}. ` +
+   `Détail : N1=${totaux.N1[0]}/5, N2=${totaux.N2[0]}/5, N3=${totaux.N3[0]}/5, N4=${totaux.N4[0]}/5, ` +
+   `Questions ouvertes=${totaux.OUV[0]}/${totaux.OUV[1]}, Orthographe/Grammaire=${texteOrthoResume}. ` +
+   `Niveaux validés (>=3/5) : ${niveauxValides.length > 0 ? niveauxValides.join(", ") : "aucun"}. ` +
+   `Nombre d'exercices/questions à 0 pt : ${nbQuestionsZero}.`;
+
+  const consigneBilan =
+   `Rédige un commentaire de bilan en 2 à 3 phrases maximum adressé à ${prenom} (tutoiement) portant UNIQUEMENT sur cette séance d'activité (interdiction absolue d'employer les mots 'trimestre', 'bulletin' ou 'année'), STRICTEMENT cohérent avec sa note de ${note20.toFixed(1)}/20. ` +
+   `CONSIGNE DE TON OBLIGATOIRE : ${regleTon} ${reglePalier} N'hésite pas à conseiller à l'élève de venir poser des questions au professeur s'il a besoin d'aide ou d'explications complémentaires. Mets 2/2 dans le JSON.`;
+
+  try {
+   const verdict = await appelIARobuste({
+    reponseEleve: resume,
+    consigneIA: consigneBilan,
+    maxPts: 2
+   }, 3);
+   const msg = extraireTexteIA(verdict, `Séance enregistrée avec ${note20.toFixed(1).replace('.', ',')}/20. N'hésite pas à poser des questions au professeur si besoin.`);
+   boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> ${msg}`;
+   return msg;
+  } catch (err) {
+   const conseil = note20 < 8
+    ? "Les résultats sur cette leçon sont nettement insuffisants : reprends sérieusement les vidéos de cours et les fiches de structuration avant de refaire les exercices, et n'hésite pas à poser des questions au professeur si besoin."
+    : ouvFaible
+    ? "Les exercices interactifs sont bien réussis, mais tes réponses aux questions ouvertes manquent de rigueur scientifique : relis les corrigés attendus et n'hésite pas à poser des questions au professeur si besoin."
+    : "Bon travail sur cette leçon : relis les corrections pour consolider les derniers points et n'hésite pas à poser des questions au professeur si besoin.";
+   boxApp.innerHTML = `<strong>Appréciation du professeur sur la séance :</strong> Note globale de ${note20.toFixed(1).replace('.', ',')}/20. ${conseil}`;
+   return conseil;
+  }
+ }
 
  function nettoyerPourNomFichier(str) {
-   if (!str) return "";
-   return str
-     .trim()
-     .normalize("NFD")
-     .replace(/[\u0300-\u036f]/g, "")
-     .replace(/\s+/g, "_")
-     .replace(/[^a-zA-Z0-9_-]/g, "")
-     .replace(/_+/g, "_")
-     .replace(/^_+|_+$/g, "");
+  if (!str) return "";
+  return str
+   .trim()
+   .normalize("NFD")
+   .replace(/[\u0300-\u036f]/g, "")
+   .replace(/\s+/g, "_")
+   .replace(/[^a-zA-Z0-9_-]/g, "")
+   .replace(/_+/g, "_")
+   .replace(/^_+|_+$/g, "");
  }
 
- async function genererBilanPDF() {
- const nom = document.getElementById("eleve-nom").value.trim().toUpperCase();
- const prenom = document.getElementById("eleve-prenom").value.trim();
- const classe = document.getElementById("eleve-classe").value;
- if (!nom || !prenom || !classe) {
- alert("Renseigne d'abord ton Nom, ton Prénom et ta Classe en haut de la page !");
- document.getElementById("carte-identite").scrollIntoView({ behavior: "smooth" });
- return;
+ /* Conversion d'une image en Data URL Base64 pour rendre la copie HTML 100 % autonome dans Google Drive */
+ async function imageVersDataURL(imgEl) {
+  const src = imgEl.getAttribute("src") || imgEl.src || "";
+  if (!src || src.startsWith("data:")) return src;
+
+  /* 1. Récupération directe via fetch (fonctionne sur GitHub Pages https:// et serveurs locaux http://) */
+  try {
+   const rep = await fetch(src);
+   if (rep.ok) {
+    const blob = await rep.blob();
+    return await new Promise((resolve, reject) => {
+     const reader = new FileReader();
+     reader.onloadend = () => resolve(reader.result);
+     reader.onerror = reject;
+     reader.readAsDataURL(blob);
+    });
+   }
+  } catch (e) {
+   /* Repli sur canvas si fetch bloqué (ex. protocole file://) */
+  }
+
+  /* 2. Repli via canvas si l'image est chargée sans restriction CORS */
+  try {
+   if (imgEl.complete && imgEl.naturalWidth > 0) {
+    const canvas = document.createElement("canvas");
+    canvas.width = imgEl.naturalWidth;
+    canvas.height = imgEl.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(imgEl, 0, 0);
+    return canvas.toDataURL("image/png");
+   }
+  } catch (e) {
+   /* Protocole file:// strict : conserver l'attribut d'origine */
+  }
+
+  return imgEl.src || src;
  }
 
- const chkVideos = document.getElementById("check-videos");
- const boxVideos = document.getElementById("block-videos");
- if (chkVideos && !chkVideos.checked) {
- if (boxVideos) {
- boxVideos.classList.add("unanswered-alert");
- boxVideos.scrollIntoView({ behavior: "smooth", block: "center" });
- }
- alert("Validation impossible : coche d'abord la case au début du Niveau 1 confirmant que tu as visionné les 2 vidéos de cours (Vidéo 1 et Vidéo 2).");
- return;
- }
- if (boxVideos) boxVideos.classList.remove("unanswered-alert");
+ /* Construction de la copie HTML autonome et figée pour archivage Drive */
+ async function construireHtmlCopieArchivee() {
+  const clone = document.documentElement.cloneNode(true);
 
- const btn = document.getElementById("btn-valider-bilan");
- const statut = document.getElementById("statut-validation");
+  const origTextareas = document.querySelectorAll("textarea");
+  const cloneTextareas = clone.querySelectorAll("textarea");
+  origTextareas.forEach((ta, i) => {
+   if (cloneTextareas[i]) {
+    cloneTextareas[i].textContent = ta.value;
+    cloneTextareas[i].setAttribute("readonly", "readonly");
+   }
+  });
 
- if (!copieValidee) {
- const blocsIA = Array.from(document.querySelectorAll("[data-exercice='redaction-ia']"));
- const blocIncomplet = blocsIA.find(b => {
- const ta = b.querySelector("textarea");
- const minC = parseInt(b.dataset.minChars || "80", 10);
- return (ta ? ta.value.trim().length : 0) < minC;
- });
+  const origInputs = document.querySelectorAll("input");
+  const cloneInputs = clone.querySelectorAll("input");
+  origInputs.forEach((inp, i) => {
+   if (!cloneInputs[i]) return;
+   if (inp.type === "checkbox" || inp.type === "radio") {
+    if (inp.checked) cloneInputs[i].setAttribute("checked", "checked");
+    else cloneInputs[i].removeAttribute("checked");
+   } else {
+    cloneInputs[i].setAttribute("value", inp.value);
+   }
+   cloneInputs[i].setAttribute("disabled", "disabled");
+  });
 
- if (blocIncomplet) {
- const ta = blocIncomplet.querySelector("textarea");
- const minC = parseInt(blocIncomplet.dataset.minChars || "80", 10);
- const actuel = ta ? ta.value.trim().length : 0;
- const titre = blocIncomplet.querySelector(".exo-titre")?.textContent || "Question rédigée";
- if (ta) {
- ta.style.borderColor = "var(--erreur)";
- ta.style.boxShadow = "0 0 0 3px rgba(220, 38, 38, 0.15)";
+  const origSelects = document.querySelectorAll("select");
+  const cloneSelects = clone.querySelectorAll("select");
+  origSelects.forEach((sel, i) => {
+   if (!cloneSelects[i]) return;
+   Array.from(cloneSelects[i].options).forEach((opt, idx) => {
+    if (idx === sel.selectedIndex) opt.setAttribute("selected", "selected");
+    else opt.removeAttribute("selected");
+   });
+   cloneSelects[i].setAttribute("disabled", "disabled");
+  });
+
+  const origImgs = Array.from(document.querySelectorAll("img"));
+  const cloneImgs = clone.querySelectorAll("img");
+  for (let i = 0; i < origImgs.length; i++) {
+   if (cloneImgs[i]) {
+    const dataUrl = await imageVersDataURL(origImgs[i]);
+    if (dataUrl) cloneImgs[i].setAttribute("src", dataUrl);
+   }
+  }
+
+  clone.querySelectorAll(
+   "script, .hud-actions, #overlay-attente-ia, #btn-valider-bilan, #btn-renvoyer-drive, #btn-imprimer-secours, #statut-envoi-drive, .banque-mots, .banque-energies, .ordre-btns"
+  ).forEach(el => el.remove());
+
+  return "<!DOCTYPE html>\n" + clone.outerHTML;
  }
- blocIncomplet.scrollIntoView({ behavior: "smooth", block: "center" });
- alert(`Validation impossible : ta réponse à « ${titre} » est trop courte (${actuel} / ${minC} caractères minimum).\n\nRédige une phrase complète d'au moins ${minC} caractères avant de valider ta copie.`);
- if (ta) ta.focus();
- return;
+
+ /* Envoi POST sans pré-requête CORS vers Google Apps Script */
+ async function envoyerCopieVersDrive(payload, maxEssais = 2) {
+  const urlRelais = (CONFIG_ACTIVITE.urlRelaisIA || "").trim();
+  const bandeau = document.getElementById("statut-envoi-drive");
+  const btnRenvoyer = document.getElementById("btn-renvoyer-drive");
+
+  if (bandeau) {
+   bandeau.className = "bandeau-envoi-drive en-cours";
+   bandeau.textContent = "⏳ Envoi automatique de ta copie corrigée vers le dossier du professeur...";
+  }
+  if (btnRenvoyer) btnRenvoyer.style.display = "none";
+
+  let dernierErr = null;
+  for (let essai = 1; essai <= maxEssais; essai++) {
+   try {
+    const rep = await fetch(urlRelais, {
+     method: "POST",
+     headers: { "Content-Type": "text/plain;charset=utf-8" },
+     body: JSON.stringify(payload)
+    });
+    const resultat = await rep.json();
+    if (!resultat || resultat.ok !== true) {
+     throw new Error((resultat && resultat.erreur) || "Réponse invalide du serveur");
+    }
+    if (bandeau) {
+     bandeau.className = "bandeau-envoi-drive succes";
+     bandeau.innerHTML = `✅ <strong>Copie envoyée avec succès au professeur !</strong> (${payload.college} — ${payload.classe} — ${payload.nom} ${payload.prenom} — Note : ${payload.note20}/20)`;
+    }
+    return true;
+   } catch (err) {
+    dernierErr = err;
+    if (essai < maxEssais) {
+     await new Promise(r => setTimeout(r, 1500));
+    }
+   }
+  }
+
+  if (bandeau) {
+   bandeau.className = "bandeau-envoi-drive erreur";
+   bandeau.innerHTML = `⚠️ <strong>L'envoi automatique a échoué</strong> (${dernierErr ? dernierErr.message : "problème réseau"}). Clique sur <strong>« Réessayer l'envoi au professeur »</strong> ci-dessous ou enregistre une copie PDF en secours.`;
+  }
+  if (btnRenvoyer) btnRenvoyer.style.display = "inline-flex";
+  return false;
  }
 
- if (!confirm("Es-tu prêt(e) à valider définitivement ta copie et générer ton bilan corrigé en PDF ?")) {
- return;
+ async function relancerEnvoiDrive() {
+  if (!dernierPayloadDrive) return;
+  ouvrirEcranAttente();
+  majProgressionAttente(100, "Nouvelle tentative d'envoi vers le dossier du professeur...", 5, "en-cours");
+  for (let i = 1; i <= 4; i++) majProgressionAttente(75, null, i, "termine");
+  try {
+   await envoyerCopieVersDrive(dernierPayloadDrive, 2);
+   majProgressionAttente(100, "Terminé !", 5, "termine");
+   await new Promise(r => setTimeout(r, 500));
+  } finally {
+   fermerEcranAttente();
+  }
  }
- btn.disabled = true;
- statut.textContent = "⏳ Correction complète et analyse de l'orthographe en cours...";
 
-      corrigerExercicesInteractifs();
-      for (const bloc of blocsIA) {
-        await evaluerQuestionSilencieuse(bloc);
-        await new Promise(r => setTimeout(r, 1200));
+ async function validerEtEnvoyerCopie() {
+  const nom = (document.getElementById("eleve-nom")?.value || "").trim().toUpperCase();
+  const prenom = (document.getElementById("eleve-prenom")?.value || "").trim();
+  const college = document.getElementById("eleve-college")?.value || "";
+  const classe = document.getElementById("eleve-classe")?.value || "";
+  if (!nom || !prenom || !college || !classe) {
+   alert("Renseigne d'abord ton Nom, ton Prénom, ton Collège et ta Classe en haut de la page !");
+   document.getElementById("carte-identite")?.scrollIntoView({ behavior: "smooth" });
+   return;
+  }
+
+  const chkVideos = document.getElementById("check-videos");
+  const boxVideos = document.getElementById("block-videos");
+  if (chkVideos && !chkVideos.checked) {
+   if (boxVideos) {
+    boxVideos.classList.add("unanswered-alert");
+    boxVideos.scrollIntoView({ behavior: "smooth", block: "center" });
+   }
+   alert("Validation impossible : coche d'abord la case au début du Niveau 1 confirmant que tu as visionné les vidéos de cours.");
+   return;
+  }
+  if (boxVideos) boxVideos.classList.remove("unanswered-alert");
+
+  const btn = document.getElementById("btn-valider-bilan");
+  const statut = document.getElementById("statut-validation");
+
+  if (!copieValidee) {
+   const blocsIA = Array.from(document.querySelectorAll("[data-exercice='redaction-ia']"));
+   const blocIncomplet = blocsIA.find(b => {
+    const ta = b.querySelector("textarea");
+    const minC = parseInt(b.dataset.minChars || "80", 10);
+    return (ta ? ta.value.trim().length : 0) < minC;
+   });
+
+   if (blocIncomplet) {
+    const ta = blocIncomplet.querySelector("textarea");
+    const minC = parseInt(blocIncomplet.dataset.minChars || "80", 10);
+    const actuel = ta ? ta.value.trim().length : 0;
+    const titre = blocIncomplet.querySelector(".exo-titre")?.textContent || "Question rédigée";
+    if (ta) {
+     ta.style.borderColor = "var(--erreur)";
+     ta.style.boxShadow = "0 0 0 3px rgba(220, 38, 38, 0.15)";
+    }
+    blocIncomplet.scrollIntoView({ behavior: "smooth", block: "center" });
+    alert(`Validation impossible : ta réponse à « ${titre} » est trop courte (${actuel} / ${minC} caractères minimum).\n\nRédige une phrase complète d'au moins ${minC} caractères avant de valider ta copie.`);
+    if (ta) ta.focus();
+    return;
+   }
+
+   if (!confirm("Es-tu prêt(e) à valider définitivement ta copie et à l'envoyer au professeur ?")) {
+    return;
+   }
+
+   btn.disabled = true;
+   statut.textContent = "⏳ Correction complète et analyse de l'orthographe en cours...";
+   ouvrirEcranAttente();
+
+   try {
+    /* Étape 1 : Exercices interactifs */
+    majProgressionAttente(12, "Vérification des QCM, associations et menus déroulants...", 1, "en-cours");
+    corrigerExercicesInteractifs();
+    majProgressionAttente(22, "Exercices interactifs corrigés !", 1, "termine");
+
+    /* Étape 2 : Questions ouvertes évaluées par l'IA */
+    const totalQuestionsIA = blocsIA.length;
+    const labelEtape2 = document.getElementById("texte-etape-2");
+    if (totalQuestionsIA > 0) {
+     majProgressionAttente(25, `Analyse de la question rédigée 1 sur ${totalQuestionsIA}...`, 2, "en-cours");
+     for (let i = 0; i < totalQuestionsIA; i++) {
+      if (labelEtape2) {
+       labelEtape2.textContent = `2. Analyse des réponses rédigées (${i + 1} / ${totalQuestionsIA})`;
       }
+      const pctActuel = 25 + Math.round(((i + 0.5) / totalQuestionsIA) * 30);
+      majProgressionAttente(pctActuel, `Lecture scientifique de ta réponse ${i + 1} sur ${totalQuestionsIA}...`, 2, "en-cours");
+      await evaluerQuestionSilencieuse(blocsIA[i]);
+      if (i < totalQuestionsIA - 1) {
+       await new Promise(r => setTimeout(r, 1200));
+      }
+     }
+     if (labelEtape2) {
+      labelEtape2.textContent = `2. Analyse des réponses rédigées (${totalQuestionsIA} / ${totalQuestionsIA})`;
+     }
+    }
+    majProgressionAttente(58, "Questions rédigées évaluées !", 2, "termine");
 
-      const resOrtho = await evaluerOrthographeGlobale(blocsIA);
-      const noteOrtho = resOrtho.note;
+    /* Étape 3 : Orthographe et grammaire */
+    majProgressionAttente(62, "Relecture de l'orthographe, des accords et de la ponctuation...", 3, "en-cours");
+    const resOrtho = await evaluerOrthographeGlobale(blocsIA);
+    const noteOrtho = resOrtho.note;
+    majProgressionAttente(74, "Orthographe et grammaire vérifiées !", 3, "termine");
 
-      const corrigeSynthese = document.getElementById("synthese-corrige-officiel");
-      if (corrigeSynthese) corrigeSynthese.style.display = "block";
+    /* Étape 4 : Calcul de la note et appréciation générale */
+    majProgressionAttente(78, "Calcul de ta note sur 20 et rédaction de l'appréciation...", 4, "en-cours");
 
-      const totaux = { N1: [0,0], N2: [0,0], N3: [0,0], N4: [0,0], OUV: [0,0] };
-      Object.values(scoresExos).forEach(s => {
-        if (totaux[s.niveau]) { totaux[s.niveau][0] += s.pts; totaux[s.niveau][1] += s.max; }
-      });
+    const corrigeSynthese = document.getElementById("synthese-corrige-officiel");
+    if (corrigeSynthese) corrigeSynthese.style.display = "block";
 
-      let gPts = (resOrtho.echec ? 0 : noteOrtho) + totaux.OUV[0];
-      let gMax = (resOrtho.echec ? 0 : 2) + totaux.OUV[1];
- const nomsPaliers = { N1: "Connaissance", N2: "Compréhension", N3: "Application", N4: "Analyse" };
- const valides = {};
+    const totaux = { N1: [0,0], N2: [0,0], N3: [0,0], N4: [0,0], OUV: [0,0] };
+    Object.values(scoresExos).forEach(s => {
+     if (totaux[s.niveau]) { totaux[s.niveau][0] += s.pts; totaux[s.niveau][1] += s.max; }
+    });
 
- ["N1", "N2", "N3", "N4"].forEach(n => {
- const pts = arrondirNote(totaux[n][0]);
- const max = totaux[n][1];
- gPts += pts; gMax += max;
- const ok = pts >= 3;
- valides[n] = ok;
+    let gPts = (resOrtho.echec ? 0 : noteOrtho) + totaux.OUV[0];
+    let gMax = (resOrtho.echec ? 0 : 2) + totaux.OUV[1];
+    const nomsPaliers = { N1: "Connaissance", N2: "Compréhension", N3: "Application", N4: "Analyse" };
+    const valides = {};
 
- document.getElementById("bilan-" + n).textContent = `${pts} / ${max}`;
- const tag = document.getElementById("tag-" + n);
- tag.textContent = ok ? "Validé" : "Non validé";
- tag.className = "tag-statut " + (ok ? "ok" : "ko");
+    ["N1", "N2", "N3", "N4"].forEach(n => {
+     const pts = arrondirNote(totaux[n][0]);
+     const max = totaux[n][1];
+     gPts += pts; gMax += max;
+     const ok = pts >= 3;
+     valides[n] = ok;
 
- const palier = document.getElementById("palier-" + n);
- palier.textContent = `${n} : ${nomsPaliers[n]} (${pts}/${max}) ${ok ? "✓" : "✗"}`;
- palier.className = "palier-pill " + (ok ? "ok" : "ko");
- });
+     document.getElementById("bilan-" + n).textContent = `${pts} / ${max}`;
+     const tag = document.getElementById("tag-" + n);
+     tag.textContent = ok ? "Validé" : "Non validé";
+     tag.className = "tag-statut " + (ok ? "ok" : "ko");
 
- const okN1 = valides.N1;
- const okN2 = okN1 && valides.N2;
- const okN3 = okN2 && valides.N3;
- const okN4 = okN3 && valides.N4;
+     const palier = document.getElementById("palier-" + n);
+     palier.textContent = `${n} : ${nomsPaliers[n]} (${pts}/${max}) ${ok ? "✓" : "✗"}`;
+     palier.className = "palier-pill " + (ok ? "ok" : "ko");
+    });
 
-      document.getElementById("bilan-OUV").textContent = `${arrondirNote(totaux.OUV[0])} / ${totaux.OUV[1]}`;
-      document.getElementById("bilan-ORTHO").textContent = resOrtho.echec ? "À relire" : `${noteOrtho} / 2`;
+    const nbValides = ["N1", "N2", "N3", "N4"].filter(n => valides[n]).length;
+    const note20 = gMax > 0 ? Math.round((gPts / gMax) * 200) / 10 : 0;
 
- const note20 = gMax > 0 ? Math.round((gPts / gMax) * 200) / 10 : 0;
- document.getElementById("note-sur-20").textContent = `${note20.toFixed(1).replace('.', ',')} / 20`;
- document.getElementById("total-brut").textContent = `${arrondirNote(gPts)} / ${gMax} pts`;
- document.getElementById("bilan-eleve-identite").textContent = `${nom} ${prenom} — Classe : ${classe}`;
+    document.getElementById("bilan-OUV").textContent = `${arrondirNote(totaux.OUV[0])} / ${totaux.OUV[1]}`;
+    document.getElementById("bilan-ORTHO").textContent = resOrtho.echec ? "À relire" : `${noteOrtho} / 2`;
+    document.getElementById("note-sur-20").textContent = `${note20.toFixed(1).replace('.', ',')} / 20`;
+    document.getElementById("total-brut").textContent = `${arrondirNote(gPts)} / ${gMax} pts`;
+    document.getElementById("bilan-eleve-identite").textContent = `${nom} ${prenom} — Collège ${college} — Classe : ${classe}`;
 
- const compBox = document.getElementById("comp-eval-box");
- const compPill = document.getElementById("comp-statut-pill");
- const compExp = document.getElementById("comp-explication");
- let statutCompetence = "";
+    const compBox = document.getElementById("comp-eval-box");
+    const compPill = document.getElementById("comp-statut-pill");
+    const compExp = document.getElementById("comp-explication");
+    let statutCompetence = "";
+    let estTresSatisfaisant = false;
 
- if (!okN1) {
- compBox.className = "comp-eval-box niv-rouge";
- statutCompetence = "INSUFFISANT (Rouge) — N1 non atteint";
- compPill.textContent = statutCompetence;
- compExp.innerHTML = `Le niveau <strong>N1</strong> n'est pas encore validé (${arrondirNote(totaux.N1[0])}/5 — seuil attendu : 3/5). Revois les vidéos de cours, les fiches de structuration et le tableau bilan. <em>(Règle : validation progressive de N1 à N4 à partir de 3/5 par niveau)</em>.`;
- } else if (!okN2) {
- compBox.className = "comp-eval-box niv-rouge";
- statutCompetence = "INSUFFISANT (Rouge) — Niveau N1 validé";
- compPill.textContent = statutCompetence;
- compExp.innerHTML = `Tu as validé uniquement le niveau <strong>N1 (Connaissance : ${arrondirNote(totaux.N1[0])}/5)</strong>. Pour passer au niveau jaune (Fragile), il faut également valider le niveau <strong>N2 (Compréhension : ${arrondirNote(totaux.N2[0])}/5, seuil 3/5)</strong>.`;
- } else if (!okN3) {
- compBox.className = "comp-eval-box niv-jaune";
- statutCompetence = "FRAGILE (Jaune) — Niveaux N1 et N2 validés";
- compPill.textContent = statutCompetence;
- compExp.innerHTML = `Les niveaux <strong>N1 et N2</strong> sont validés ! Consolide le niveau <strong>N3 (Application : ${arrondirNote(totaux.N3[0])}/5, seuil 3/5)</strong> pour atteindre le niveau Vert (Satisfaisant).`;
- } else if (!okN4) {
- compBox.className = "comp-eval-box niv-vert";
- statutCompetence = "SATISFAISANT (Vert) — Niveaux N1, N2 et N3 validés";
- compPill.textContent = statutCompetence;
- compExp.innerHTML = `Bon travail ! Les niveaux <strong>N1, N2 et N3</strong> sont validés. Il ne reste plus qu'à valider le niveau <strong>N4 (Analyse : ${arrondirNote(totaux.N4[0])}/5, seuil 3/5)</strong> pour atteindre le niveau Vert foncé (Très satisfaisant).`;
- } else {
- compBox.className = "comp-eval-box niv-vert-fonce";
- statutCompetence = "TRÈS SATISFAISANT (Vert foncé) — Niveaux N1, N2, N3 et N4 validés";
- compPill.textContent = statutCompetence;
- compExp.innerHTML = `Félicitations ! Tous les niveaux progressifs de <strong>N1 à N4</strong> sont validés (au moins 3/5 à chaque niveau).`;
+    if (nbValides === 4 || (nbValides === 3 && valides.N4 && note20 >= 14 && ["N1", "N2", "N3", "N4"].every(n => totaux[n][1] === 0 || totaux[n][0] >= 2.5))) {
+     compBox.className = "comp-eval-box niv-vert-fonce";
+     statutCompetence = "TRÈS SATISFAISANT (Vert foncé) — Maîtrise complète (N1 à N4)";
+     compPill.textContent = statutCompetence;
+     compExp.innerHTML = `Félicitations ! Tu maîtrises l'ensemble de la progression de <strong>N1 à N4</strong> avec une note de <strong>${note20.toFixed(1).replace('.', ',')}/20</strong>.`;
+     estTresSatisfaisant = true;
+    } else if (nbValides >= 3 && note20 >= 11) {
+     compBox.className = "comp-eval-box niv-vert";
+     statutCompetence = `SATISFAISANT (Vert) — ${nbValides} niveaux sur 4 validés`;
+     compPill.textContent = statutCompetence;
+     const manquant = ["N1", "N2", "N3", "N4"].find(n => !valides[n]);
+     compExp.innerHTML = `Bon travail ! Tu as validé <strong>${nbValides} niveaux sur 4</strong>. Consolide le niveau <strong>${manquant} (${arrondirNote(totaux[manquant][0])}/5, seuil 3/5)</strong> pour atteindre le niveau Vert foncé.`;
+    } else if ((valides.N1 && valides.N2) || (nbValides >= 2 && note20 >= 10)) {
+     compBox.className = "comp-eval-box niv-jaune";
+     statutCompetence = `FRAGILE (Jaune) — ${nbValides} niveaux sur 4 validés`;
+     compPill.textContent = statutCompetence;
+     compExp.innerHTML = `Tu as validé <strong>${nbValides} niveaux sur 4</strong>. Reprends les exercices non validés (seuil attendu : 3/5 par niveau) pour atteindre le niveau Vert (Satisfaisant).`;
+    } else {
+     compBox.className = "comp-eval-box niv-rouge";
+     statutCompetence = nbValides === 1
+      ? "INSUFFISANT (Rouge) — 1 seul niveau validé"
+      : "INSUFFISANT (Rouge) — Paliers de base non atteints";
+     compPill.textContent = statutCompetence;
+     compExp.innerHTML = `Les bases de la séance ne sont pas encore suffisamment acquises (seuil attendu : 3/5 sur au moins deux niveaux et moyenne ≥ 10/20). Revois les vidéos et les fiches de structuration.`;
+    }
+
+    const orthoBox = document.getElementById("encadre-ortho");
+    orthoBox.className = "encadre-ortho" + (!resOrtho.echec && noteOrtho >= 1.5 ? " ok" : "");
+    orthoBox.innerHTML = resOrtho.echec
+     ? `<strong>Orthographe et grammaire (À relire) :</strong> ${resOrtho.commentaire}`
+     : `<strong>Orthographe et grammaire (${noteOrtho} / 2 pts) :</strong> ${resOrtho.commentaire}`;
+
+    document.getElementById("bilan-resultat-complet").classList.add("visible");
+    const consigneBilanEl = document.getElementById("bilan-consigne");
+    if (consigneBilanEl) consigneBilanEl.style.display = "none";
+
+    await new Promise(r => setTimeout(r, 1200));
+    const appreciationTexte = await genererAppreciationGeneraleIA(
+     prenom,
+     note20,
+     totaux,
+     resOrtho.echec ? "non évalué" : noteOrtho,
+     statutCompetence,
+     estTresSatisfaisant
+    );
+
+    document.body.classList.add("copie-validee");
+    copieValidee = true;
+    afficherHUDNotes(note20);
+    majProgressionAttente(88, "Bilan et note prêts !", 4, "termine");
+
+    /* Étape 5 : Envoi vers Google Drive et Google Sheets */
+    majProgressionAttente(92, "Envoi de ta copie corrigée au professeur...", 5, "en-cours");
+
+    const nomNettoye = nettoyerPourNomFichier(nom).toUpperCase();
+    let prenomNettoye = nettoyerPourNomFichier(prenom);
+    if (prenomNettoye.length > 0) {
+     prenomNettoye = prenomNettoye.charAt(0).toUpperCase() + prenomNettoye.slice(1);
+    }
+    const prefixe = (window.CONFIG_SEANCE && window.CONFIG_SEANCE.prefixePdf)
+     ? window.CONFIG_SEANCE.prefixePdf.replace(/\.pdf$/i, "")
+     : (CONFIG_ACTIVITE.prefixePdf ? CONFIG_ACTIVITE.prefixePdf.replace(/\.pdf$/i, "") : CONFIG_ACTIVITE.idActivite);
+
+    document.title = `${nomNettoye}_${prenomNettoye}_${prefixe}`;
+    const nomFichierHtml = `${nomNettoye}_${prenomNettoye}_${prefixe}.html`;
+
+    statut.textContent = "✔️ Copie corrigée !";
+    btn.style.display = "none";
+    const btnPdfSecours = document.getElementById("btn-imprimer-secours");
+    if (btnPdfSecours) btnPdfSecours.style.display = "inline-flex";
+
+    const htmlArchive = await construireHtmlCopieArchivee();
+
+    dernierPayloadDrive = {
+     idActivite: CONFIG_ACTIVITE.idActivite,
+     college: college,
+     classe: classe,
+     nom: nom,
+     prenom: prenom,
+     note20: note20.toFixed(1).replace('.', ','),
+     totalBrut: `${arrondirNote(gPts)} / ${gMax}`,
+     statutCompetence: statutCompetence,
+     n1: `${arrondirNote(totaux.N1[0])} / ${totaux.N1[1]}`,
+     n2: `${arrondirNote(totaux.N2[0])} / ${totaux.N2[1]}`,
+     n3: `${arrondirNote(totaux.N3[0])} / ${totaux.N3[1]}`,
+     n4: `${arrondirNote(totaux.N4[0])} / ${totaux.N4[1]}`,
+     ouv: `${arrondirNote(totaux.OUV[0])} / ${totaux.OUV[1]}`,
+     ortho: resOrtho.echec ? "À relire" : `${noteOrtho} / 2`,
+     appreciation: appreciationTexte || "",
+     nomFichier: nomFichierHtml,
+     htmlCopie: htmlArchive
+    };
+
+    await envoyerCopieVersDrive(dernierPayloadDrive, 2);
+    majProgressionAttente(100, "Copie enregistrée ! Affichage de ta note...", 5, "termine");
+    await new Promise(r => setTimeout(r, 700));
+
+   } finally {
+    fermerEcranAttente();
+    const secBilan = document.getElementById("section-bilan");
+    if (secBilan) secBilan.scrollIntoView({ behavior: "smooth", block: "start" });
+   }
+  }
  }
 
-      const orthoBox = document.getElementById("encadre-ortho");
-      orthoBox.className = "encadre-ortho" + (!resOrtho.echec && noteOrtho >= 1.5 ? " ok" : "");
-      orthoBox.innerHTML = resOrtho.echec
-        ? `<strong>Orthographe et grammaire (À relire) :</strong> ${resOrtho.commentaire}`
-        : `<strong>Orthographe et grammaire (${noteOrtho} / 2 pts) :</strong> ${resOrtho.commentaire}`;
-
-      document.getElementById("bilan-resultat-complet").classList.add("visible");
-      const consigneBilanEl = document.getElementById("bilan-consigne");
-      if (consigneBilanEl) consigneBilanEl.style.display = "none";
-
-      await new Promise(r => setTimeout(r, 1200));
-      await genererAppreciationGeneraleIA(prenom, note20, totaux, resOrtho.echec ? "non évalué" : noteOrtho, statutCompetence);
-
- copieValidee = true;
- afficherHUDNotes(note20);
- btn.disabled = false;
- statut.textContent = "✔️ Copie validée, corrigés affichés et bilan PDF prêt !";
- }
-
- const nomNettoye = nettoyerPourNomFichier(nom).toUpperCase();
- let prenomNettoye = nettoyerPourNomFichier(prenom);
- if (prenomNettoye.length > 0) {
-   prenomNettoye = prenomNettoye.charAt(0).toUpperCase() + prenomNettoye.slice(1);
- }
- const prefixe = (window.CONFIG_SEANCE && window.CONFIG_SEANCE.prefixePdf)
-   ? window.CONFIG_SEANCE.prefixePdf.replace(/\.pdf$/i, "")
-   : (CONFIG_ACTIVITE.prefixePdf ? CONFIG_ACTIVITE.prefixePdf.replace(/\.pdf$/i, "") : CONFIG_ACTIVITE.idActivite);
-
- document.title = `${nomNettoye}_${prenomNettoye}_${prefixe}`;
- setTimeout(() => window.print(), 300);
+ /* Alias de compatibilité */
+ function genererBilanPDF() {
+  validerEtEnvoyerCopie();
  }
 </script>
 </body>
